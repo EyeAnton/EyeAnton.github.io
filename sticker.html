@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="design-system.css?v=f5b725dd">
-  <link rel="stylesheet" href="style.css?v=e9e8dc72">
+  <link rel="stylesheet" href="style.css?v=ecaac924">
   <style>
     html, body { height: 100%; margin: 0; }
     body { display: flex; flex-direction: column; min-height: 100vh; }
@@ -42,6 +42,41 @@
     <a href="https://sticker-creator-v2-site.leritosha.workers.dev/" target="_blank" rel="noopener">Открыть в новой вкладке ↗</a>
   </div>
 
-  <iframe class="stk-frame" src="https://sticker-creator-v2-site.leritosha.workers.dev/" title="Генератор стикеров (Sticker Creator v2)" allow="clipboard-write; camera; microphone" loading="lazy"></iframe>
+  <iframe class="stk-frame" src="https://sticker-creator-v2-site.leritosha.workers.dev/" title="Генератор стикеров (Sticker Creator v2)" allow="clipboard-write; camera; microphone"></iframe>
+  <script>
+    // Фото с карточки на главной (app.js, stickerGo): главная открыла эту вкладку как sticker.html#photo и держит фото в памяти.
+    // Просим его у opener (тот же origin), получаем Blob и отдаём генератору в iframe — только с точным targetOrigin.
+    // Отправляем после load фрейма / «sc:ready» от генератора и повторяем раз в секунду, пока он не ответит «sc:got»
+    // (load может прийти раньше, чем генератор слушает). Генератор сам ничего не запускает: подставит фото, после входа
+    // через Telegram ждёт нажатия «Создать стикеры».
+    (() => {
+      const ORIGIN = "https://sticker-creator-v2-site.leritosha.workers.dev";
+      const frame = document.querySelector(".stk-frame");
+      let photo = null, got = false, loaded = false, tries = 0, timer = null;
+      const send = () => {
+        clearTimeout(timer);
+        if (!photo || !loaded || got || !frame.contentWindow) return;
+        frame.contentWindow.postMessage({ type: "sc:photo", name: photo.name, blob: photo.blob }, ORIGIN);
+        if (++tries < 20) timer = setTimeout(send, 1000);
+      };
+      frame.addEventListener("load", () => { loaded = true; send(); });
+      addEventListener("message", (e) => {
+        const d = e.data;
+        if (e.origin === location.origin && window.opener && e.source === window.opener && d?.type === "sc:photo" && d.blob instanceof Blob) {
+          photo = { name: String(d.name || "photo.jpg"), blob: d.blob };
+          got = false; tries = 0; send();
+        } else if (e.origin === ORIGIN && e.source === frame.contentWindow && d?.type === "sc:ready") {
+          loaded = true; send();
+        } else if (e.origin === ORIGIN && e.source === frame.contentWindow && d?.type === "sc:got") {
+          got = true; clearTimeout(timer);
+          photo = null; // генератор взял фото — здесь оно больше не нужно
+        }
+      });
+      if (location.hash === "#photo") {
+        history.replaceState(null, "", location.pathname + location.search);
+        try { window.opener?.postMessage({ type: "sc:want" }, location.origin); } catch { /* opener закрыт */ }
+      }
+    })();
+  </script>
 </body>
 </html>

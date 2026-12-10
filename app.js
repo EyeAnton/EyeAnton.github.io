@@ -138,7 +138,7 @@ const hrefAttr = (p) => (pageURL(p) && !EDITOR ? ` data-href="${esc(pageURL(p))}
 function setupCardLinks() {
   document.addEventListener("click", (e) => {
     const card = e.target.closest("[data-href]");
-    if (!card || e.target.closest("a, button, input, [data-tip]") || getSelection().toString()) return;
+    if (!card || e.target.closest("a, button, input, label, [data-tip]") || getSelection().toString()) return;
     if (e.ctrlKey || e.metaKey || e.button === 1) open(card.dataset.href, "_blank");
     else location.href = card.dataset.href;
   });
@@ -146,11 +146,18 @@ function setupCardLinks() {
 
 // Home covers you can try right on the card: a «Try ▶» pill (a real button, so the card link above ignores it).
 // gifts — the gift overlay of gifts.js (hover: one gift plays on the cover); novel — the novel window of novel.js,
-// loaded on demand (hover: a line from the first novel); page — sticker-creator, its links.page (hover: the glyph sways).
+// loaded on demand (hover: a line from the first novel); sticker — the sticker generator (links.page sticker.html or
+// the sticker-creator project): «Upload your photo» → preview on the cover → «Create stickers» (stickerGo; hover: the glyph sways).
 // No data / asset — just the pill, nothing breaks.
 const TRY_TXT = {
-  ru: { try: "Попробовать", tryL: (t) => `Попробовать: ${t}`, open: "Открыть кейс" },
-  en: { try: "Try it", tryL: (t) => `Try it: ${t}`, open: "Open the case" },
+  ru: { try: "Попробовать", tryL: (t) => `Попробовать: ${t}`, open: "Открыть кейс",
+    pick: "Загрузи своё фото", go: "Создать стикеры", drop: "Убрать фото", photo: "Твоё фото",
+    bad: "Не получилось открыть фото — попробуй JPEG или PNG.", big: "Фото слишком большое — выбери поменьше.",
+    popup: "Браузер не открыл вкладку — разреши всплывающие окна для сайта." },
+  en: { try: "Try it", tryL: (t) => `Try it: ${t}`, open: "Open the case",
+    pick: "Upload your photo", go: "Create stickers", drop: "Remove photo", photo: "Your photo",
+    bad: "Couldn’t open the photo — try a JPEG or PNG.", big: "The photo is too large — pick a smaller one.",
+    popup: "The browser blocked the new tab — allow pop-ups for this site." },
 };
 const tryHover = () => matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 const novelBlock = (p) => p.page?.find((b) => b.type === "novel" && b.src && b.visible !== false);
@@ -158,13 +165,79 @@ function tryKind(p) {
   if (EDITOR) return "";
   if (p.cover?.gifts?.length) return window.Gifts ? "gifts" : "";
   if (novelBlock(p)) return "novel";
-  if (p.id === "sticker-creator" && p.links.page) return "page";
+  if (p.id === "sticker-creator" || /(^|\/)sticker\.html$/.test(p.links?.page || "")) return "sticker";
   return "";
 }
-function tryHTML(p) {
+function tryHTML(p, kind) {
   const t = TRY_TXT[lang] || TRY_TXT.en;
+  if (kind === "sticker") return stickerTryHTML(p, t);
   return `<button class="btn small try-btn" type="button" data-try-id="${esc(p.id)}" aria-label="${esc(t.tryL(p.title[lang]))}">${esc(t.try)} ▶</button>`;
 }
+
+// sticker: the photo is re-encoded in the browser (canvas → JPEG: no EXIF/GPS, XMP or PNG text chunks) and stays only in
+// this tab's memory — nothing is saved or sent until «Create stickers». Then sticker.html opens in a new tab and asks for it
+// (postMessage «sc:want», same origin); sticker.html hands it to the generator iframe (exact targetOrigin, see sticker.html).
+const STICKER_PAGE = "sticker.html";
+const STICKER_MAX = 10 * 1024 * 1024, STICKER_SIDE = 2048;
+let stickerPhoto = null, stickerWin = null; // { name, blob, url } · the tab that may ask for it
+function stickerTryHTML(p, t) {
+  const has = !!stickerPhoto;
+  return `<div class="try-photo"${has ? "" : " hidden"}><img alt="${esc(t.photo)}"${has ? ` src="${stickerPhoto.url}"` : ""}></div>
+    <div class="try-sticker" data-try-id="${esc(p.id)}">
+      <p class="try-err" role="alert" hidden></p>
+      <label class="btn small try-btn try-pick" data-try-id="${esc(p.id)}"${has ? " hidden" : ""}>${esc(t.pick)}<input type="file" accept="image/*" hidden></label>
+      <button class="btn small try-go" type="button"${has ? "" : " hidden"}>${esc(t.go)} ▶</button>
+      <button class="btn small quiet try-drop" type="button" aria-label="${esc(t.drop)}" title="${esc(t.drop)}"${has ? "" : " hidden"}>×</button>
+    </div>`;
+}
+// any image the browser can draw → JPEG Blob, long side ≤ STICKER_SIDE; only pixels survive the canvas
+async function cleanPhoto(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const k = Math.min(1, STICKER_SIDE / Math.max(bmp.width, bmp.height));
+  const c = Object.assign(document.createElement("canvas"), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close?.();
+  const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.9));
+  if (!blob) throw new Error("toBlob");
+  return blob;
+}
+function stickerState(box) {
+  const media = box.closest(".show-media"), has = !!stickerPhoto, img = media.querySelector(".try-photo img");
+  media.querySelector(".try-photo").hidden = !has;
+  if (has) img.src = stickerPhoto.url; else img.removeAttribute("src");
+  box.querySelector(".try-pick").hidden = has;
+  box.querySelector(".try-go").hidden = box.querySelector(".try-drop").hidden = !has;
+  media.classList.toggle("has-photo", has);
+}
+const stickerErr = (box, text) => { const e = box.querySelector(".try-err"); e.textContent = text || ""; e.hidden = !text; };
+function stickerDrop() {
+  if (stickerPhoto) URL.revokeObjectURL(stickerPhoto.url);
+  stickerPhoto = null;
+  for (const b of document.querySelectorAll(".try-sticker")) stickerState(b);
+}
+async function stickerPick(input) {
+  const box = input.closest(".try-sticker"), t = TRY_TXT[lang] || TRY_TXT.en, file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  stickerErr(box, "");
+  let blob;
+  try { blob = await cleanPhoto(file); } catch { return stickerErr(box, t.bad); }
+  if (blob.size > STICKER_MAX) return stickerErr(box, t.big);
+  stickerDrop();
+  stickerPhoto = { name: "photo.jpg", blob, url: URL.createObjectURL(blob) };
+  for (const b of document.querySelectorAll(".try-sticker")) stickerState(b);
+  box.querySelector(".try-go").focus();
+}
+function stickerGo(box) {
+  if (!stickerPhoto) return;
+  stickerWin = window.open(`${STICKER_PAGE}#photo`, "_blank"); // in the click itself, or the browser blocks it
+  stickerErr(box, stickerWin ? "" : (TRY_TXT[lang] || TRY_TXT.en).popup);
+}
+// sticker.html (opened above) asks for the photo when it is ready; only that tab, only this origin
+addEventListener("message", (e) => {
+  if (e.origin !== location.origin || !stickerWin || e.source !== stickerWin || e.data?.type !== "sc:want" || !stickerPhoto) return;
+  stickerWin.postMessage({ type: "sc:photo", name: stickerPhoto.name, blob: stickerPhoto.blob }, location.origin);
+});
 
 // gifts: on hover the tiles dim and one gift of the cover (the next one each time) plays over them
 function giftPeek(media, keys) {
@@ -265,7 +338,15 @@ function setupTryCovers() {
     const kind = btn.closest("[data-try]")?.dataset.try;
     if (kind === "gifts") Gifts.play(btn.closest("[data-key]")?.dataset.key || p.cover.gifts[0], { returnFocus: btn });
     else if (kind === "novel") openNovel(p, btn);
-    else if (kind === "page") location.href = p.links.page;
+  });
+  document.addEventListener("click", (e) => {
+    const box = e.target.closest(".try-sticker");
+    if (!box) return;
+    if (e.target.closest(".try-go")) stickerGo(box);
+    else if (e.target.closest(".try-drop")) { stickerDrop(); box.querySelector(".try-pick").focus?.(); }
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.matches(".try-pick input[type=file]")) stickerPick(e.target);
   });
 }
 
@@ -613,7 +694,7 @@ function renderHome() {
   $("#showcase").innerHTML = picks.map((p) => {
     const kind = tryKind(p);
     return `<article class="show reveal"${hrefAttr(p)}>
-      <div class="show-media"${kind ? ` data-try="${kind}"` : ""}>${coverHTML(p)}${kind ? tryHTML(p) : ""}</div>
+      <div class="show-media${kind === "sticker" && stickerPhoto ? " has-photo" : ""}"${kind ? ` data-try="${kind}"` : ""}>${coverHTML(p)}${kind ? tryHTML(p, kind) : ""}</div>
       <div class="show-body">
         ${cardParts(p)}
       </div>
