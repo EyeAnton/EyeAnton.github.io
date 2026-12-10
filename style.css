@@ -746,3 +746,38 @@ body:has(.nv-dock:not(.away)) .fc { --fc-lift: calc(var(--nv-mini, 168px) + 12px
   transition: transform .45s cubic-bezier(.2, .85, .25, 1);
 }
 @media (prefers-reduced-motion: reduce) { .lb, .lb img { transition: none; } }
+
+/* ---- home covers you can try (tryKind / setupTryCovers in app.js): «Try ▶» pill on the cover; hover — a gift plays
+   (gifts), a frame with a line of the novel (novel), the glyph sways (sticker-creator); touch screens — only the pill ---- */
+.show-media .try-btn { position: absolute; z-index: 3; right: 16px; bottom: 16px; }
+.show-media .try-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.show-media .try-btn:disabled { cursor: progress; filter: saturate(.6); }
+@media (hover: hover) and (pointer: fine) {
+  .show-media .try-btn { opacity: .88; transform: translateY(4px); }
+  .show-media:hover .try-btn, .show-media .try-btn:focus-visible { opacity: 1; transform: translateY(-1px); }
+}
+.gifts img:not(.try-anim) { transition: opacity .35s ease; }
+.peek .gifts img:not(.try-anim) { opacity: .18; }
+.try-anim { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.peek .try-anim { opacity: 1; }
+.try-peek { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.peek .try-peek { opacity: 1; }
+.try-peek img { width: 100%; height: 100%; object-fit: cover; }
+.try-peek p {
+  position: absolute; left: 16px; right: 16px; bottom: 72px; margin: 0; max-width: 440px;
+  padding: 12px 16px; border-radius: var(--radius-sm); background: rgba(5, 10, 24, .82); border: 1px solid var(--line);
+  font-size: var(--fs-sm); line-height: 1.4; color: var(--text); translate: 0 8px; transition: translate .45s var(--ease);
+}
+.peek .try-peek p { translate: 0 0; }
+.try-peek b { display: block; margin-bottom: 2px; font-size: 11px; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--red-300); }
+[data-try="page"]:hover .glyph { animation: try-sway 1.6s ease-in-out infinite; }
+@keyframes try-sway { 0%, 100% { transform: rotate(0) scale(1); } 30% { transform: rotate(-4deg) scale(1.04); } 70% { transform: rotate(3deg) scale(1.04); } }
+/* the novel window opened from the home page: «Open the case» under it; folded, it leaves no square in the corner */
+.nv-case { display: none; position: fixed; z-index: 86; left: 50%; bottom: 14px; translate: -50% 0; }
+html.nv-lock .nv-case:not([hidden]) { display: inline-flex; }
+body[data-page="home"] .nv-dock:not(.open) { opacity: 0; pointer-events: none; visibility: hidden; transition: transform .6s cubic-bezier(.2, .85, .25, 1), opacity .45s ease, visibility 0s .6s; }
+body[data-page="home"]:has(.nv-dock:not(.open)) .fc { --fc-lift: initial; }
+@media (prefers-reduced-motion: reduce) {
+  .show-media .try-btn, .gifts img, .try-anim, .try-peek, .try-peek p { transition: none; transform: none; }
+  [data-try="page"]:hover .glyph { animation: none; }
+}

@@ -144,6 +144,131 @@ function setupCardLinks() {
   });
 }
 
+// Home covers you can try right on the card: a «Try ▶» pill (a real button, so the card link above ignores it).
+// gifts — the gift overlay of gifts.js (hover: one gift plays on the cover); novel — the novel window of novel.js,
+// loaded on demand (hover: a line from the first novel); page — sticker-creator, its links.page (hover: the glyph sways).
+// No data / asset — just the pill, nothing breaks.
+const TRY_TXT = {
+  ru: { try: "Попробовать", tryL: (t) => `Попробовать: ${t}`, open: "Открыть кейс" },
+  en: { try: "Try it", tryL: (t) => `Try it: ${t}`, open: "Open the case" },
+};
+const tryHover = () => matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const novelBlock = (p) => p.page?.find((b) => b.type === "novel" && b.src && b.visible !== false);
+function tryKind(p) {
+  if (EDITOR) return "";
+  if (p.cover?.gifts?.length) return window.Gifts ? "gifts" : "";
+  if (novelBlock(p)) return "novel";
+  if (p.id === "sticker-creator" && p.links.page) return "page";
+  return "";
+}
+function tryHTML(p) {
+  const t = TRY_TXT[lang] || TRY_TXT.en;
+  return `<button class="btn small try-btn" type="button" data-try-id="${esc(p.id)}" aria-label="${esc(t.tryL(p.title[lang]))}">${esc(t.try)} ▶</button>`;
+}
+
+// gifts: on hover the tiles dim and one gift of the cover (the next one each time) plays over them
+function giftPeek(media, keys) {
+  const webkit = /AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|Edg)\//.test(navigator.userAgent);
+  let i = 0, node = null;
+  media.dataset.key = keys[0];
+  media.addEventListener("mouseenter", () => {
+    if (!tryHover() || node) return;
+    const key = (media.dataset.key = keys[i++ % keys.length]);
+    const mine = (node = document.createElement(webkit ? "img" : "video"));
+    Gifts.warmUp().then((d) => {
+      const g = d.items.find((x) => x.key === key), src = webkit ? g?.preview_webp_safari : g?.preview_webm;
+      if (node !== mine || !src) return;
+      mine.className = "gift-anim try-anim";
+      if (webkit) mine.alt = "";
+      else Object.assign(mine, { muted: true, loop: true, playsInline: true, autoplay: true });
+      mine.addEventListener(webkit ? "load" : "playing", () => node === mine && media.classList.add("peek"), { once: true });
+      mine.src = src;
+      media.querySelector(".cover").append(mine);
+    });
+  });
+  media.addEventListener("mouseleave", () => {
+    const old = node;
+    node = null;
+    media.classList.remove("peek");
+    if (old) setTimeout(() => { old.pause?.(); old.remove(); }, 350);
+  });
+}
+
+// novel: on hover a frame of the first suggested novel with its first line, as in the player
+let peekLine = null;
+function novelLine(src) {
+  const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  return (peekLine ||= get(src).then((lib) => {
+    const base = src.replace(/[^/]*$/, "");
+    const n = lib.screens ? { src: src.slice(base.length) } : (lib.novels || []).filter((x) => x.free).sort((a, b) => a.minutes - b.minutes)[0];
+    if (!n) return null;
+    const url = base + n.src, dir = url.replace(/[^/]*$/, "");
+    return (lib.screens ? Promise.resolve(lib) : get(url)).then((nv) => {
+      const s = Object.values(nv.screens || {}).find((x) => x.t === "dialog" && x.who && nv.chars?.[x.who]?.name && x.text?.replace(/[.…!?\s]/g, "").length > 12);
+      return s ? { bg: s.bg ? dir + s.bg : "", name: nv.chars[s.who].name, text: s.text } : null;
+    });
+  }).catch(() => null));
+}
+function novelPeek(media, src) {
+  media.addEventListener("mouseenter", () => {
+    if (!tryHover() || media.querySelector(".try-peek")) return media.classList.add("peek");
+    novelLine(src).then((l) => {
+      if (!l || media.querySelector(".try-peek")) return;
+      media.querySelector(".cover").insertAdjacentHTML("beforeend", `<div class="try-peek" aria-hidden="true">
+        ${l.bg ? `<img src="${esc(l.bg)}" alt="">` : ""}<p><b>${esc(l.name)}</b>${esc(l.text)}</p></div>`);
+      if (media.matches(":hover")) requestAnimationFrame(() => media.classList.add("peek"));
+    });
+  });
+  media.addEventListener("mouseleave", () => media.classList.remove("peek"));
+}
+
+// novel.js / novel.css live on project.html; the home page loads them on the first «Try»
+let novelJs = null;
+const loadNovel = () => (window.Novel ? Promise.resolve() : (novelJs ||= new Promise((ok, fail) => {
+  const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "novel.css" });
+  const js = Object.assign(document.createElement("script"), { src: "novel.js", onload: ok, onerror: fail });
+  document.head.append(css, js);
+})));
+function openNovel(p, btn) {
+  const t = TRY_TXT[lang] || TRY_TXT.en, src = imgSrc(novelBlock(p).src), page = pageURL(p);
+  const fallback = () => page && (location.href = page);
+  btn.disabled = true;
+  loadNovel().then(() => {
+    // an invisible novel block, kept in <body>: render() → Novel.mount(document) finds it again after a language switch
+    let host = $("#nvHome");
+    if (!host) {
+      host = Object.assign(document.createElement("div"), { id: "nvHome", hidden: true });
+      document.body.append(host); // folded, the window leaves no square in the corner here (style.css, «try» covers)
+    }
+    if (host.firstElementChild?.dataset.src !== src) host.innerHTML = `<div class="nv" data-src="${esc(src)}"></div>`;
+    let link = $(".nv-case");
+    if (!link) document.body.append(link = Object.assign(document.createElement("a"), { className: "btn small nv-case" }));
+    link.href = page;
+    link.textContent = `${t.open} →`;
+    link.hidden = !page;
+    Novel.mount(document, { lang });
+    let tries = 0;
+    const wait = () => {
+      if ($(".nv-dock")) { btn.disabled = false; return Novel.open(); }
+      if (++tries > 60) { btn.disabled = false; return fallback(); }
+      setTimeout(wait, 100);
+    };
+    wait();
+  }, () => { btn.disabled = false; fallback(); });
+}
+
+function setupTryCovers() {
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".try-btn");
+    const p = btn && PROJECTS.find((x) => x.id === btn.dataset.tryId);
+    if (!p) return;
+    const kind = btn.closest("[data-try]")?.dataset.try;
+    if (kind === "gifts") Gifts.play(btn.closest("[data-key]")?.dataset.key || p.cover.gifts[0], { returnFocus: btn });
+    else if (kind === "novel") openNovel(p, btn);
+    else if (kind === "page") location.href = p.links.page;
+  });
+}
+
 const tagsHTML = (tags) => `<div class="tags" data-gap="card.tags">${tags.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div>`;
 
 // What a project card shows, the same on the home page and in the catalog. site.card (admin → «Избранные проекты»):
@@ -486,13 +611,19 @@ function renderHome() {
   let picks = PROJECTS.filter((p) => p.home);
   if (!picks.length) picks = PROJECTS.slice(0, 4);
   $("#showcase").innerHTML = picks.map((p) => {
+    const kind = tryKind(p);
     return `<article class="show reveal"${hrefAttr(p)}>
-      <div class="show-media">${coverHTML(p)}</div>
+      <div class="show-media"${kind ? ` data-try="${kind}"` : ""}>${coverHTML(p)}${kind ? tryHTML(p) : ""}</div>
       <div class="show-body">
         ${cardParts(p)}
       </div>
     </article>`;
   }).join("");
+  for (const m of document.querySelectorAll("#showcase [data-try]")) {
+    const p = PROJECTS.find((x) => x.id === m.querySelector(".try-btn").dataset.tryId);
+    if (m.dataset.try === "gifts") giftPeek(m, p.cover.gifts);
+    else if (m.dataset.try === "novel") novelPeek(m, imgSrc(novelBlock(p).src));
+  }
 
   // stack ticker: the curated profile.stack rows (not raw project tags — those include libraries),
   // repeated 4× so a short row still covers wide screens; the -50% keyframe loops over two copies
@@ -1429,6 +1560,7 @@ if (PAGE) {
   setupStackTips();
   setupUnbox($(".hero .unbox"));
   setupCardLinks();
+  setupTryCovers();
 
   if (EDITOR) {
     bootEditor();
