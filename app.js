@@ -621,8 +621,7 @@ function renderHome() {
   }).join("");
   for (const m of document.querySelectorAll("#showcase [data-try]")) {
     const p = PROJECTS.find((x) => x.id === m.querySelector(".try-btn").dataset.tryId);
-    if (m.dataset.try === "gifts") giftPeek(m, p.cover.gifts);
-    else if (m.dataset.try === "novel") novelPeek(m, imgSrc(novelBlock(p).src));
+    if (m.dataset.try === "novel") novelPeek(m, imgSrc(novelBlock(p).src));
   }
 
   // stack ticker: the curated profile.stack rows (not raw project tags — those include libraries),
