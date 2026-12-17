@@ -82,8 +82,7 @@ approximate (privacy signals, blockers, repeated visits, and a click can
 precede an observed impression). Reuse the supported UTM tags; don't create
 recipient-specific links.
 
-The poster gallery also uses `video_tile_santa_click`, `video_tile_maiden_click`
-and `video_tile_sheep_click` for genuine selections of the three fixed tiles.
+The poster gallery uses fixed `video_tile_{anticafe,santa,sheep,fairy,maiden}_click` events for deliberate tile selections. Muted, in-card loops do not log a play or touch the modal player.
 A tile selection is intent; `video_sample_play` now marks actual playback of
 any gallery clip in the built-in player (first only). The external/direct video
 fallback may not produce a playback event. `section_view_soft_skills` measures

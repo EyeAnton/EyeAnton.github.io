@@ -35,6 +35,8 @@
     ["video_novels_case", "video_novels_case_click"],
   ]);
   const VIDEO_TILES = new Map([
+    ["anticafe", "video_tile_anticafe_click"],
+    ["fairy", "video_tile_fairy_click"],
     ["santa", "video_tile_santa_click"],
     ["maiden", "video_tile_maiden_click"],
     ["sheep", "video_tile_sheep_click"],

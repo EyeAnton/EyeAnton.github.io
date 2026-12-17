@@ -104,7 +104,7 @@ def llms(site, data):
         out += [f"## {tx('showcase', 'show.title') or 'Projects'}", ""]
         if tx("showcase", "video.title"):
             out += [f"### {tx('showcase', 'video.title')}", "", tx("showcase", "video.benefit"), ""]
-            for key in ("santa", "maiden", "sheep"):
+            for key in ("anticafe", "santa", "sheep", "fairy", "maiden"):
                 title = tx("showcase", f"video.{key}Title")
                 if title:
                     out.append(f"- [{title}]({BASE}assets/video/{key}.mp4)")

@@ -11,9 +11,11 @@
 
 From photoreal to stylized: characters, ad concepts and different takes on the same idea.
 
-- [Bad Santa](https://eyeanton.github.io/assets/video/santa.mp4)
-- [Sound on](https://eyeanton.github.io/assets/video/maiden.mp4)
-- [One last revision](https://eyeanton.github.io/assets/video/sheep.mp4)
+- [Photorealism](https://eyeanton.github.io/assets/video/anticafe.mp4)
+- [Ad Spot](https://eyeanton.github.io/assets/video/santa.mp4)
+- [Comedy Reel](https://eyeanton.github.io/assets/video/sheep.mp4)
+- [Children’s Stories](https://eyeanton.github.io/assets/video/fairy.mp4)
+- [Character Reel](https://eyeanton.github.io/assets/video/maiden.mp4)
 - [Discuss a video](https://eyeanton.github.io/contact.html)
 
 - [Virtual Gifts](https://eyeanton.github.io/project.html?id=virtual-gifts) (2026, Design) — A collection of animated virtual gifts for a dating app: from the idea to a full-screen animation with sound. Tags: AI 3D, Motion, Art direction, VP9 alpha.
