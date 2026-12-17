@@ -98,6 +98,7 @@
     video.play().catch(() => { if (player.open) error.hidden = false; });
   });
 
+  player.querySelector(".poster-close").addEventListener("click", () => player.close());
   player.addEventListener("keydown", event => {
     if (event.key !== "Escape" || !player.open) return;
     event.preventDefault();

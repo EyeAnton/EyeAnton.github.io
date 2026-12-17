@@ -811,7 +811,7 @@ body[data-page="home"]:has(.nv-dock:not(.open)) .fc { --fc-lift: initial; }
 .poster-tile > .poster-preview.is-playing { opacity: 1; }
 .poster-tile::after { content: ""; z-index: 0; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgb(5 8 16 / .98) 1%, rgb(5 8 16 / .72) 24%, transparent 59%); }
 .poster-tile:is(:hover,:focus-visible) > img { transform: scale(1.045); }
-.poster-tile:focus-visible, .poster-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.poster-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .poster-label {
   z-index: 1; position: absolute; bottom: 0; left: 0; right: 0; display: grid; gap: .3em;
   padding: clamp(10px,7cqw,17px); text-shadow: 0 1px 3px #000;
@@ -826,16 +826,28 @@ body[data-page="home"]:has(.nv-dock:not(.open)) .fc { --fc-lift: initial; }
 .poster-play svg { width: 55%; }
 .poster-actions { margin-top: 20px; }
 #poster-player {
-  width: min(92vw,950px); max-width: none; max-height: 95dvh; padding: clamp(12px,2vw,20px);
-  color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 18px;
+  /* Size to the video itself, not a landscape dialog container. */
+  width: min(calc(100vw - 24px), 50.625vh, 540px);
+  width: min(calc(100vw - 24px), 50.625dvh, 540px);
+  max-width: none; max-height: none; padding: 0;
+  color: #fff; background: transparent; border: 0;
+  border-radius: 14px; overflow: hidden;
 }
-#poster-player::backdrop { background: rgb(0 0 0 / .83); backdrop-filter: blur(5px); }
-.poster-player-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.poster-player-head h2 { margin: 0; font: var(--fw-medium) clamp(16px,3vw,24px)/1.2 var(--font); }
-.poster-close { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--pill); background: var(--surface); color: var(--text); cursor: pointer; }
-.poster-close [aria-hidden] { font-size: 21px; line-height: .9; }
-#poster-player video { display: block; margin: 0 auto; width: 100%; max-height: 76dvh; background: #000; }
-.poster-error { margin: 8px 0 0; text-align: center; }
+#poster-player::backdrop { background: rgb(0 0 0 / .87); }
+.poster-player-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.poster-close {
+  position: absolute; z-index: 1; top: 8px; right: 8px;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: rgb(0 0 0 / .5); color: #fff; cursor: pointer;
+}
+.poster-close:hover { background: rgb(0 0 0 / .73); }
+.poster-close:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+#poster-player video { display: block; width: 100%; height: auto; background: #000; border-radius: inherit; }
+.poster-error { position: absolute; z-index: 1; inset: auto 8px 52px; margin: 0; text-align: center; }
+.poster-error a { display: inline-block; background: #111; color: #fff; padding: 7px 10px; border-radius: 8px; }
 .skill-pair {
   display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,.6fr); gap: clamp(16px,3vw,32px); align-items: start;
 }

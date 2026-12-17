@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="alternate" type="text/markdown" href="llms.txt" title="The site as Markdown for AI agents">
   <link rel="stylesheet" href="design-system.css?v=f5b725dd">
-  <link rel="stylesheet" href="style.css?v=cee86bf4">
+  <link rel="stylesheet" href="style.css?v=rounded-player">
   <link rel="stylesheet" href="https://eyeanton.github.io/feedback-chat/chat.css">
   <link rel="stylesheet" href="case.css?v=30d353b4">
   <link rel="stylesheet" href="gifts.css?v=3c4cb6fc">
@@ -173,11 +173,9 @@
   </main>
 
   <dialog id="poster-player" aria-labelledby="poster-player-title">
-    <div class="poster-player-head">
-      <h2 id="poster-player-title"></h2>
-      <form method="dialog"><button type="submit" class="poster-close" autofocus><span data-i18n="video.close">Закрыть</span><span aria-hidden="true">×</span></button></form>
-    </div>
-    <video id="generative-video-sample" controls playsinline preload="none" aria-labelledby="poster-player-title"></video>
+    <h2 id="poster-player-title" class="poster-player-sr"></h2>
+    <button type="button" class="poster-close" autofocus><span class="poster-player-sr" data-i18n="video.close">Закрыть</span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <video id="generative-video-sample" width="540" height="960" controls playsinline preload="none" aria-labelledby="poster-player-title"></video>
     <p class="poster-error" hidden><a data-i18n="video.download">Открыть видео отдельно</a></p>
   </dialog>
 
@@ -193,7 +191,7 @@
   <script src="guest.js?v=0488b29b"></script>
 
   <script src="gifts.js?v=2c0ff821"></script>
-  <script src="poster-gallery.js?v=a139babc" defer></script>
+  <script src="poster-gallery.js?v=rounded-player" defer></script>
   <script src="app.js?v=597db1e8"></script>
 </body>
 </html>
