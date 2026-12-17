@@ -16,7 +16,7 @@ function browser(url, { active = true, gpc = false, dnt = null, useTracker = fal
   const requests = [];
   const events = [];
   const scripts = [];
-  const blocks = ["skills", "video", "projects", "tools", "experience", "contact", "injected"].map(blockMetric => ({ dataset: { blockMetric } }));
+  const blocks = ["skills", "soft_skills", "video", "projects", "tools", "experience", "contact", "injected"].map(blockMetric => ({ dataset: { blockMetric } }));
   const observed = new Set();
   let observer;
   const sampleListeners = new Map();
@@ -90,9 +90,9 @@ function browser(url, { active = true, gpc = false, dnt = null, useTracker = fal
       if (observed.has(target)) observer([{ target, isIntersecting: ratio > 0, intersectionRatio: ratio }]);
     },
     play: isTrusted => sampleListeners.get("playing")?.({ isTrusted }),
-    click: (href, { type = "click", button = 0, isTrusted = true, actionMetric, inSection = true } = {}) => listeners.get(type)?.({
+    click: (href, { type = "click", button = 0, isTrusted = true, actionMetric, videoTile, inSection = true } = {}) => listeners.get(type)?.({
       isTrusted, type, button, target: {
-        closest: () => ({ href, dataset: { actionMetric }, closest: sel => sel === "#generative-video" && inSection }),
+        closest: () => ({ href, dataset: { actionMetric, videoTile }, closest: sel => sel === "#generative-video" && inSection }),
       },
     }),
   };
@@ -162,6 +162,7 @@ function browser(url, { active = true, gpc = false, dnt = null, useTracker = fal
   how.play(true);
   how.policy("visible");
   how.view("skills", 0.5);
+  how.view("soft_skills", 0.67);
   how.view("video", 0.5);
   how.view("video", 1);
   how.view("projects", 0.6);
@@ -178,11 +179,18 @@ function browser(url, { active = true, gpc = false, dnt = null, useTracker = fal
   how.click("/project.html?id=private", { actionMetric: "video_novels_case", type: "auxclick", button: 1 });
   how.click("/project.html?id=private", { actionMetric: "video_gifts_case" });
   how.click("/project.html?id=private", { actionMetric: "video_private" });
+  how.click("/assets/video/santa.mp4?another_private=123", { videoTile: "santa", isTrusted: false });
+  how.click("/assets/video/santa.mp4?another_private=123", { videoTile: "santa" });
+  how.click("/assets/video/santa.mp4", { videoTile: "santa" });
+  how.click("/assets/video/private.mp4", { videoTile: "private" });
+  how.click("/assets/video/sheep.mp4", { videoTile: "sheep", inSection: false });
+  how.click("/assets/video/maiden.mp4", { videoTile: "maiden", type: "auxclick", button: 1 });
   how.start();
   assert.deepEqual(how.events, [
-    undefined, "section_view_skills", "section_view_video", "section_view_projects",
+    undefined, "section_view_skills", "section_view_soft_skills", "section_view_video", "section_view_projects",
     "section_view_tools", "section_view_experience", "section_view_contact",
     "video_sample_play", "video_brief_click", "video_novels_case_click", "video_gifts_case_click",
+    "video_tile_santa_click", "video_tile_maiden_click",
   ]);
   assert.equal(b.window.portfolioBeforeAnalytics("event", { name: "section_view_video" }), false);
 
@@ -196,9 +204,10 @@ function browser(url, { active = true, gpc = false, dnt = null, useTracker = fal
     const landing = browser(root + "?private=secret&" + campaign + "#private", { useTracker: true });
     landing.view("video", 0.9);
     landing.click("/contact.html?private=secret", { actionMetric: "video_brief" });
+    landing.click("/assets/video/sheep.mp4?private=secret", { videoTile: "sheep" });
     landing.play(true);
     await new Promise(resolve => setImmediate(resolve));
-    assert.deepEqual(landing.requests.map(x => x.body.payload.name), [undefined, "section_view_video", "video_brief_click", "video_sample_play"]);
+    assert.deepEqual(landing.requests.map(x => x.body.payload.name), [undefined, "section_view_video", "video_brief_click", "video_tile_sheep_click", "video_sample_play"]);
     for (const { body } of landing.requests) {
       assert.equal(body.payload.url, root + "?" + campaign);
       assert.equal(body.payload.data, undefined);

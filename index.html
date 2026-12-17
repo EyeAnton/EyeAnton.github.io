@@ -20,11 +20,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="alternate" type="text/markdown" href="llms.txt" title="The site as Markdown for AI agents">
   <link rel="stylesheet" href="design-system.css?v=f5b725dd">
-  <link rel="stylesheet" href="style.css?v=d0238e85">
+  <link rel="stylesheet" href="style.css?v=335405d6">
   <link rel="stylesheet" href="https://eyeanton.github.io/feedback-chat/chat.css">
   <link rel="stylesheet" href="case.css?v=30d353b4">
   <link rel="stylesheet" href="gifts.css?v=3c4cb6fc">
-  <script defer src="analytics.js?v=d9b0ac95"></script>
+  <script defer src="analytics.js?v=21ccf259"></script>
   <style id="baked-hidden">html:not(.i18n-ready) :is([data-block="areas"] [data-i18n="areas.eyebrow"], [data-block="showcase"] [data-i18n="show.eyebrow"], [data-block="exp"] [data-i18n="exp.eyebrow"], [data-block="areas"] [data-i18n="areas.text"], [data-block="hero"] [data-i18n="hero.where"], [data-block="hero"] [data-i18n="hero.lead"], .top nav a[data-i18n="nav.work"], .top nav a[data-i18n="nav.contact"], .top nav a[data-i18n="nav.home"], [data-block="stats"]) { display: none !important; }</style>
 </head>
 <body data-page="home">
@@ -62,53 +62,70 @@
 
     <section data-block="stats" id="numbers"><div class="stats" id="stats"></div></section>
 
-    <section class="block" data-block="areas" id="about">
-      <div class="sec-head reveal">
-        <p class="eyebrow" data-i18n="areas.eyebrow"></p>
-        <h2 data-block-metric="skills" data-i18n="areas.title">Что я делаю</h2>
-        <p data-i18n="areas.text"></p>
-      </div>
-      <div class="areas" id="areas"></div>
-      <div class="soft reveal">
-        <span class="eyebrow" data-i18n="soft.title">Soft skills</span>
-        <div class="tags" id="soft"></div>
-      </div>
-    </section>
-
-    <section id="generative-video" class="block video-work" data-block="generativeVideo" aria-labelledby="video-work-title">
-      <div class="video-work-panel">
-        <div class="video-work-copy">
-          <p class="eyebrow" data-i18n="video.eyebrow">AI-видео · моушн-дизайн</p>
-          <h2 id="video-work-title" data-block-metric="video" data-i18n="video.title">Генеративное видео</h2>
-          <p class="video-work-lead" data-i18n="video.lead">Делаю фотореалистичные и стилизованные ролики. Сохраняю лицо героя, костюм и визуальный стиль от кадра к кадру.</p>
-          <p data-i18n="video.benefit">Из одной идеи собираю несколько версий: меняю персонажа, первый кадр или монтаж, чтобы сравнить варианты до запуска.</p>
-          <div class="video-work-actions">
-            <a class="btn" data-action-metric="video_brief" href="contact.html" data-i18n="video.cta">Обсудить ролик</a>
-            <a class="btn ghost" data-action-metric="video_gifts_case" href="project.html?id=virtual-gifts#pipeline" data-i18n="video.gifts">Кейс Virtual Gifts</a>
-          </div>
-        </div>
-        <figure class="video-work-demo">
-          <video id="generative-video-sample" controls playsinline preload="none" disablepictureinpicture
-            aria-labelledby="video-sample-title"
-            poster="/emotions-club/assets/promo/promo_2.webp"
-            src="/emotions-club/assets/promo/promo_2.mp4">
-            <a href="/emotions-club/assets/promo/promo_2.mp4" data-i18n="video.download">Открыть видео</a>
-          </video>
-          <figcaption>
-            <span id="video-sample-title" data-i18n="video.sample">Visual Novels · промо приложения</span>
-            <a data-action-metric="video_novels_case" href="project.html?id=emotions-club#promo" data-i18n="video.novels">Кейс Visual Novels →</a>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section class="block" data-block="showcase" id="work">
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="show.eyebrow"></p>
         <h2 data-block-metric="projects" data-i18n="show.title">Мои проекты</h2>
       </div>
+      <section id="generative-video" class="poster-gallery" aria-labelledby="video-work-title">
+        <div class="poster-gallery-head">
+          <div>
+            <p class="eyebrow" data-i18n="video.eyebrow">AI-видео · моушн-дизайн</p>
+            <h3 id="video-work-title" data-block-metric="video" data-i18n="video.title">Генеративное видео</h3>
+          </div>
+          <p data-i18n="video.benefit">От фотореализма до стилизации: персонажи, реклама и разные версии одной идеи.</p>
+        </div>
+        <ul class="poster-list">
+          <li>
+            <a class="poster-tile" href="assets/video/santa.mp4" data-video-tile="santa">
+              <img src="assets/video/santa.webp" alt="" width="450" height="675" loading="lazy" decoding="async">
+              <span class="poster-label">
+                <span class="poster-category" data-i18n="video.santaKind">Рекламный концепт</span>
+                <strong data-poster-title data-i18n="video.santaTitle">Злой Санта</strong>
+              </span>
+              <span class="poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="poster-tile" href="assets/video/sheep.mp4" data-video-tile="sheep">
+              <img src="assets/video/sheep.webp" alt="" width="450" height="675" loading="lazy" decoding="async">
+              <span class="poster-label">
+                <span class="poster-category" data-i18n="video.sheepKind">Комедийный рилс</span>
+                <strong data-poster-title data-i18n="video.sheepTitle">Последняя правка</strong>
+              </span>
+              <span class="poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="poster-tile" href="assets/video/maiden.mp4" data-video-tile="maiden">
+              <img src="assets/video/maiden.webp" alt="" width="450" height="675" loading="lazy" decoding="async">
+              <span class="poster-label">
+                <span class="poster-category" data-i18n="video.maidenKind">Персонажный рилс</span>
+                <strong data-poster-title data-i18n="video.maidenTitle">Смотреть со звуком</strong>
+              </span>
+              <span class="poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.3v13.4L19 12 8 5.3Z"/></svg></span>
+            </a>
+          </li>
+        </ul>
+        <div class="poster-actions"><a class="btn" data-action-metric="video_brief" href="contact.html" data-i18n="video.cta">Обсудить ролик</a></div>
+      </section>
       <div class="showcase" id="showcase"></div>
       <div class="center reveal"><a class="btn ghost" href="projects.html" data-i18n="show.all">Все проекты →</a></div>
+    </section>
+
+    <section class="block skill-pair" data-block="areas" id="about" aria-labelledby="skills-title">
+      <div class="skill-main">
+        <div class="sec-head">
+          <p class="eyebrow" data-i18n="areas.eyebrow"></p>
+          <h2 id="skills-title" data-block-metric="skills" data-i18n="areas.title">Что я делаю</h2>
+          <p data-i18n="areas.text"></p>
+        </div>
+        <div class="areas" id="areas"></div>
+      </div>
+      <div class="skill-soft">
+        <div class="sec-head"><h2 data-block-metric="soft_skills" data-i18n="soft.title">Soft skills</h2></div>
+        <div class="tags" id="soft"></div>
+      </div>
     </section>
 
     <section class="stack-sec" data-block="stack" id="tools" aria-labelledby="stackTitle">
@@ -135,6 +152,15 @@
     </section>
   </main>
 
+  <dialog id="poster-player" aria-labelledby="poster-player-title">
+    <div class="poster-player-head">
+      <h2 id="poster-player-title"></h2>
+      <form method="dialog"><button type="submit" class="poster-close" autofocus><span data-i18n="video.close">Закрыть</span><span aria-hidden="true">×</span></button></form>
+    </div>
+    <video id="generative-video-sample" controls playsinline preload="none" aria-labelledby="poster-player-title"></video>
+    <p class="poster-error" hidden><a data-i18n="video.download">Открыть видео отдельно</a></p>
+  </dialog>
+
   <footer class="foot">
     <div class="foot-row">
       <span>© <span id="year"></span> Anton Egorov</span>
@@ -147,6 +173,7 @@
   <script src="guest.js?v=0488b29b"></script>
 
   <script src="gifts.js?v=2c0ff821"></script>
+  <script src="poster-gallery.js?v=e55cdba2" defer></script>
   <script src="app.js?v=597db1e8"></script>
 </body>
 </html>

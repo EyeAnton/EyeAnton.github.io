@@ -20,15 +20,11 @@
       "visible": false
     },
     {
-      "id": "areas",
-      "visible": true
-    },
-    {
-      "id": "generativeVideo",
-      "visible": true
-    },
-    {
       "id": "showcase",
+      "visible": true
+    },
+    {
+      "id": "areas",
       "visible": true
     },
     {
@@ -46,16 +42,19 @@
   ],
   "text": {
     "ru": {
+      "video.santaTitle": "Злой Санта",
+      "video.santaKind": "Рекламный концепт",
+      "video.sheepTitle": "Последняя правка",
+      "video.sheepKind": "Комедийный рилс",
+      "video.maidenTitle": "Смотреть со звуком",
+      "video.maidenKind": "Персонажный рилс",
+      "video.close": "Закрыть",
       "video.heroLink": "Генеративное видео",
       "video.eyebrow": "AI-видео · моушн-дизайн",
       "video.title": "Генеративное видео",
-      "video.lead": "Делаю фотореалистичные и стилизованные ролики. Сохраняю лицо героя, костюм и визуальный стиль от кадра к кадру.",
-      "video.benefit": "Из одной идеи собираю несколько версий: меняю персонажа, первый кадр или монтаж, чтобы сравнить варианты до запуска.",
+      "video.benefit": "От фотореализма до стилизации: персонажи, реклама и разные версии одной идеи.",
       "video.cta": "Обсудить ролик",
-      "video.gifts": "Кейс Virtual Gifts",
-      "video.novels": "Кейс Visual Novels →",
-      "video.sample": "Visual Novels · промо приложения",
-      "video.download": "Открыть видео",
+      "video.download": "Открыть видео отдельно",
       "brand": "EyeAnton",
       "nav.home": "Главная",
       "nav.work": "Проекты",
@@ -105,16 +104,19 @@
       "online": "Онлайн"
     },
     "en": {
+      "video.santaTitle": "Bad Santa",
+      "video.santaKind": "Spec commercial",
+      "video.sheepTitle": "One last revision",
+      "video.sheepKind": "Comedy short",
+      "video.maidenTitle": "Sound on",
+      "video.maidenKind": "Character short",
+      "video.close": "Close",
       "video.heroLink": "Generative video",
       "video.eyebrow": "AI video · motion design",
       "video.title": "Generative video",
-      "video.lead": "I make photoreal and stylized videos, keeping character likeness, wardrobe and art direction consistent across shots.",
-      "video.benefit": "I develop multiple versions from one idea: swap the character, opening shot or edit to compare approaches before launch.",
+      "video.benefit": "From photoreal to stylized: characters, ad concepts and different takes on the same idea.",
       "video.cta": "Discuss a video",
-      "video.gifts": "Virtual Gifts case study",
-      "video.novels": "Visual Novels case study →",
-      "video.sample": "Visual Novels · app promo",
-      "video.download": "Open video",
+      "video.download": "Open video in a new view",
       "brand": "EyeAnton",
       "nav.home": "Home",
       "nav.work": "Work",

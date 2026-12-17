@@ -85,25 +85,6 @@ def llms(site, data):
         facts.append(f"CV (PDF): {url(prof['cv']['en'])}")
     out += [f"- {x}" for x in facts] + [""]
 
-    if on.get("areas", True):
-        out += [f"## {tx('areas', 'areas.title') or 'What I do'}", ""]
-        if tx("areas", "areas.text"):
-            out += [tx("areas", "areas.text"), ""]
-        for g in prof.get("skills", []):
-            tools = f" Tools: {', '.join(g['tools'])}." if g.get("tools") else ""
-            out.append(f"- **{L(g['title'])}** — {dot(L(g['d']))}{tools}")
-        soft = prof.get("soft", {}).get("en") or prof.get("soft", {}).get("ru") or []
-        if soft:
-            out += ["", f"{tx('areas', 'soft.title') or 'Soft skills'}: {', '.join(soft)}."]
-        out.append("")
-
-    if on.get("generativeVideo", True) and tx("generativeVideo", "video.title"):
-        out += [f"## {tx('generativeVideo', 'video.title')}", "",
-                tx("generativeVideo", "video.lead"), tx("generativeVideo", "video.benefit"), "",
-                f"- [{tx('generativeVideo', 'video.sample')}]({BASE}project.html?id=emotions-club#promo)",
-                f"- [{tx('generativeVideo', 'video.gifts')}]({BASE}project.html?id=virtual-gifts#pipeline)",
-                f"- [{tx('generativeVideo', 'video.cta')}]({BASE}contact.html)", ""]
-
     if on.get("showcase", True):
         projects = [p for p in data["projects"] if p.get("visible") is not False]
         cats = {c["id"]: L(c) for c in data["categories"]}
@@ -120,9 +101,29 @@ def llms(site, data):
             return line + (f" Links: {', '.join(extra)}." if extra else "")
         home = [p for p in projects if p.get("home")]
         rest = [p for p in projects if not p.get("home")]
-        out += [f"## {tx('showcase', 'show.title') or 'Projects'}", ""] + [item(p) for p in home] + [""]
+        out += [f"## {tx('showcase', 'show.title') or 'Projects'}", ""]
+        if tx("showcase", "video.title"):
+            out += [f"### {tx('showcase', 'video.title')}", "", tx("showcase", "video.benefit"), ""]
+            for key in ("santa", "maiden", "sheep"):
+                title = tx("showcase", f"video.{key}Title")
+                if title:
+                    out.append(f"- [{title}]({BASE}assets/video/{key}.mp4)")
+            out += [f"- [{tx('showcase', 'video.cta')}]({BASE}contact.html)", ""]
+        out += [item(p) for p in home] + [""]
         if rest:
             out += ["## More projects", ""] + [item(p) for p in rest] + [""]
+
+    if on.get("areas", True):
+        out += [f"## {tx('areas', 'areas.title') or 'What I do'}", ""]
+        if tx("areas", "areas.text"):
+            out += [tx("areas", "areas.text"), ""]
+        for g in prof.get("skills", []):
+            tools = f" Tools: {', '.join(g['tools'])}." if g.get("tools") else ""
+            out.append(f"- **{L(g['title'])}** — {dot(L(g['d']))}{tools}")
+        soft = prof.get("soft", {}).get("en") or prof.get("soft", {}).get("ru") or []
+        if soft:
+            out += ["", f"{tx('areas', 'soft.title') or 'Soft skills'}: {', '.join(soft)}."]
+        out.append("")
 
     stack = [x for row in prof.get("stack", []) for x in row]
     if on.get("stack", True) and stack:

@@ -5,6 +5,22 @@
 - Portfolio: https://eyeanton.github.io/
 - CV (PDF): https://eyeanton.github.io/assets/cv-en.pdf
 
+## My projects
+
+### Generative video
+
+From photoreal to stylized: characters, ad concepts and different takes on the same idea.
+
+- [Bad Santa](https://eyeanton.github.io/assets/video/santa.mp4)
+- [Sound on](https://eyeanton.github.io/assets/video/maiden.mp4)
+- [One last revision](https://eyeanton.github.io/assets/video/sheep.mp4)
+- [Discuss a video](https://eyeanton.github.io/contact.html)
+
+- [Virtual Gifts](https://eyeanton.github.io/project.html?id=virtual-gifts) (2026, Design) — A collection of animated virtual gifts for a dating app: from the idea to a full-screen animation with sound. Tags: AI 3D, Motion, Art direction, VP9 alpha.
+- [Visual Novels](https://eyeanton.github.io/project.html?id=emotions-club) (2025, AI & bots) — Interactive visual novels for two players: an agent writes one JSON per story, one ComfyUI flow makes backgrounds, characters with emotions, covers and video covers in one style. 29 novels. Tags: ComfyUI, AI pipeline, Characters, Art direction.
+- [Sticker generator](https://eyeanton.github.io/sticker.html) (2026, AI & bots) — A Telegram bot that turns photos into stickers and stylised portraits through RunningHub AI pipelines. Tags: Python, aiogram, ComfyUI, Docker.
+- [Stasik](https://eyeanton.github.io/stasik-page/) (2026, Hardware) — Firmware for M5Stack (ESP32): a health counter with screen, buttons and sound, over-the-air updates. Plus an Android app that works as its remote. Tags: C++, PlatformIO, M5Unified, Android.
+
 ## What I do
 
 - **AI generation** — Video, imagery and sound for products — from prompt to finished file. Tools: ComfyUI, Nano Banana, Flux, Midjourney, Recraft, Kling, ElevenLabs, Suno.
@@ -13,22 +29,6 @@
 - **Design** — Professional using of the basic design tools. Tools: Figma, Photoshop.
 
 Soft skills: Bridging creative & tech, Process audit & automation, Rapid prototyping, AI tool evaluation, Explaining AI to non-tech teams, Cross-functional collaboration.
-
-## Generative video
-
-I make photoreal and stylized videos, keeping character likeness, wardrobe and art direction consistent across shots.
-I develop multiple versions from one idea: swap the character, opening shot or edit to compare approaches before launch.
-
-- [Visual Novels · app promo](https://eyeanton.github.io/project.html?id=emotions-club#promo)
-- [Virtual Gifts case study](https://eyeanton.github.io/project.html?id=virtual-gifts#pipeline)
-- [Discuss a video](https://eyeanton.github.io/contact.html)
-
-## My projects
-
-- [Virtual Gifts](https://eyeanton.github.io/project.html?id=virtual-gifts) (2026, Design) — A collection of animated virtual gifts for a dating app: from the idea to a full-screen animation with sound. Tags: AI 3D, Motion, Art direction, VP9 alpha.
-- [Visual Novels](https://eyeanton.github.io/project.html?id=emotions-club) (2025, AI & bots) — Interactive visual novels for two players: an agent writes one JSON per story, one ComfyUI flow makes backgrounds, characters with emotions, covers and video covers in one style. 29 novels. Tags: ComfyUI, AI pipeline, Characters, Art direction.
-- [Sticker generator](https://eyeanton.github.io/sticker.html) (2026, AI & bots) — A Telegram bot that turns photos into stickers and stylised portraits through RunningHub AI pipelines. Tags: Python, aiogram, ComfyUI, Docker.
-- [Stasik](https://eyeanton.github.io/stasik-page/) (2026, Hardware) — Firmware for M5Stack (ESP32): a health counter with screen, buttons and sound, over-the-air updates. Plus an Android app that works as its remote. Tags: C++, PlatformIO, M5Unified, Android.
 
 ## Stack & tools
 

@@ -22,6 +22,7 @@
   ]);
   const BLOCKS = new Map([
     ["skills", "section_view_skills"],
+    ["soft_skills", "section_view_soft_skills"],
     ["video", "section_view_video"],
     ["projects", "section_view_projects"],
     ["tools", "section_view_tools"],
@@ -33,9 +34,14 @@
     ["video_gifts_case", "video_gifts_case_click"],
     ["video_novels_case", "video_novels_case_click"],
   ]);
+  const VIDEO_TILES = new Map([
+    ["santa", "video_tile_santa_click"],
+    ["maiden", "video_tile_maiden_click"],
+    ["sheep", "video_tile_sheep_click"],
+  ]);
   const VIDEO_PLAY = "video_sample_play";
   const CONTACT = new Set(["contact_telegram", "contact_email"]);
-  const HOME_EVENTS = new Set([...BLOCKS.values(), ...ACTIONS.values(), VIDEO_PLAY]);
+  const HOME_EVENTS = new Set([...BLOCKS.values(), ...ACTIONS.values(), ...VIDEO_TILES.values(), VIDEO_PLAY]);
 
   function homePage() {
     return ["/", "/index.html"].includes(window.location.pathname);
@@ -113,7 +119,7 @@
     if (!event.isTrusted || (event.type === "auxclick" && event.button !== 1)) return;
     const a = event.target?.closest?.("a[href]");
     if (!a) return;
-    const action = ACTIONS.get(a.dataset?.actionMetric);
+    const action = ACTIONS.get(a.dataset?.actionMetric) || VIDEO_TILES.get(a.dataset?.videoTile);
     if (action && a.closest?.("#generative-video")) trackHomeOnce(action);
     if (!window.umami) return;
     let url;
