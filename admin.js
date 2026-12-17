@@ -682,6 +682,7 @@
     hero: { name: "Первый экран", keys: ["hero.eyebrow", "hero.title", "hero.lead", "hero.where", "hero.cta", "hero.cv"] },
     stats: { name: "Цифры", keys: ["sYears", "sProjects", "sLive"] },
     areas: { name: "Что я делаю", keys: ["areas.eyebrow", "areas.title", "areas.text", "soft.title"] },
+    generativeVideo: { name: "Генеративное видео", keys: ["video.eyebrow", "video.title", "video.lead", "video.benefit", "video.cta", "video.gifts", "video.sample", "video.novels", "video.download"] },
     showcase: { name: "Избранные проекты", keys: ["show.eyebrow", "show.title", "show.all"] },
     stack: { name: "Стек и инструменты", keys: ["stack.title"] },
     exp: { name: "Опыт", keys: ["exp.eyebrow", "exp.title"] },

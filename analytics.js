@@ -20,7 +20,26 @@
     ["utm_campaign", ["creative_2026_12", "creative_2026_12_w2"]],
     ["utm_content", ["a", "b"]],
   ]);
-  const EVENTS = new Set(["contact_telegram", "contact_email"]);
+  const BLOCKS = new Map([
+    ["skills", "section_view_skills"],
+    ["video", "section_view_video"],
+    ["projects", "section_view_projects"],
+    ["tools", "section_view_tools"],
+    ["experience", "section_view_experience"],
+    ["contact", "section_view_contact"],
+  ]);
+  const ACTIONS = new Map([
+    ["video_brief", "video_brief_click"],
+    ["video_gifts_case", "video_gifts_case_click"],
+    ["video_novels_case", "video_novels_case_click"],
+  ]);
+  const VIDEO_PLAY = "video_sample_play";
+  const CONTACT = new Set(["contact_telegram", "contact_email"]);
+  const HOME_EVENTS = new Set([...BLOCKS.values(), ...ACTIONS.values(), VIDEO_PLAY]);
+
+  function homePage() {
+    return ["/", "/index.html"].includes(window.location.pathname);
+  }
 
   function privacyPreference() {
     return navigator.globalPrivacyControl === true ||
@@ -48,7 +67,7 @@
   window.portfolioBeforeAnalytics = (type, payload) => {
     const page = currentPage();
     if (!page || type !== "event" || !payload ||
-        (payload.name != null && !EVENTS.has(payload.name))) return false;
+        (payload.name != null && !CONTACT.has(payload.name) && !(homePage() && HOME_EVENTS.has(payload.name)))) return false;
 
     const safe = {
       website: WEBSITE_ID,
@@ -73,15 +92,30 @@
   script.dataset.excludeHash = "true";
   script.dataset.fetchCredentials = "omit";
   script.dataset.beforeSend = "portfolioBeforeAnalytics";
+  // Deduplicate this bounded set per document, never using storage or a visitor identifier.
+  const seen = new Set();
+  const pending = new Set();
+  function trackHomeOnce(name) {
+    if (!homePage() || !currentPage() || seen.has(name)) return;
+    seen.add(name);
+    if (window.umami) window.umami.track(name);
+    else pending.add(name);
+  }
   script.addEventListener("load", () => {
-    window.umami?.track();
+    if (!window.umami) return;
+    window.umami.track();
+    for (const name of pending) window.umami.track(name);
+    pending.clear();
   }, { once: true });
   document.head.append(script);
 
   function trackContact(event) {
     if (!event.isTrusted || (event.type === "auxclick" && event.button !== 1)) return;
     const a = event.target?.closest?.("a[href]");
-    if (!a || !window.umami) return;
+    if (!a) return;
+    const action = ACTIONS.get(a.dataset?.actionMetric);
+    if (action && a.closest?.("#generative-video")) trackHomeOnce(action);
+    if (!window.umami) return;
     let url;
     try { url = new URL(a.href, window.location.href); } catch { return; }
     if (url.protocol === "mailto:") {
@@ -89,6 +123,35 @@
     } else if (url.protocol === "tg:" ||
       (url.protocol === "https:" && ["t.me", "telegram.me", "www.telegram.me"].includes(url.hostname))) {
       window.umami.track("contact_telegram");
+    }
+  }
+
+  if (homePage()) {
+    const poster = document.getElementById("generative-video-sample");
+    poster?.addEventListener("playing", event => {
+      if (event.isTrusted && document.visibilityState !== "hidden") trackHomeOnce(VIDEO_PLAY);
+    });
+    if (window.IntersectionObserver) {
+      const headlines = [...document.querySelectorAll("[data-block-metric]")].filter(headline => BLOCKS.has(headline.dataset.blockMetric));
+      const measured = new Set();
+      const observer = new window.IntersectionObserver(entries => {
+        if (document.visibilityState === "hidden") return;
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.5 || measured.has(entry.target)) continue;
+          measured.add(entry.target);
+          observer.unobserve(entry.target);
+          trackHomeOnce(BLOCKS.get(entry.target.dataset.blockMetric));
+        }
+      }, { threshold: 0.5 });
+      const observeVisibleHeadlines = () => {
+        if (document.visibilityState === "hidden") return;
+        for (const headline of headlines) if (!measured.has(headline)) observer.observe(headline);
+      };
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") observer.disconnect();
+        else observeVisibleHeadlines();
+      });
+      observeVisibleHeadlines();
     }
   }
 

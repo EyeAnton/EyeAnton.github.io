@@ -20,11 +20,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="alternate" type="text/markdown" href="llms.txt" title="The site as Markdown for AI agents">
   <link rel="stylesheet" href="design-system.css?v=f5b725dd">
-  <link rel="stylesheet" href="style.css?v=ecaac924">
+  <link rel="stylesheet" href="style.css?v=d0238e85">
   <link rel="stylesheet" href="https://eyeanton.github.io/feedback-chat/chat.css">
   <link rel="stylesheet" href="case.css?v=30d353b4">
   <link rel="stylesheet" href="gifts.css?v=3c4cb6fc">
-  <script defer src="analytics.js?v=fad2fd9f"></script>
+  <script defer src="analytics.js?v=d9b0ac95"></script>
   <style id="baked-hidden">html:not(.i18n-ready) :is([data-block="areas"] [data-i18n="areas.eyebrow"], [data-block="showcase"] [data-i18n="show.eyebrow"], [data-block="exp"] [data-i18n="exp.eyebrow"], [data-block="areas"] [data-i18n="areas.text"], [data-block="hero"] [data-i18n="hero.where"], [data-block="hero"] [data-i18n="hero.lead"], .top nav a[data-i18n="nav.work"], .top nav a[data-i18n="nav.contact"], .top nav a[data-i18n="nav.home"], [data-block="stats"]) { display: none !important; }</style>
 </head>
 <body data-page="home">
@@ -55,6 +55,7 @@
       <p class="hero-where" data-i18n="hero.where">Ереван · удалённо или релокация</p>
       <div class="hero-cta">
         <a class="btn" href="projects.html" data-i18n="hero.cta">Смотреть проекты</a>
+        <a class="btn ghost" href="#generative-video" data-i18n="video.heroLink">Генеративное видео</a>
         <a class="btn ghost" href="contact.html" data-i18n="hero.cv">Контакты и CV</a>
       </div>
     </section>
@@ -64,7 +65,7 @@
     <section class="block" data-block="areas" id="about">
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="areas.eyebrow"></p>
-        <h2 data-i18n="areas.title">Что я делаю</h2>
+        <h2 data-block-metric="skills" data-i18n="areas.title">Что я делаю</h2>
         <p data-i18n="areas.text"></p>
       </div>
       <div class="areas" id="areas"></div>
@@ -74,31 +75,58 @@
       </div>
     </section>
 
+    <section id="generative-video" class="block video-work" data-block="generativeVideo" aria-labelledby="video-work-title">
+      <div class="video-work-panel">
+        <div class="video-work-copy">
+          <p class="eyebrow" data-i18n="video.eyebrow">AI-видео · моушн-дизайн</p>
+          <h2 id="video-work-title" data-block-metric="video" data-i18n="video.title">Генеративное видео</h2>
+          <p class="video-work-lead" data-i18n="video.lead">Делаю фотореалистичные и стилизованные ролики. Сохраняю лицо героя, костюм и визуальный стиль от кадра к кадру.</p>
+          <p data-i18n="video.benefit">Из одной идеи собираю несколько версий: меняю персонажа, первый кадр или монтаж, чтобы сравнить варианты до запуска.</p>
+          <div class="video-work-actions">
+            <a class="btn" data-action-metric="video_brief" href="contact.html" data-i18n="video.cta">Обсудить ролик</a>
+            <a class="btn ghost" data-action-metric="video_gifts_case" href="project.html?id=virtual-gifts#pipeline" data-i18n="video.gifts">Кейс Virtual Gifts</a>
+          </div>
+        </div>
+        <figure class="video-work-demo">
+          <video id="generative-video-sample" controls playsinline preload="none" disablepictureinpicture
+            aria-labelledby="video-sample-title"
+            poster="/emotions-club/assets/promo/promo_2.webp"
+            src="/emotions-club/assets/promo/promo_2.mp4">
+            <a href="/emotions-club/assets/promo/promo_2.mp4" data-i18n="video.download">Открыть видео</a>
+          </video>
+          <figcaption>
+            <span id="video-sample-title" data-i18n="video.sample">Visual Novels · промо приложения</span>
+            <a data-action-metric="video_novels_case" href="project.html?id=emotions-club#promo" data-i18n="video.novels">Кейс Visual Novels →</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="block" data-block="showcase" id="work">
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="show.eyebrow"></p>
-        <h2 data-i18n="show.title">Мои проекты</h2>
+        <h2 data-block-metric="projects" data-i18n="show.title">Мои проекты</h2>
       </div>
       <div class="showcase" id="showcase"></div>
       <div class="center reveal"><a class="btn ghost" href="projects.html" data-i18n="show.all">Все проекты →</a></div>
     </section>
 
     <section class="stack-sec" data-block="stack" id="tools" aria-labelledby="stackTitle">
-      <h2 class="eyebrow center" id="stackTitle" data-i18n="stack.title">Стек и инструменты</h2>
+      <h2 class="eyebrow center" id="stackTitle" data-block-metric="tools" data-i18n="stack.title">Стек и инструменты</h2>
       <div class="marquee" id="stack"></div>
     </section>
 
     <section class="block" data-block="exp" id="experience">
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="exp.eyebrow">Опыт</p>
-        <h2 data-i18n="exp.title">Карьерный трек</h2>
+        <h2 data-block-metric="experience" data-i18n="exp.title">Карьерный трек</h2>
       </div>
       <div class="exp" id="exp"></div>
     </section>
 
     <section class="contact" data-block="contact" id="contact">
       <div class="beams" aria-hidden="true"></div>
-      <h2 class="reveal" data-i18n="contact.title">Давайте сотрудничать</h2>
+      <h2 class="reveal" data-block-metric="contact" data-i18n="contact.title">Давайте сотрудничать</h2>
       <p class="reveal" data-i18n="contact.text">Открыт к работе удалённо или с релокацией.</p>
       <div class="contact-links reveal">
         <a class="btn" href="contact.html" data-i18n="hero.cv">Контакты и CV</a>

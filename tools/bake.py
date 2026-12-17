@@ -97,6 +97,13 @@ def llms(site, data):
             out += ["", f"{tx('areas', 'soft.title') or 'Soft skills'}: {', '.join(soft)}."]
         out.append("")
 
+    if on.get("generativeVideo", True) and tx("generativeVideo", "video.title"):
+        out += [f"## {tx('generativeVideo', 'video.title')}", "",
+                tx("generativeVideo", "video.lead"), tx("generativeVideo", "video.benefit"), "",
+                f"- [{tx('generativeVideo', 'video.sample')}]({BASE}project.html?id=emotions-club#promo)",
+                f"- [{tx('generativeVideo', 'video.gifts')}]({BASE}project.html?id=virtual-gifts#pipeline)",
+                f"- [{tx('generativeVideo', 'video.cta')}]({BASE}contact.html)", ""]
+
     if on.get("showcase", True):
         projects = [p for p in data["projects"] if p.get("visible") is not False]
         cats = {c["id"]: L(c) for c in data["categories"]}

@@ -14,6 +14,15 @@
 
 Soft skills: Bridging creative & tech, Process audit & automation, Rapid prototyping, AI tool evaluation, Explaining AI to non-tech teams, Cross-functional collaboration.
 
+## Generative video
+
+I make photoreal and stylized videos, keeping character likeness, wardrobe and art direction consistent across shots.
+I develop multiple versions from one idea: swap the character, opening shot or edit to compare approaches before launch.
+
+- [Visual Novels · app promo](https://eyeanton.github.io/project.html?id=emotions-club#promo)
+- [Virtual Gifts case study](https://eyeanton.github.io/project.html?id=virtual-gifts#pipeline)
+- [Discuss a video](https://eyeanton.github.io/contact.html)
+
 ## My projects
 
 - [Virtual Gifts](https://eyeanton.github.io/project.html?id=virtual-gifts) (2026, Design) — A collection of animated virtual gifts for a dating app: from the idea to a full-screen animation with sound. Tags: AI 3D, Motion, Art direction, VP9 alpha.

@@ -55,3 +55,29 @@ portfolio via a tagged link in a clean browser session and confirm a pageview
 in the dashboard. Then open Contacts, click Telegram and Email without sending
 a message, and confirm both named events. Inspect the requests to confirm only
 the allowed values are sent. Record test activity separately from outreach.
+
+## Reading the portfolio blocks
+
+On the home page, `section_view_skills`, `section_view_video`,
+`section_view_projects`, `section_view_tools`, `section_view_experience`, and
+`section_view_contact` each fire once per open document after half of the
+respective heading actually enters a visible viewport. The heading, not the
+full area of a tall mobile section, defines the threshold. Background tabs
+don't count until brought forward; browsers without IntersectionObserver
+skip these impressions. These are opportunities to see a block, not proof
+someone read it.
+
+The fixed AI video events are `video_sample_play` (first actual playback),
+`video_novels_case_click`, `video_gifts_case_click`, and `video_brief_click`.
+The last three require a genuine mouse, touch or keyboard activation of their
+specific link. Each also counts only once per open document. They say nothing
+about video completion, project readership, message delivery or a paid brief.
+The tracker can miss a fast exit before it loads; raw destination, case query,
+form text, current video time, identity and click contents are never sent.
+
+Compare plays, case clicks and brief clicks against `section_view_video`
+for the same period and campaign/variant in Umami; compare qualified replies
+and paid pilots against sent letters in the outreach tracker. Counts are
+approximate (privacy signals, blockers, repeated visits, and a click can
+precede an observed impression). Reuse the supported UTM tags; don't create
+recipient-specific links.
