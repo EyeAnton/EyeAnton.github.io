@@ -133,7 +133,7 @@ $('form').addEventListener('submit',async event=>{
   status.textContent='Записываем открытку со звуком…';
   const blob=await record(pcm,ac,mime,name);reserved=false;
   if(objURL)URL.revokeObjectURL(objURL);objURL=URL.createObjectURL(blob);
-  result.src=objURL;result.hidden=false;download.href=objURL;download.download='ded-moroz.'+(blob.type.startsWith('video/mp4')?'mp4':'webm');download.hidden=false;
+  result.src=objURL;result.hidden=false;download.href=objURL;download.download='ded-moroz.'+(blob.type.startsWith('video/mp4')?'mp4':'webm');download.hidden=false;window.eyeFrameHolidayMetrics?.freeRendered();
   shareFile=new File([blob],download.download,{type:blob.type});
   $('#share').hidden=!navigator.canShare?.({files:[shareFile]});
   status.textContent='Готово. Осталось ' +(cap-n)+' бесплатных видео сегодня в этом браузере.';
