@@ -35,7 +35,7 @@
   const title = page === "free" ? "EyeFrame Holiday Free" : "EyeFrame Holiday Catalog";
   const lang = () => {
     const label = (document.documentElement.lang || (canonicalPath === "/new-year/en/" ? "en" : "ru")).toLowerCase();
-    return label.startsWith("en") ? "en" : "ru";
+    return ["en", "ka", "hy", "ru"].includes(label) ? label : "ru";
   };
   const fire = name => {
     if (optedOut()) return;
@@ -78,7 +78,7 @@
     for (const a of document.querySelectorAll(".hero a[href]")) {
       const href = new URL(a.href, origin);
       if (href.origin !== origin || href.pathname !== "/new-year/free/") continue;
-      href.search = safeTags.toString();
+      for (const [key, value] of safeTags) href.searchParams.set(key, value);
       a.href = href.href;
     }
   }
