@@ -122,7 +122,7 @@ $('form').addEventListener('submit',async event=>{
  const name=$('#free-name').value.normalize('NFC').trim().replace(/ +/g,' ');
  if(!/^[А-Яа-яЁё]+(?:[ -][А-Яа-яЁё]+){0,2}$/u.test(name)||name.length>32){status.textContent='Введите имя кириллицей, без цифр и эмодзи.';return}
  const AC=window.AudioContext||window.webkitAudioContext;
- const mime=window.MediaRecorder&&['video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+ const mime=window.MediaRecorder&&['video/mp4;codecs=avc1.42001f,mp4a.40.2','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
  if(!AC||!mime||!HTMLCanvasElement.prototype.captureStream||!window.indexedDB){status.textContent='Этот браузер не умеет записывать видео. Попробуйте свежий Chrome или Safari.';return}
  const ac=new AC(), key=day(); let reserved=false;
  btn.disabled=true;status.textContent='Готовим голос Деда Мороза…';
