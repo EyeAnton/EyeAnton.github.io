@@ -1,0 +1,8 @@
+Voice synthesis: eSpeak NG JavaScript worker, GPLv3-or-later.
+Original port: Eitan Isaacson, 2014–2017. Copyright notices are retained in the engine's public source.
+Distribution snapshot and license:
+https://github.com/steveseguin/espeakng.js/tree/46a04afb1425209f6d6f7e50ac389ae24f41b821
+Upstream corresponding source and build instructions:
+https://github.com/espeak-ng/espeak-ng/tree/1.49.1/emscripten
+See LICENSE for the GPL text.
+The site has separate JavaScript and communicates with the voice worker via messages. It locally creates the audio; recipient names are not sent to the CDN or the site.
