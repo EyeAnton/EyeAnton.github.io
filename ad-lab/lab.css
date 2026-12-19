@@ -3,3 +3,8 @@
 @media(max-width:790px){.shell{width:calc(100% - 30px)}.intro{padding:42px 0 35px;gap:18px;grid-template-columns:1fr}.brief{padding-left:11px}.workspace{grid-template-columns:1fr 2fr}.input,.viewing{grid-row:1}.output{grid-column:1/-1}.output dl{grid-template-columns:1fr 1fr;gap:9px 18px}.output button{width:auto;min-width:120px}.rollout{grid-template-columns:1fr;padding:38px 0}.workflow{grid-template-columns:1fr;gap:16px}.viewer-foot{display:grid}.stage{min-height:285px}.frame{max-height:265px}.labhead{align-items:end}}
 @media(max-width:490px){.workspace{grid-template-columns:1fr}.input{grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:10px}.input>label:not(.toggle){grid-column:1;font-size:.74rem;align-self:center;margin:0}.input select{grid-column:2}.input fieldset:nth-of-type(1),.input fieldset:nth-of-type(2){grid-row:3}.input fieldset:nth-of-type(3),.toggle{grid-row:4}.tools{grid-row:5;grid-column:1/-1;flex-direction:row;align-items:center}.viewing{grid-row:1}.stage{height:300px}.frame{max-height:275px}.source-tag{max-width:130px}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.workflow ol{grid-template-columns:1fr}.intro h1{font-size:clamp(3.4rem,14vw,4.7rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Preserve each actual aspect ratio when the stage is vertically constrained. */
+.viewing .frame{--height-cap:366px;max-height:none;width:min(100%,var(--max,200px),calc(var(--height-cap) * var(--ar,.5625)))}
+@media(max-width:1080px){.viewing .frame{--height-cap:326px}}
+@media(max-width:790px){.viewing .frame{--height-cap:265px}}
+@media(max-width:490px){.viewing .frame{--height-cap:275px}}
