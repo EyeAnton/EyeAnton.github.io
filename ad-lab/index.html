@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="One master shot, multiple markets. An independent interactive motion-production study by Anton Egorov."><title>Ad Adaptation Lab · Anton Egorov</title><link rel="stylesheet" href="lab.css"></head>
+<body>
+<header class="shell top"><a href="/" class="wordmark"><span class="mark" aria-hidden="true"></span>Anton Egorov</a><a href="#lab" class="quiet">Open the lab</a></header>
+<main class="shell">
+<section class="intro" aria-labelledby="title"><div><p class="eyebrow"><span></span> INDEPENDENT PORTFOLIO DEMO</p><h1 id="title">One cut.<br><em>Many markets.</em></h1></div><div class="brief"><p class="eyebrow">THE MISSION</p><p>Make more ads worth watching. Start with one master shot, test a new hook or voice, then adapt it across placements and languages without rebuilding each version.</p><span class="quiet">Prepared for the zooplus motion design conversation. Not client work.</span></div></section>
+<section id="lab" class="lab" aria-labelledby="lab-heading">
+ <div class="labhead"><div><p class="eyebrow">THE INTERACTIVE CASE</p><h2 id="lab-heading">Creative adaptation lab</h2></div><span class="source-tag"><i></i> ANTI-CAFÉ / ORIGINAL PORTFOLIO FILM</span></div>
+ <div class="workspace">
+  <form class="panel input" aria-label="Adaptation controls">
+   <label for="placement">Placement</label><select id="placement"></select>
+   <fieldset><legend>Market & copy</legend><div class="segments" id="locales"></div></fieldset>
+   <label for="hook">Opening hook</label><select id="hook"></select>
+   <fieldset><legend>Voice direction</legend><div class="segments" id="voices"></div></fieldset>
+   <fieldset><legend>Colour treatment</legend><div class="segments" id="grades"></div></fieldset>
+   <label class="toggle"><input type="checkbox" id="safe" checked> <span>Show safe zones</span></label>
+   <div class="tools"><button type="button" id="speak" class="ghost">▶ Preview voice</button><span id="voice-state" aria-live="polite"></span></div>
+  </form>
+  <div class="panel viewing">
+   <div class="viewer-head"><div><span class="eyebrow">PLACEMENT PREVIEW</span><strong id="view-title"></strong></div><span id="ratio" class="ratio"></span></div>
+   <div class="stage"><div id="frame" class="frame"><img id="poster" src="media/hero.jpg" alt="A visitor in the anti-café sits in front of shelves of board games"><video id="master" src="../assets/video/anticafe.mp4" playsinline muted preload="none" aria-label="Original anti-café footage" hidden></video><div class="shade"></div><div class="layout"><small id="ad-brand"></small><div><strong id="ad-head"></strong><span id="ad-cta"></span></div></div><div class="chrome" aria-hidden="true"><span id="chrome-top"></span><span id="chrome-bottom"></span></div></div></div>
+   <div class="viewer-foot"><button id="play" type="button" class="ghost">▶ Play master shot</button><p id="safe-note"></p></div>
+  </div>
+  <aside class="panel output"><p class="eyebrow">VERSION RECIPE</p><h3 id="version"></h3><dl id="facts"></dl><div class="note"><strong id="objective"></strong><p id="goal"></p></div><button id="export" class="solid" type="button">Download clean PNG</button><button id="recipe" class="ghost" type="button">Download recipe JSON</button><p id="download-status" aria-live="polite"></p></aside>
+ </div>
+ <p class="disclosure">The lab adapts one existing film in your browser. These are crop, copy, colour and synthetic voice previews, not newly rendered video files or live advertising results. PNG and JSON exports are functional.</p>
+</section>
+<section class="rollout" aria-labelledby="rollout-title"><div><p class="eyebrow">ONE IDEA, MULTIPLE OUTPUTS</p><h2 id="rollout-title">Change it once.<br>See the whole rollout.</h2><p class="dim">The same hook, locale and treatment flow into every layout. Choose a thumbnail to inspect its framing. To isolate a creative test, change only one variable and keep the placement and market fixed.</p></div><div class="strip" id="strip" aria-label="Live comparison across placements"></div></section>
+<section class="workflow"><div><p class="eyebrow">HOW IT SCALES</p><h2>Speed with a review step.</h2></div><ol><li><strong>Prepare a master</strong><p>Mark the focal subject and separate the footage, copy, voice and look.</p></li><li><strong>Define test variants</strong><p>Curiosity, benefit or direct offer. Keep one variable different for a clean comparison.</p></li><li><strong>Apply channel rules</strong><p>Reframe the subject and place the graphics in the selected placement’s protected area.</p></li><li><strong>Review before delivery</strong><p>Check copy fit, focal crop and audio. Confirm real platform or broadcaster specs before publishing.</p></li></ol></section>
+</main>
+<footer class="shell foot"><a href="/">Anton Egorov · Portfolio</a><div><a href="https://en-gb.facebook.com/business/ads-guide/update/video/instagram-reels">Meta specs</a><a href="https://support.google.com/google-ads/answer/13547298?hl=en">Google Ads specs</a><a href="https://tech.ebu.ch/publications/r095/">EBU R95</a></div></footer><script src="lab.js" defer></script>
+</body></html>
