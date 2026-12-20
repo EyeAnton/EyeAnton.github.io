@@ -7,3 +7,5 @@
 
 .control-dock{position:sticky;top:8px;z-index:6;box-shadow:0 7px 18px #050a1880}
 @media(max-width:650px){.control-dock{top:4px}}
+
+.voice-text{margin-bottom:8px}.voice-text summary{color:var(--blue-200);cursor:pointer;font-size:.81rem}.voice-text p{margin:3px 0 0}

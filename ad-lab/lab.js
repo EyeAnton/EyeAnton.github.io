@@ -66,7 +66,7 @@ function render(){
  $('version').textContent=[state.placement,state.market,state.hook].join(' / ').toUpperCase();
  const facts=[['Output',p.px.join(' × ')],['Market',m.locale],['Hook',hooks[state.hook].split(' · ')[1]],['Voice',voices[state.voice]],['Look',grades[state.grade].name]];
  $('facts').replaceChildren(...facts.map(([k,v])=>{const row=el('div');row.append(el('dt','',k),el('dd','',v));return row;}));
- $('objective').textContent=p.objective;$('goal').textContent=p.goal;
+ $('objective').textContent=p.objective;$('goal').textContent=p.goal;$('voice-script').textContent=m.lines[state.hook];$('voice-script').lang=state.market;
 }
 function syncVideo(data,time){
  const v=data.video;if(v.readyState<1)return;
