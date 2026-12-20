@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="An independent, interactive workflow architecture study by Anton Egorov."><title>Creative Workflow Architect · Anton Egorov</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../design-system.css"><link rel="stylesheet" href="workflow.css?v=1"></head>
+<body>
+<header class="shell top"><a class="name" href="/"><i></i>Anton Egorov</a><nav aria-label="Page sections"><a href="#demo">Interactive demo</a><a href="#handoff">Architecture notes</a></nav></header>
+<main class="shell">
+<section class="intro">
+<div><p class="eyebrow">Independent portfolio study · Creative Workflow Architect</p><h1 id="title">Branch ideas.<br><em>Route decisions.</em></h1></div>
+<div class="brief"><p>One source. Two creative routes. One human decision before handoff.</p><p>This is how I design a workflow another creative team can pick up, rerun and trust. Prepared for the Runway application. Not a Runway product or client project.</p></div>
+</section>
+<section id="demo" aria-labelledby="demo-title" class="demo">
+<div class="section-head"><div><p class="eyebrow">Interactive case</p><h2 id="demo-title">A branching edit pipeline</h2></div><p class="muted">Anti-Café · original portfolio master<br>Two pre-rendered edits. No live model calls.</p></div>
+<details class="tour"><summary>Guided demo · about 75 seconds</summary><ol><li><strong>0–15 s · Reuse the source.</strong> Keep one master for both routes. Run A, then B. Only the selected route loads.</li><li><strong>15–40 s · Compare an editorial decision.</strong> Play both at the same time and compare only the opening: the final three seconds are identical.</li><li><strong>40–60 s · Make the gate explicit.</strong> Choose one route, approve it, then unlock the versioned recipe and an optional rollout into the Ad Lab.</li><li><strong>60–75 s · Break it on purpose.</strong> Change the brief preset. The old results and approval become stale; rerun only the routes you need.</li></ol></details>
+<div class="graph" aria-label="Workflow graph: prepare, parallel edits, comparison, human approval, handoff">
+<ol>
+<li><span class="node-kicker">01 · Shared input</span><strong>Prepare</strong><span id="node-prepare">READY</span></li>
+<li class="node-fork"><div><span class="node-kicker">02 · Branch A</span><strong>Distraction first</strong><span id="node-a">NOT RUN</span></div><div><span class="node-kicker">02 · Branch B</span><strong>Rule first</strong><span id="node-b">NOT RUN</span></div></li>
+<li><span class="node-kicker">03 · Review</span><strong>Compare</strong><span id="node-compare">WAITING</span></li>
+<li><span class="node-kicker">04 · Human gate</span><strong>Approve</strong><span id="node-approve">LOCKED</span></li>
+<li><span class="node-kicker">05 · Delivery</span><strong>Handoff</strong><span id="node-handoff">LOCKED</span></li>
+</ol>
+</div>
+<div class="source">
+ <div class="source-shot"><img src="media/source.jpg" alt="Still frame from the original Anti-Café master"></div>
+ <div><p class="eyebrow">Shared preparation</p><h3>Keep the source reusable.</h3><p class="muted">The same master feeds both edit routes. Brief changes create a new revision. They do not render new footage in this demo.</p></div>
+ <div class="source-control"><label for="brief">Review brief</label><select id="brief"><option value="social-hook">Social hook · earn the first seconds</option><option value="brand-story">Brand story · make the place feel inviting</option></select><p id="intent" class="muted"></p></div>
+</div>
+<div class="branches" id="branches">
+ <article class="branch" data-branch="a"><div class="branch-head"><div><p class="eyebrow">A · Hook-first</p><h3>Distraction first</h3></div><button class="secondary run" type="button" data-run="a">Run A</button></div><p class="muted">Open on someone distracted by their phone, then move into the same social scene.</p><div class="frame"><img src="media/source.jpg" alt=""><video playsinline preload="none" muted aria-label="Branch A: distraction first" hidden></video><span class="frame-note">Run A to load the pre-rendered cut</span></div><p class="branch-result muted" aria-live="polite">Not run</p></article>
+ <article class="branch" data-branch="b"><div class="branch-head"><div><p class="eyebrow">B · Sign-first</p><h3>Rule first</h3></div><button class="secondary run" type="button" data-run="b">Run B</button></div><p class="muted">Open on the no-phone sign, then use the same social scene to pay off the rule.</p><div class="frame"><img src="media/source.jpg" alt=""><video playsinline preload="none" muted aria-label="Branch B: rule first" hidden></video><span class="frame-note">Run B to load the pre-rendered cut</span></div><p class="branch-result muted" aria-live="polite">Not run</p></article>
+</div>
+<div class="review">
+ <div class="review-play"><button type="button" id="compare" class="secondary" disabled>Play comparison</button><button type="button" id="restart" class="secondary" disabled>Restart</button><p id="review-status" class="muted" aria-live="polite">Run both branches to compare.</p></div>
+ <fieldset class="review-choice"><legend>Human review · choose one</legend><label><input type="radio" name="winner" value="a" disabled> A · Distraction</label><label><input type="radio" name="winner" value="b" disabled> B · Rule</label></fieldset>
+ <div class="review-approval"><button type="button" id="approve" class="primary" disabled>Approve chosen cut</button><p id="approval-status" class="muted"></p></div>
+</div>
+<div class="delivery"><div><p class="eyebrow">Review-dependent output</p><h3>Handoff</h3><p id="delivery-status" class="muted">Locked until a current cut is approved.</p></div><div class="delivery-actions"><button type="button" id="recipe" class="secondary" disabled>Download approved recipe JSON</button><button type="button" id="rollout" class="secondary" disabled>Open Ad Lab for rollout</button></div></div>
+<p class="muted disclosure">The Ad Lab uses the same portfolio master and does not automatically import this cut. This demo loads pre-rendered branches and demonstrates state, choices and approval; it does not render, publish ads or compare model quality.</p>
+</section>
+<section id="handoff" class="notes">
+<div><p class="eyebrow">Architecture · design decisions</p><h2>Make the next run easier.</h2></div>
+<div class="note-grid"><article><h3>Rerun only what changed.</h3><p>A shared input keeps review criteria consistent. A branch can rerun independently. Rerunning a previously approved branch reopens its review.</p></article><article><h3>Treat approval as versioned data.</h3><p>The approval is bound to a brief revision and a specific branch run. If the brief changes, old work remains visible as stale, but delivery locks again.</p></article><article><h3>Unblock a second operator.</h3><p>For a partner onboarding pilot, start with one existing asset and a small A/B decision. Give the team naming, review criteria and a recipe they can follow without guessing what is safe to change.</p></article></div>
+<p class="muted">This study applies patterns from my EyeFrame work: reusable production steps, referenced media and versioned approvals before dependent generation. The browser demo is an independent illustration of that architecture.</p>
+</section>
+</main>
+<footer class="shell foot"><a href="/">Anton Egorov · Portfolio</a><a href="https://help.runwayml.com/hc/en-us/articles/45763528999699-Introduction-to-Workflows">Runway product reference</a></footer>
+<script src="workflow.js?v=1" defer></script></body></html>
