@@ -1,10 +1,33 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const press=(s,el)=>all(s).forEach(x=>x.setAttribute('aria-pressed', x===el));
+const referralDialog=$('#referral-dialog');
+const referralTrigger=$('[data-open-referral]');
+if(referralDialog && referralTrigger && typeof referralDialog.showModal==='function'){
+  referralTrigger.addEventListener('click',event=>{
+    event.preventDefault();
+    if(referralDialog.open)return;
+    $('#referral-dialog-text').replaceChildren(...[...$('#ref').childNodes].map(node=>node.cloneNode(true)));
+    referralDialog.querySelector('.copy-status').textContent='';
+    referralDialog.showModal();
+  });
+  referralDialog.querySelector('[data-close-referral]').onclick=()=>referralDialog.close();
+  referralDialog.addEventListener('click',event=>{if(event.target===referralDialog)referralDialog.close()});
+  referralDialog.addEventListener('close',()=>referralTrigger.focus({preventScroll:true}));
+}
 all('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
   const target=document.getElementById(b.dataset.target);
+  if(!target)return;
   const content=target.innerText.trim()+(target.querySelector('[data-share-link]')?'':'\n'+new URL(location.pathname,location.origin).href);
-  try{await navigator.clipboard.writeText(content);$('.copy-status').textContent=' Скопировано.'}
-  catch{const t=document.createElement('textarea');t.value=content;b.parentNode.append(t);t.select();try{if(document.execCommand('copy')){t.remove();$('.copy-status').textContent=' Скопировано.'}}catch{}}
+  const status=b.parentElement.querySelector('.copy-status');
+  let done=false;
+  try{await navigator.clipboard.writeText(content);done=true}
+  catch{
+    const t=document.createElement('textarea');t.value=content;t.style.cssText='position:absolute;opacity:0;pointer-events:none';
+    b.parentNode.append(t);t.select();
+    try{done=document.execCommand('copy')}catch{}
+    finally{t.remove();b.focus({preventScroll:true})}
+  }
+  if(status)status.textContent=done?' Скопировано.':' Не удалось скопировать. Выделите текст и скопируйте его вручную.';
 }));
 if(document.body.dataset.role==='motion'){
   let chosen=0, size='wide';
