@@ -134,3 +134,11 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .hero-actions .btn.secondary:hover,.sticker-case .btn.primary:hover,.referral-dialog button.primary:hover{
  box-shadow:0 4px 14px rgba(78,132,255,.33),0 0 22px rgba(89,148,255,.29)
 }
+
+.hero.hero-profile{grid-template-columns:minmax(170px,.8fr) minmax(0,1.5fr)}
+.profile-portrait{justify-self:start}
+@media(max-width:650px){
+ .hero.hero-profile{grid-template-columns:clamp(74px,22vw,116px) minmax(0,1fr);align-items:start;min-height:0;padding:clamp(14px,4vw,23px)}
+ .hero-profile .profile-portrait{width:100%;grid-row:auto;margin-top:4px}
+ .profile-copy{min-width:0}.profile-copy h1{font-size:clamp(1.6rem,7vw,2.25rem);overflow-wrap:anywhere}
+}
