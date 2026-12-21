@@ -42,5 +42,9 @@ body:has(.nv-dock:not(.away)) .fc{--fc-lift:calc(var(--nv-mini,168px) + 12px)}
 .fc .fc-x{min-height:0}
 html.nv-lock .fc-launch{visibility:hidden;pointer-events:none}
 @media(max-width:600px){.game-contact{padding-bottom:155px}.game-contact .contact-links a{min-height:36px}}
-.cursor-garland{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.cursor-garland{display:none}}
+/* A short, quiet snowfall behind the title; never loops. */
+.hero-snow{position:absolute;inset:0 0 0 45%;overflow:hidden;pointer-events:none;z-index:-1}
+.hero-snow i{position:absolute;left:var(--x);top:var(--y);width:var(--sz);height:var(--sz);border-radius:50%;background:#dceaff;box-shadow:0 0 4px #a8c3ff66;opacity:0;animation:hero-snowfall 3.9s var(--delay) linear 1 both}
+@keyframes hero-snowfall{0%{transform:translate(0,-25px);opacity:0}18%{opacity:.46}75%{opacity:.27}100%{transform:translate(var(--dx),105px);opacity:0}}
+@media(max-width:600px){.hero-snow{inset-inline-start:66%}.hero-snow i:nth-child(2n){display:none}}
+@media(prefers-reduced-motion:reduce){.hero-snow{display:none}}
