@@ -48,3 +48,24 @@ html.nv-lock .fc-launch{visibility:hidden;pointer-events:none}
 @keyframes hero-snowfall{0%{transform:translate(0,-25px);opacity:0}18%{opacity:.46}75%{opacity:.27}100%{transform:translate(var(--dx),105px);opacity:0}}
 @media(max-width:600px){.hero-snow{inset-inline-start:66%}.hero-snow i:nth-child(2n){display:none}}
 @media(prefers-reduced-motion:reduce){.hero-snow{display:none}}
+
+/* Direct-link referral page: introduce the designer before the examples. */
+.hero.hero-profile{grid-template-columns:minmax(0,1.5fr) minmax(180px,.8fr);gap:clamp(18px,4vw,52px);align-items:center;align-content:center;min-height:386px;padding:clamp(24px,4vw,46px)}
+.hero.hero-profile::before{background:radial-gradient(ellipse at 83% 36%,#253e70 0%,#0c1730 53%,#0a1226 80%)}
+.hero-profile .hero-snow{z-index:0}.profile-copy,.profile-portrait{position:relative;z-index:1}
+.profile-copy h1{font-size:clamp(2.65rem,6vw,4.7rem);margin:0 0 16px}
+.profile-copy p{font-size:clamp(.93rem,1.6vw,1.1rem)}
+.profile-copy .profile-goal{color:#fff;font-weight:600;margin-bottom:6px}
+.profile-roles{margin-top:18px}.profile-roles p.over{font-size:.72rem;letter-spacing:.12em;color:#adc7ff}
+.profile-roles ul{display:flex;flex-wrap:wrap;gap:5px 16px;margin:5px 0 0;padding-left:0;list-style:none}
+.profile-roles li{color:#e5edff;font-size:.85rem;line-height:1.45}.profile-roles li::before{content:"";display:inline-block;vertical-align:middle;width:5px;height:5px;border-radius:50%;background:#8cb4ff;margin-right:7px}
+.profile-roles a{text-decoration:none;color:inherit}.profile-roles a:hover{text-decoration:underline}.role-card{scroll-margin-top:12px}
+.profile-portrait{margin:0;justify-self:end;width:min(100%,280px);aspect-ratio:6/7;overflow:hidden;border:1px solid #5573a8;border-radius:18px;background:#192d52}
+.profile-portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 42%}
+.sticker-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(15px,3vw,34px);margin-top:16px}
+.sticker-preview{background:radial-gradient(ellipse,#253f78,#111d39);padding:12px;border:1px solid #26375d;border-radius:12px}
+.sticker-preview img{width:100%;height:auto;display:block}.sticker-case p{margin:7px 0 11px}.sticker-case h2{margin-bottom:6px}
+.sticker-case .btn{display:inline-flex;align-items:center;text-wrap:balance;font-size:.92rem}
+.sticker-case p.sticker-note{margin:8px 0 0;font-size:.77rem;color:#a9b4cc}
+@media(max-width:650px){.hero.hero-profile{grid-template-columns:1fr;gap:13px}.profile-portrait{justify-self:start;grid-row:1;width:clamp(95px,27vw,132px);aspect-ratio:1;border-radius:14px}
+.profile-copy h1{margin-bottom:9px}.profile-roles{margin-top:14px}.profile-roles ul{display:grid;gap:4px}.sticker-case{grid-template-columns:1fr}}
