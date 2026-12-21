@@ -148,3 +148,13 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
  .profile-copy>.hero-actions{margin-top:5px}
  .profile-copy>.hero-actions .btn{width:100%;box-sizing:border-box;justify-content:center;text-align:center}
 }
+
+/* Show the original creative and its alternate openings in the card. */
+.role-card .workflow-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start;justify-content:stretch;align-self:stretch;padding:clamp(12px,2vw,20px);box-sizing:border-box;aspect-ratio:auto}
+.workflow-step,.workflow-variants-grid>div{min-width:0;display:grid;gap:6px;align-content:start}
+.workflow-variants{grid-column:1/-1}
+.workflow-variants-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.workflow-label{color:#c1d4ff;font-size:.75rem;font-weight:600;letter-spacing:.035em}
+.workflow-caption{color:#b8c4dc;font-size:.68rem;line-height:1.25}
+.workflow-step video,.workflow-step img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#0b1530;border-radius:8px}
+.workflow-step video{object-fit:contain}
