@@ -42,17 +42,10 @@ body:has(.nv-dock:not(.away)) .fc{--fc-lift:calc(var(--nv-mini,168px) + 12px)}
 .fc .fc-x{min-height:0}
 html.nv-lock .fc-launch{visibility:hidden;pointer-events:none}
 @media(max-width:600px){.game-contact{padding-bottom:155px}.game-contact .contact-links a{min-height:36px}}
-/* A short, quiet snowfall behind the title; never loops. */
-.hero-snow{position:absolute;inset:0 0 0 45%;overflow:hidden;pointer-events:none;z-index:-1}
-.hero-snow i{position:absolute;left:var(--x);top:var(--y);width:var(--sz);height:var(--sz);border-radius:50%;background:#dceaff;box-shadow:0 0 4px #a8c3ff66;opacity:0;animation:hero-snowfall 3.9s var(--delay) linear 1 both}
-@keyframes hero-snowfall{0%{transform:translate(0,-25px);opacity:0}18%{opacity:.46}75%{opacity:.27}100%{transform:translate(var(--dx),105px);opacity:0}}
-@media(max-width:600px){.hero-snow{inset-inline-start:66%}.hero-snow i:nth-child(2n){display:none}}
-@media(prefers-reduced-motion:reduce){.hero-snow{display:none}}
-
 /* Direct-link referral page: introduce the designer before the examples. */
 .hero.hero-profile{grid-template-columns:minmax(0,1.5fr) minmax(180px,.8fr);gap:clamp(18px,4vw,52px);align-items:center;align-content:center;min-height:386px;padding:clamp(24px,4vw,46px)}
 .hero.hero-profile::before{background:radial-gradient(ellipse at 83% 36%,#253e70 0%,#0c1730 53%,#0a1226 80%)}
-.hero-profile .hero-snow{z-index:0}.profile-copy,.profile-portrait{position:relative;z-index:1}
+.profile-copy,.profile-portrait{position:relative;z-index:1}
 .profile-copy h1{font-size:clamp(2.65rem,6vw,4.7rem);margin:0 0 16px}
 .profile-copy p{font-size:clamp(.93rem,1.6vw,1.1rem)}
 .profile-copy .profile-goal{color:#fff;font-weight:600;margin-bottom:6px}
@@ -69,3 +62,14 @@ html.nv-lock .fc-launch{visibility:hidden;pointer-events:none}
 .sticker-case p.sticker-note{margin:8px 0 0;font-size:.77rem;color:#a9b4cc}
 @media(max-width:650px){.hero.hero-profile{grid-template-columns:1fr;gap:13px}.profile-portrait{justify-self:start;grid-row:1;width:clamp(95px,27vw,132px);aspect-ratio:1;border-radius:14px}
 .profile-copy h1{margin-bottom:9px}.profile-roles{margin-top:14px}.profile-roles ul{display:grid;gap:4px}.sticker-case{grid-template-columns:1fr}}
+
+.profile-copy .holiday-greeting{display:inline-flex;align-items:center;gap:6px;
+ padding:3px 9px;margin:0 0 9px;border:1px solid #355486;border-radius:999px;
+ color:#b9d7ff;background:#162646;font-size:.78rem;font-weight:600}
+.holiday-greeting span{font-size:.92rem}
+.staff-snow{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:2;pointer-events:none}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){
+ .hero-profile.staff-enabled,.hero-profile.staff-enabled .profile-portrait{cursor:url('./media/frost-staff.svg') 24 3,default}
+ .hero-profile.staff-enabled a,.hero-profile.staff-enabled button{cursor:pointer}
+}
+@media(prefers-reduced-motion:reduce){.staff-snow{display:none}}
