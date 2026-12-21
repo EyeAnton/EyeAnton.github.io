@@ -1,7 +1,8 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const press=(s,el)=>all(s).forEach(x=>x.setAttribute('aria-pressed', x===el));
 all('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
-  const content=document.getElementById(b.dataset.target).innerText.trim()+'\n'+new URL(location.pathname,location.origin).href;
+  const target=document.getElementById(b.dataset.target);
+  const content=target.innerText.trim()+(target.querySelector('[data-share-link]')?'':'\n'+new URL(location.pathname,location.origin).href);
   try{await navigator.clipboard.writeText(content);$('.copy-status').textContent=' Скопировано.'}
   catch{const t=document.createElement('textarea');t.value=content;b.parentNode.append(t);t.select();try{if(document.execCommand('copy')){t.remove();$('.copy-status').textContent=' Скопировано.'}}catch{}}
 }));
