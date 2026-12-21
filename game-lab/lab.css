@@ -5,3 +5,28 @@
 .stories{margin:32px 0}.stories h2,.role-lead h2{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:500;letter-spacing:-.04em;margin:.12em 0 .2em;line-height:1.12}.stories>p{max-width:66ch;color:#a9b4cc}.stories-grid,.art-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.story{position:relative;overflow:hidden;min-height:232px;border-radius:14px;padding:0;text-align:left;isolation:isolate;background:#0a1226;display:flex;align-items:end}.story img,.art-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.story::after,.art-grid a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 15%,#050a18e8 95%)}.story span{display:block;width:100%;padding:13px 14px}.story small,.story strong,.story em{display:block}.story small{color:#e4e9f4;font-size:.84rem}.story strong{line-height:1.2;font-weight:600;font-size:1.16rem}.story em{font-size:.84rem;font-style:normal;color:#b4ccff;margin-top:.4em}.art-grid a{position:relative;min-height:215px;display:flex;align-items:end;isolation:isolate;overflow:hidden;border-radius:14px;border:1px solid #314671;color:#fff}.art-grid span{padding:12px}.role-lead{margin:30px 0 14px}.actual-format{display:block;overflow:hidden;border-color:#5d7cbb;padding:0}.actual-format video{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.actual-format i{z-index:1}.actual-format i[hidden]{display:none}.stage:has(.actual-format){min-height:330px}.nv{min-height:0}.nv-dock button{min-height:0}.nv-dock .nv-card{padding:0}.nv-dock .nv-round{padding:0}.nv-dock .nv-cta{padding:0}
 @media(max-width:600px){.hero-cover,.hero-motion,.hero-workflow,.hero-ai-art{min-height:300px}.stories-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story{min-height:195px}.art-grid{gap:7px}.art-grid a{min-height:122px}.stage:has(.actual-format){min-height:275px}.format[data-size=reels]{width:140px}}
 .nv-dock:not(.open){display:none}
+
+/* Shareable role overview. */
+.header-links,.hero-actions,.contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.hero-actions{margin-top:20px}
+.role-lead{margin-bottom:15px}
+.referral-grid .role-card{padding:0;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.role-card .role-visual{margin:0;display:flex;position:relative;isolation:isolate;align-items:center;justify-content:center;aspect-ratio:11/6;border-bottom:1px solid #26375d;overflow:hidden;background:radial-gradient(ellipse at 46% 74%,#2b51a1,#132345 75%);text-decoration:none}
+.role-visual:focus-visible{outline-offset:-5px}
+.asset-trio{gap:2%;padding:10px 9px}
+.asset-trio img{object-fit:contain;width:30%;height:88%;min-width:0;filter:drop-shadow(0 8px 12px #020815aa)}
+.asset-trio img:nth-child(2){width:34%;height:96%}
+.role-visual.flow-visual img{width:100%;height:100%;object-fit:contain}
+.role-visual.motion-visual img{width:100%;height:100%;object-fit:cover;object-position:50% 37%}
+.motion-visual::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#091327a8);pointer-events:none}
+.motion-tag{position:absolute;z-index:1;left:12px;bottom:12px;padding:4px 8px;border-radius:6px;background:#101e39;border:1px solid #637da9;color:#fff;font-size:.75rem;font-weight:600}
+.role-text{padding:19px 18px 21px;display:flex;flex:1;flex-direction:column}
+.role-text h3{font-size:1.22rem;line-height:1.18;margin:6px 0 0}
+.role-text .over{font-size:.69rem;color:#a9c4ff}
+.role-text p{font-size:.9rem;margin:9px 0 15px;flex:1}
+.role-text a{font-size:.9rem;line-height:1.35;margin:0}
+.role-text .secondary-link{margin-top:8px;font-size:.79rem;color:#a9b4cc}
+#referral p{max-width:65ch}
+.contact-panel{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.contact-panel p,.contact-panel h2{margin-bottom:0}
+@media(max-width:760px){.referral-grid .role-card{max-width:530px;width:100%;margin-inline:auto}.header-links{justify-content:flex-end}.header-links .btn{font-size:.83rem;padding:8px 10px}.hero-actions .btn{font-size:.9rem}}
