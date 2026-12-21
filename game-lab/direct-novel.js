@@ -23,6 +23,12 @@
   };
   // "all novels": four rounded squares, big enough to read at a glance (the ▦ glyph was a fine mesh)
   const GRID_ICON = `<svg class="nv-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="11" y="2" width="7" height="7" rx="2"/><rect x="2" y="11" width="7" height="7" rx="2"/><rect x="11" y="11" width="7" height="7" rx="2"/></svg>`;
+  const outlineIcon = (paths) => `<svg class="nv-ico nv-ico-outline" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="${paths}"/></svg>`;
+  const BACK_ICON = outlineIcon("M16 10H4m5-5-5 5 5 5");
+  const SOUND_ICON = outlineIcon("M3 8h3l4-3v10l-4-3H3zM13 7a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10");
+  const MUTE_ICON = outlineIcon("M3 8h3l4-3v10l-4-3H3zM13 8l4 4m0-4-4 4");
+  const RESTART_ICON = outlineIcon("M4 9a6 6 0 1 1 1 4m-1-8v4h4");
+  const FOLD_ICON = outlineIcon("m5 5 10 10m-6 0h6V9");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const CPS = 60; // typewriter speed, characters per second
   const states = new Map(); // src → { id, hist, stage } — survives re-renders
@@ -196,12 +202,12 @@
         <div class="nv-ch left"><img alt=""></div><div class="nv-ch right"><img alt=""></div>
         <div class="nv-shade"></div>
         <div class="nv-top"><div class="nv-bar"><i></i></div>
-          <button data-act="back" aria-label="${t.back}" title="${t.back}">←</button>
+          <button data-act="back" aria-label="${t.back}" title="${t.back}">${BACK_ICON}</button>
           <button data-act="lib" aria-label="${t.lib}" title="${t.lib}">${GRID_ICON}</button>
           <span class="nv-title">${esc(nv.title)}</span>
-          <button data-act="sound" aria-label="${t.sound}" title="${t.sound}" aria-pressed="${Sfx.on}">${Sfx.on ? "♪" : "×"}</button>
-          <button data-act="restart" aria-label="${t.restart}" title="${t.restart}">↺</button>
-          <button data-act="fold" aria-label="${t.fold}" title="${t.fold}">↘</button></div>
+          <button data-act="sound" aria-label="${t.sound}" title="${t.sound}" aria-pressed="${Sfx.on}">${Sfx.on ? SOUND_ICON : MUTE_ICON}</button>
+          <button data-act="restart" aria-label="${t.restart}" title="${t.restart}">${RESTART_ICON}</button>
+          <button data-act="fold" aria-label="${t.fold}" title="${t.fold}">${FOLD_ICON}</button></div>
         <div class="nv-scene" hidden><span></span><b></b></div>
         <div class="nv-box" aria-live="polite"><b class="nv-name"></b><p class="nv-text"></p></div>
         <div class="nv-opts" hidden><p class="nv-q"></p><div></div></div>
@@ -371,7 +377,7 @@
       const act = b?.dataset.act;
       if (act === "sound") {
         Sfx.toggle();
-        b.textContent = Sfx.on ? "♪" : "×";
+        b.innerHTML = Sfx.on ? SOUND_ICON : MUTE_ICON;
         return b.setAttribute("aria-pressed", Sfx.on);
       }
       if (act === "fold") return e.stopPropagation(), ui.fold(); // or the window reopens on the same click
@@ -481,7 +487,7 @@
     return `<div class="nv-lib" tabindex="-1">
       <div class="nv-lib-head"><div><span>Visual Novels</span><h3>${t.libTitle}</h3>
         <p>${free} ${t.freeN} · ${lib.novels.length - free} Premium</p></div>
-        <button class="nv-round" data-act="fold" aria-label="${t.fold}" title="${t.fold}">↘</button></div>
+        <button class="nv-round" data-act="fold" aria-label="${t.fold}" title="${t.fold}">${FOLD_ICON}</button></div>
       <div class="nv-scroll"><div class="nv-grid">${lib.novels.map((n) => `
         <button class="nv-card${n.free ? "" : " paid"}${n.first ? " first" : ""}${done.has(n.id) ? " done" : ""}" data-id="${esc(n.id)}" type="button">
           <img src="${esc(n.thumbUrl)}" alt="" loading="lazy">

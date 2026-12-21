@@ -262,3 +262,28 @@ html:has(.nv-dock) { scrollbar-gutter: stable; }
   .nv-dock::before, .nv-dock::after { animation: none !important; }
   .nv-bg img, .nv-ch, .nv-box::after, .nv-dock, .nv-cta, .nv-flip, .nv-zoom, .nv-lib, .nv-game, .nv-card.first { transition: none; animation: none; }
 }
+
+/* Game Lab uses larger site-wide button defaults; keep player icons independent. */
+body[data-role=""] .nv-dock :is(.nv-top button, .nv-round) {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+}
+body[data-role=""] .nv-dock .nv-ico {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  pointer-events: none;
+}
+body[data-role=""] .nv-dock .nv-ico-outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
