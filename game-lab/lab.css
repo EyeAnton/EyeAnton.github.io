@@ -123,3 +123,14 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
  .referral-grid .role-card,.project-card.sticker-case,.project-card.novels-case{grid-template-columns:1fr}
  .role-card .role-visual,.project-card .project-visual{border-right:0;border-bottom:1px solid #26375d}
 }
+
+/* Cards read as one list; blue actions never inherit the site's red glow. */
+#projects.projects-in-list{margin-top:14px}
+.referral-grid .role-text h3,.projects-in-list .project-card h2{color:#ff8b7d}
+.hero-actions .btn.secondary,.sticker-case .btn.primary,.referral-dialog button.primary{
+ border-color:#6c9cff;background:#193b83;color:#fff;
+ box-shadow:0 0 14px rgba(78,132,255,.29)
+}
+.hero-actions .btn.secondary:hover,.sticker-case .btn.primary:hover,.referral-dialog button.primary:hover{
+ box-shadow:0 4px 14px rgba(78,132,255,.33),0 0 22px rgba(89,148,255,.29)
+}
