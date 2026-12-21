@@ -158,3 +158,14 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .workflow-caption{color:#b8c4dc;font-size:.68rem;line-height:1.25}
 .workflow-step video,.workflow-step img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#0b1530;border-radius:8px}
 .workflow-step video{object-fit:contain}
+
+@property --referral-sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
+#referral .referral-prompt{margin:0 0 12px;color:#c1d4ff}
+.referral-message{position:relative;isolation:isolate;padding:clamp(13px,2.6vw,23px);margin:0 0 14px;border:1px solid #344a75;border-radius:16px;background:#101b32;overflow-wrap:anywhere}
+.referral-message>p:first-child{margin-top:0}
+.referral-message>p:last-child{margin-bottom:0}
+@supports (mask-composite:exclude){
+ .referral-message::before{content:"";position:absolute;inset:-1px;padding:2px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--referral-sweep),transparent 0deg,#4f7ec8 20deg,#a0c8ff 44deg,#618de6 62deg,transparent 98deg);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:referral-sweep 8s linear infinite}
+}
+@keyframes referral-sweep{to{--referral-sweep:360deg}}
+@media(prefers-reduced-motion:reduce){.referral-message::before{animation:none}}
