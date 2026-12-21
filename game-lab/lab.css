@@ -37,7 +37,6 @@
 .game-contact .contact-links{margin:0;gap:8px 16px}
 .game-contact .contact-links a{background:none;padding:0;border:0;border-radius:0;min-height:24px;margin:0;color:var(--blue-200,#a8c3ff);text-decoration:underline}
 body .fc{--fc-accent:var(--accent,#ec2f1f);--fc-me:var(--blue-600);--fc-surface:var(--ink-3);--fc-line:var(--ink-5);--fc-font:var(--font)}
-body:has(.nv-dock:not(.away)) .fc{--fc-lift:calc(var(--nv-mini,168px) + 12px)}
 .fc .fc-head{width:100%;margin:0}
 .fc .fc-x{min-height:0}
 html.nv-lock .fc-launch{visibility:hidden;pointer-events:none}
@@ -73,3 +72,25 @@ html.nv-lock .fc-launch{visibility:hidden;pointer-events:none}
  .hero-profile.staff-enabled a,.hero-profile.staff-enabled button{cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){.staff-snow{display:none}}
+
+/* Full-width portfolio cards, with a shared media/text rhythm. */
+.referral-grid{grid-template-columns:1fr}
+.referral-grid .role-card{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);align-items:stretch;max-width:none}
+.role-card .role-visual{border-bottom:0;border-right:1px solid #26375d;aspect-ratio:11/5;height:auto}
+.role-card .role-text{justify-content:center;padding:clamp(19px,3vw,34px)}.role-card .role-text p{flex:0;font-size:clamp(.90rem,1.4vw,1rem)}
+.role-card .role-text h3,.project-card h2{font-size:clamp(1.25rem,2.25vw,1.65rem)}
+#projects{margin-top:34px}
+.project-card.novels-case{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);gap:24px;align-items:center;margin-top:14px}
+.novels-case .stories-grid{gap:7px}
+.novels-case .story{min-height:0;aspect-ratio:3/4;display:flex;border-radius:10px}
+.novels-case .story span{padding:7px 7px 6px}
+.novels-case .story small{display:none}.novels-case .story strong{font-size:clamp(.58rem,1.2vw,.9rem);line-height:1.1}.novels-case .story em{font-size:.66rem}
+body .fc{--fc-lift:0px;--fc-gap:20px}
+@media(max-width:760px){
+ .referral-grid .role-card,.project-card.novels-case{grid-template-columns:1fr}
+ .role-card .role-visual{border-right:0;border-bottom:1px solid #26375d}
+}
+@media(max-width:600px){body .fc{--fc-gap:14px}}
+.role-switcher{margin:20px 0 12px}
+.role-switcher+.hero{margin-top:0}
+@media(max-width:650px){.role-switcher a{font-size:.82rem;padding:7px 10px;min-height:38px}}
