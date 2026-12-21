@@ -9,3 +9,37 @@
 @media(max-width:650px){.control-dock{top:4px}}
 
 .voice-text{margin-bottom:8px}.voice-text summary{color:var(--blue-200);cursor:pointer;font-size:.81rem}.voice-text p{margin:3px 0 0}
+
+/* Placement and market controls use the portfolio's existing tokens. */
+.placement-strip{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 12px}
+.placement-strip .placement-chip,.segments button{display:inline-flex;align-items:center;gap:7px}
+.placement-strip .placement-chip{min-height:36px;padding:5px 9px;border:1px solid var(--ink-4);border-radius:9px;background:var(--ink-1);color:var(--gray-100);font:500 .75rem/1.2 Montserrat,sans-serif;cursor:pointer}
+.placement-strip .placement-chip[aria-pressed="true"]{border-color:var(--blue-200);color:var(--blue-200);background:var(--ink-2)}
+.placement-chip .platform-icon,.scale-icon .platform-icon{display:inline-grid;place-items:center;width:18px;height:18px;margin:0;color:inherit;background:transparent}
+.placement-chip .platform-icon svg,.scale-icon .platform-icon svg{width:16px;height:16px}
+.market-flag{display:inline-flex;flex:0 0 auto;width:20px;height:14px;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #ffffff34}
+.market-flag svg{display:block;width:100%;height:100%}
+.numbers{grid-template-columns:1fr;gap:14px}
+.scale label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}
+.scale output{color:var(--blue-200);font-size:1.14rem;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.scale input[type="range"]{appearance:none;display:block;width:100%;height:22px;padding:0;margin:3px 0 0;border:0;background:none;cursor:ew-resize}
+.scale input[type="range"]::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(to right,var(--blue-200) var(--progress,0%),var(--ink-4) var(--progress,0%))}
+.scale input[type="range"]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border:2px solid var(--ink-0);margin-top:-6px;border-radius:50%;background:var(--blue-200);box-shadow:0 0 0 1px var(--blue-200)}
+.scale input[type="range"]::-moz-range-track{height:5px;border-radius:9px;background:var(--ink-4)}.scale input[type="range"]::-moz-range-progress{height:5px;border-radius:9px;background:var(--blue-200)}.scale input[type="range"]::-moz-range-thumb{width:16px;height:16px;background:var(--blue-200);border-radius:50%;border:2px solid var(--ink-0)}
+.scale input:focus-visible,.placement-chip:focus-visible{outline:2px solid var(--blue-200);outline-offset:3px}
+.scale-icons{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.scale-icon{display:grid;place-items:center;min-width:27px;height:25px;padding:2px 3px;border-radius:6px;border:1px solid var(--ink-4);color:var(--gray-100);opacity:.42}
+.scale-icon.is-counted{opacity:1;border-color:var(--blue-200);color:var(--blue-200);background:var(--ink-2)}
+.results{grid-template-columns:1fr 1fr;align-content:start}
+.results>div:first-child{grid-column:1/-1;padding:0 0 8px;border-bottom:1px solid var(--ink-4)}
+.results>div:nth-child(2){border-left:0;padding-left:0}
+#output-total{font-size:clamp(2.8rem,5.8vw,5rem);margin:2px 0}
+.outputs-label{display:flex;gap:7px;align-items:center}.outputs-label svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none}
+.bar-chart{display:grid;gap:6px;margin:8px 0}
+.bar-row{font-size:.66rem;display:grid;grid-template-columns:auto minmax(18px,1fr) auto;gap:6px;align-items:center;color:var(--gray-100)}
+.bar-track,.bar-track i{display:block;height:6px;border-radius:8px}.bar-track{background:var(--ink-4)}.bar-track i{background:var(--gray-300)}.bar-row:nth-child(2) i{background:var(--blue-200)}.bar-row b{font-variant-numeric:tabular-nums}
+@media(max-width:390px){.results{grid-template-columns:1fr}.results>div:nth-child(3){border-left:0;padding-left:0;padding-top:9px;border-top:1px solid var(--ink-4)}}
+.inputs>*{min-width:0}
+#locales{display:flex;flex-wrap:wrap;gap:5px}
+#locales button{flex:0 0 auto;min-height:32px;padding:4px 7px;font-size:.74rem;white-space:nowrap}
+.control-head #play.solid{background:var(--blue-200);border-color:var(--blue-200);color:var(--ink-0)}
