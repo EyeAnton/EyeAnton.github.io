@@ -139,9 +139,9 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .profile-portrait{justify-self:start}
 .profile-gesture{display:none}
 @media(max-width:650px){
- .hero.hero-profile{grid-template-columns:clamp(70px,21vw,108px) minmax(0,1fr) auto;align-items:start;min-height:0;padding:clamp(14px,4vw,23px)}
+ .hero.hero-profile{grid-template-columns:clamp(70px,21vw,108px) minmax(0,1fr);align-items:start;min-height:0;padding:clamp(14px,4vw,23px)}
  .hero-profile .profile-portrait{width:100%;grid-area:1/1;margin-top:0}
- .profile-gesture{display:block;grid-area:1/3;position:relative;z-index:1;align-self:center;font:clamp(1.6rem,7vw,2.35rem)/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+ .profile-gesture{display:inline-block;font:1.25em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
  .profile-copy{display:contents}
  .profile-copy h1{grid-area:1/2;position:relative;z-index:1;align-self:center;margin:0;font-size:clamp(1.45rem,6.2vw,2.25rem);overflow-wrap:normal}
  .profile-copy>p,.profile-copy>.profile-roles,.profile-copy>.hero-actions{grid-column:1/-1;position:relative;z-index:1;min-width:0;margin:0}
