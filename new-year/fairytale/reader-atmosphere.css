@@ -1,0 +1,40 @@
+/* Shared winter reading experience: only the book itself remains lit. */
+.hold .winter-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.winter-snow i{position:absolute;top:-8px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff9ed;opacity:var(--alpha);box-shadow:0 0 5px #e9f4ff55;animation:snow-fall var(--dur) linear var(--delay) infinite;will-change:transform}
+.winter-snow.paused i{animation-play-state:paused}
+@keyframes snow-fall{0%{transform:translate3d(0,-5vh,0);opacity:0}9%{opacity:var(--alpha)}88%{opacity:var(--alpha)}100%{transform:translate3d(var(--drift),109vh,0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.winter-snow{display:none!important}}
+#gift{height:250svh}
+#pages{top:35%}
+.studio:before{background:radial-gradient(ellipse at 50% 48%,#554b45 0%,#241f25 49%,#101725 88%);opacity:0;transition:opacity .65s ease}
+.studio.is-reading:before{opacity:1}
+.studio.is-reading canvas{filter:drop-shadow(0 20px 26px #0008)}
+.studio.is-reading #reader .eyebrow,.studio.is-reading small{color:#edcf9a}
+.studio.is-reading .unwrap{color:#fff0c9}
+.studio .book-actions,.studio footer small[hidden]{display:none!important}
+.reader-sound{position:absolute;z-index:7;right:clamp(16px,4vw,44px);bottom:clamp(18px,4vh,36px);display:grid;place-items:center;width:38px;height:38px;border:1px solid #f8d5a060;border-radius:50%;background:#151a25aa;color:#f8dfb5;opacity:0;pointer-events:none;transition:opacity .3s}
+.studio.is-reading .reader-sound{opacity:1;pointer-events:auto}
+.reader-sound svg{width:19px;height:19px}.reader-sound[aria-pressed="true"] .sound-off{display:none}.reader-sound[aria-pressed="false"] .sound-on{display:none}
+#author .author-photo{margin-top:-7%}
+#author p:nth-of-type(2){clear:both}
+@media(max-width:600px){#author .author-photo{margin-top:-6%}}
+.bonus .letter-zoom{display:block;width:min(100%,340px);margin:auto;cursor:zoom-in;border-radius:5px;line-height:0}
+.bonus .letter-zoom img{display:block;width:100%;height:auto;box-shadow:0 14px 34px #050a1866;border-radius:5px}
+.letter-zoom:focus-visible,.letter-viewer-close:focus-visible,.reader-sound:focus-visible{outline:3px solid #ffda82;outline-offset:4px}
+.letter-viewer{color:#fff;background:#121a2b;max-width:none;max-height:none;width:min(92vw,860px);height:94dvh;border:1px solid #b9d1ee35;border-radius:16px;padding:12px;overflow:auto;overscroll-behavior:contain;text-align:center;touch-action:pan-x pan-y pinch-zoom}
+.letter-viewer::backdrop{background:#030815e8;backdrop-filter:blur(4px)}
+.letter-viewer img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(94dvh - 30px);object-fit:contain;margin:0 auto;border-radius:3px;cursor:zoom-in}
+.letter-viewer.zoomed img{max-width:none;max-height:none;width:max(100%,1050px);height:auto;cursor:zoom-out;margin:0}
+.letter-viewer-close{position:sticky;z-index:2;float:right;top:0;right:0;width:40px;height:40px;padding:0;border-radius:50%;background:#101a30e8;border:1px solid #c6d2e55c;color:#fff;font:28px/1 system-ui;display:grid;place-items:center;margin-bottom:-40px}
+@media(max-width:740px){.letter-viewer{width:96vw;height:92dvh;padding:8px}.letter-viewer img{max-height:calc(92dvh - 16px)}}
+@media(prefers-reduced-motion:reduce){.studio:before,.reader-sound{transition:none}}
+/* Gift letter is a single-column composition with the printed sample below. */
+.bonus{grid-template-columns:minmax(0,1fr);gap:clamp(26px,4vw,44px);align-items:start;text-align:center}
+.bonus .bonus-copy{width:100%}
+.bonus h2{max-width:none;width:100%;margin:0 auto 16px;text-wrap:balance}
+.bonus .bonus-copy p{margin:0 auto;max-width:675px}
+.bonus .letter-zoom{width:min(88%,470px);transform:rotate(-2.6deg);transition:transform .25s ease;margin:6px auto 14px}
+.bonus .letter-zoom:hover{transform:rotate(0deg) scale(1.015)}
+@media(max-width:740px){.bonus .letter-zoom{width:min(88%,340px)}}
+@media(prefers-reduced-motion:reduce){.bonus .letter-zoom{transition:none}}
+.reader-sound{right:auto;left:clamp(16px,4vw,44px)}
