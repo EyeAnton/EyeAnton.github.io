@@ -38,3 +38,7 @@
 @media(max-width:740px){.bonus .letter-zoom{width:min(88%,340px)}}
 @media(prefers-reduced-motion:reduce){.bonus .letter-zoom{transition:none}}
 .reader-sound{right:auto;left:clamp(16px,4vw,44px)}
+/* The real cover is ready before the PDF/WebGL renderer finishes; the box
+   never looks empty during the initial reveal. Hidden on the first 3D frame. */
+.studio .book-loading-cover{position:absolute;left:50%;top:50%;height:auto;aspect-ratio:1;object-fit:contain;pointer-events:none;z-index:1;box-shadow:2px 3px 0 #c8ab72,4px 5px 0 #775139,0 12px 23px #39240f4f;border-radius:1px 3px 3px 1px;transform-origin:50% 50%}
+.studio .book-loading-cover[hidden]{display:none!important}
