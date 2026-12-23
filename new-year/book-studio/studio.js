@@ -8,8 +8,9 @@ const store=()=>db.transaction('books','readwrite').objectStore('books')
 const all=await new Promise(ok=>{const req=store().getAll();req.onsuccess=()=>ok(req.result)})
 let book=all.find(b=>b.id===localStorage.lastBook)||all[0], index=1, renderId=0
 const images=new Map()
+const assetUrl=src=>src==='art/1.jpg'?src+'?v=2':src
 function image(src){
- if(!images.has(src)){const im=new Image();im.src=src;images.set(src,im.decode().then(()=>im))}
+ if(!images.has(src)){const im=new Image();im.src=assetUrl(src);images.set(src,im.decode().then(()=>im))}
  return images.get(src)
 }
 function save(){
@@ -30,7 +31,7 @@ function select(i){
  index=i;menu();images.clear()
  $('name').value=book.name
  $('rail').replaceChildren(...book.pages.map((p,n)=>{
-  const b=document.createElement('button'),im=new Image();im.src=p.src;im.alt=''
+  const b=document.createElement('button'),im=new Image();im.src=assetUrl(p.src);im.alt=''
   b.append(im,n||'Обложка');b.onclick=()=>select(n);b.classList.toggle('active',n===i);return b
  }))
  const active=$('rail').children[i]
@@ -41,15 +42,34 @@ function select(i){
  for(const k of fields)$(k).value=p[k]??(k==='zoom'?100:50)
  preview()
 }
+// Typesetting: short function words stay attached to the next word, in both preview and PDF.
+const boundWords=new Set('а и но да или либо ни не же бы ли в во на над под за до по из из-за из-под к ко с со о об обо от у при про для без через между перед около возле после кроме вокруг против вдоль среди сквозь ради куда что как это то'.split(' '))
+function bindWord(word){return boundWords.has(word.toLowerCase().replace(/^[«„“(]+|[,.!?:;»”)]{1,}$/g,''))||/^[—–-]$/.test(word)}
 function lines(ctx,text,w){
  const out=[]
  for(const para of text.split('\n')){
-  let line=''
-  for(const word of para.trim().split(/ +/)){
-   if(line&&ctx.measureText(line+' '+word).width>w){out.push(line);line=''}
-   line+=(line?' ':'')+word
+  const words=para.trim().split(/\s+/).filter(Boolean)
+  if(!words.length){out.push('');continue}
+  // Group chains (e.g. «и на ёлке») before measuring; cannot split across lines.
+  const groups=[];let next=''
+  for(let i=0;i<words.length;i++){
+   next+=(next?' ':'')+words[i]
+   if(!bindWord(words[i])||i===words.length-1){groups.push(next);next=''}
   }
-  out.push(line)
+  const dp=Array(groups.length+1);dp[groups.length]={cost:0,rows:[]}
+  for(let i=groups.length-1;i>=0;i--){
+   let row='',best={cost:Infinity,rows:[]}
+   for(let j=i;j<groups.length;j++){
+    row+=(row?' ':'')+groups[j]; const width=ctx.measureText(row).width
+    if(width>w&&j>i)break
+    if(!dp[j+1])continue
+    const slack=Math.max(0,1-width/w),last=j===groups.length-1
+    const cost=1+slack*slack*.85+(last&&i>0&&!row.includes(' ')?1.5:0)+(width>w?100:0)+dp[j+1].cost
+    if(cost<best.cost)best={cost,rows:[row,...dp[j+1].rows]}
+   }
+   dp[i]=best
+  }
+  out.push(...dp[0].rows)
  }
  return out
 }
