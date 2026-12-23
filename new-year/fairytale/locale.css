@@ -28,3 +28,8 @@ html[lang=hy] h2{font-size:clamp(30px,9.5vw,55px)}
 html[lang=en] .intro h1{font-size:min(10.2vw,8svh)}
 html[lang=en] .offer-intro h2{font-size:clamp(38px,10vw,62px)}
 }
+.bonus-copy{min-width:0}
+@media(max-width:360px){
+.bonus{padding:20px 18px}
+.bonus h2{font-size:clamp(32px,11vw,40px)}
+}
