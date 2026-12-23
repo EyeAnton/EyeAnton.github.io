@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Книжная мастерская · EyeFrame</title>
+<link rel="stylesheet" href="studio.css">
+<header><strong>EyeFrame <em>✦</em> Книжная мастерская</strong><select aria-label="Мои книги" id="books"></select><button id="duplicate">Копия</button><button id="fresh">+ Книга</button><button class="primary" id="pdf">Скачать PDF</button></header>
+<main><section><div class="toolbar"><button id="prev" aria-label="Назад">←</button><b id="counter"></b><button id="next" aria-label="Вперёд">→</button></div>
+<div class="stage"><canvas id="spread" aria-label="Предпросмотр разворота"></canvas></div>
+<div id="warning" role="alert"></div><nav id="rail"></nav></section>
+<aside><label>Название проекта<input id="name" maxlength="80"></label><small id="saved" role="status"></small><hr>
+<label id="heading">Заголовок<textarea id="title" rows="2"></textarea></label>
+<div id="copy"><label>Текст страницы<textarea id="body" rows="7"></textarea></label><small>Shift + Enter — перенос строки</small>
+<label>Размер текста <output id="num"></output><input type="range" min="30" max="65" id="size"></label></div>
+<hr><label class="upload" id="drop">Заменить иллюстрацию<input type="file" id="file" accept="image/*"></label>
+<small>Можно перетащить файл или вставить изображение из буфера обмена.</small>
+<label>Масштаб<input type="range" min="100" max="250" id="zoom"></label>
+<div class="row"><label>По горизонтали<input id="x" type="range"></label><label>По вертикали<input id="y" type="range"></label></div>
+<hr><div class="row"><button id="backup">Скачать проект</button><label class="upload">Открыть<input id="load" type="file" accept=".json"></label></div>
+<small>Черновики хранятся в этом браузере. Для переноса сохраните проект. PDF для сайта — 10 × 10 см, обложка и 10 разворотов.</small></aside></main>
+<script src="pdf-lib.min.js"></script><script type="module" src="studio.js"></script></html>
