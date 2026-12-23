@@ -42,3 +42,20 @@
    never looks empty during the initial reveal. Hidden on the first 3D frame. */
 .studio .book-loading-cover{position:absolute;left:50%;top:50%;height:auto;aspect-ratio:1;object-fit:contain;pointer-events:none;z-index:1;box-shadow:2px 3px 0 #c8ab72,4px 5px 0 #775139,0 12px 23px #39240f4f;border-radius:1px 3px 3px 1px;transform-origin:50% 50%}
 .studio .book-loading-cover[hidden]{display:none!important}
+/* Seamless transitions: the paper-tinted snowbank joins the gift studio,
+   and the reading background stays dark through the handoff to the film. */
+.hold .snowbank{display:block;bottom:-3px;height:calc(16svh + 3px)}
+#gift{background:#fff8ed;transition:background .5s ease}
+.studio{background:linear-gradient(180deg,#fff8ed 0%,transparent 13%,transparent 88%,#fff8ed 100%),radial-gradient(ellipse,#fffdf8,#fff8ed 63%,#f8ebda)}
+.studio:before{background:radial-gradient(ellipse at 50% 48%,#51453c 0%,#241f25 48%,#101725 82%,#12213c 100%)}
+.studio.reader-dark:before{opacity:1}
+#gift:has(.studio.reader-dark){background:#12213c}
+.studio.reader-dark #reader .eyebrow,.studio.reader-dark small{color:#edcf9a}
+.reading-stars{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .7s ease}
+.studio.is-reading .reading-stars{opacity:1}
+.reading-stars i{position:absolute;left:var(--sx);top:var(--sy);width:var(--ss);height:var(--ss);border-radius:50%;background:#fff3cd;box-shadow:0 0 4px #ffdd9970;opacity:.06;animation:quiet-twinkle var(--st) ease-in-out var(--sd) infinite;animation-play-state:paused}
+.studio.is-reading .reading-stars i{animation-play-state:running}
+@keyframes quiet-twinkle{0%,100%{opacity:.055;transform:scale(.8)}50%{opacity:.30;transform:scale(1.08)}}
+.offer-how>h3{margin-top:0;margin-bottom:24px}
+@media(prefers-reduced-motion:reduce){.reading-stars i{animation:none;opacity:.13}.reading-stars,#gift{transition:none}}
+.studio.reader-dark:before{background:linear-gradient(0deg,#12213c 0%,transparent 13%),radial-gradient(ellipse at 50% 48%,#51453c 0%,#241f25 48%,#101725 82%,#12213c 100%)}

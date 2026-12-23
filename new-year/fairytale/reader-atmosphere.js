@@ -17,6 +17,15 @@
     new IntersectionObserver(([e])=>snow.classList.toggle('paused',!e.isIntersecting)).observe(hold);
   }
   if(studio){
+    // Delicate light points around the book, never moving across the illustrations.
+    const readingStars=document.createElement('div');
+    readingStars.className='reading-stars';readingStars.setAttribute('aria-hidden','true');
+    for(let i=0;i<23;i++){
+      const star=document.createElement('i'),top=i%2===0, y=top?5+Math.random()*24:68+Math.random()*24;
+      star.style.cssText=`--sx:${5+Math.random()*90}%;--sy:${y}%;--ss:${1+Math.random()*1.5}px;--st:${5.5+Math.random()*7}s;--sd:-${Math.random()*12}s`;
+      readingStars.append(star);
+    }
+    studio.prepend(readingStars);
     const control=document.createElement('button');
     control.type='button';control.className='reader-sound';
     control.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><g class="sound-on"><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></g><g class="sound-off"><path d="m17 9 5 6m0-6-5 6"/></g></svg>';
