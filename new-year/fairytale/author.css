@@ -1,0 +1,6 @@
+#author{max-width:680px;margin:clamp(52px,7vw,94px) auto 40px;text-align:center}
+#author:before{content:"✦";display:block;width:190px;margin:0 auto 25px;color:#ffcf83;font:26px/1 Georgia;background:linear-gradient(90deg,transparent,#f3c98280 36%,transparent 36% 64%,#f3c98280 64%,transparent) center/100% 1px no-repeat}
+#author h2{font-size:clamp(46px,6vw,78px);line-height:1.1;margin:14px 0 28px;text-wrap:balance}
+#author p{color:#e6ebf6;font-size:clamp(16px,1.45vw,18px);line-height:1.7;margin:0 0 1.1em;text-align:left;text-wrap:pretty}
+#author p:last-child{color:#fff0c6}
+@media(max-width:600px){#author h2{margin-bottom:20px}#author p{line-height:1.58}}
