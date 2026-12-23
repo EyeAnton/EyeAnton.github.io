@@ -1,6 +1,22 @@
-#author{max-width:680px;margin:clamp(52px,7vw,94px) auto 40px;text-align:center}
-#author:before{content:"✦";display:block;width:190px;margin:0 auto 25px;color:#ffcf83;font:26px/1 Georgia;background:linear-gradient(90deg,transparent,#f3c98280 36%,transparent 36% 64%,#f3c98280 64%,transparent) center/100% 1px no-repeat}
-#author h2{font-size:clamp(46px,6vw,78px);line-height:1.1;margin:14px 0 28px;text-wrap:balance}
-#author p{color:#e6ebf6;font-size:clamp(16px,1.45vw,18px);line-height:1.7;margin:0 0 1.1em;text-align:left;text-wrap:pretty}
-#author p:last-child{color:#fff0c6}
-@media(max-width:600px){#author h2{margin-bottom:20px}#author p{line-height:1.58}}
+#author{max-width:850px;margin:clamp(56px,7vw,100px) auto 28px;text-align:center;scroll-margin-top:32px}
+#author #letter-heading{font:600 14px/1.5 Mont,sans-serif;color:#ffcf83;letter-spacing:.17em;text-transform:uppercase;text-shadow:none;margin:0 0 26px}
+#author .stationery{position:relative;isolation:isolate;container-type:inline-size;filter:drop-shadow(0 14px 18px #03091948)}
+.stationery:before,.stationery:after{display:block;content:"";width:100%;position:relative;z-index:-1;background:no-repeat center/100% 100%}
+.stationery:before{aspect-ratio:5/1;background-image:url(letter-top.webp)}
+.stationery:after{aspect-ratio:1500/1020;background-image:url(letter-bottom.webp)}
+#author .letter-body{display:flow-root;position:relative;margin:-1px 0;padding:0 15%;color:#26384a;background:url(letter-mid.webp) center/100% 100% no-repeat}
+#author .author-photo{float:left;width:29%;height:auto;aspect-ratio:1;margin:0 5% 2.5% 0;transform:rotate(-4deg);background:#fffdf5;border:6px solid #fffdf5;box-shadow:0 3px 9px #40230042}
+#author p{font:clamp(17px,2.62cqw,22px)/1.5 Georgia,serif;margin:0 0 .85em;text-align:left;text-wrap:pretty}
+#author p:first-of-type{margin-top:-5%}
+#author .signature{clear:both;font:400 6.1cqw/1.18 Magic,cursive;color:#234568;transform:rotate(-2deg);padding-top:1.5%;margin-bottom:-12%;white-space:nowrap}
+html[lang=hy] #author #letter-heading{font-family:LocaleArmenian,sans-serif;letter-spacing:.06em}
+html[lang=hy] #author p,html[lang=hy] #author .signature{font-family:LocaleArmenianSerif,Georgia,serif}
+html[lang=hy] #author .signature{font-size:4.8cqw}
+@media(max-width:600px){
+ #author{margin-inline:-14px}
+ #author .author-photo{width:36%;border-width:4px;margin:0 6% 3% 0}
+ #author p{font-size:clamp(16px,4.5cqw,19px);line-height:1.42}
+ #author p:first-of-type{margin-top:0}
+ #author .signature{font-size:7.2cqw}
+ #author #letter-heading{font-size:12px;margin-bottom:18px}
+}
