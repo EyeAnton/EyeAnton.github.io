@@ -1,0 +1,30 @@
+@font-face{font-family:LocaleArmenian;src:url("./fonts/NotoSansArmenian.ttf") format("truetype");font-weight:100 900;font-display:swap;unicode-range:U+0530-058F,U+FB13-FB17}
+@font-face{font-family:LocaleArmenianSerif;src:url("./fonts/NotoSerifArmenian.ttf") format("truetype");font-weight:100 900;font-display:swap;unicode-range:U+0530-058F,U+FB13-FB17}
+header{gap:clamp(9px,2vw,25px)}
+header>nav{margin-left:auto}
+.lang-select{display:flex;align-items:center;gap:3px;border:1px solid #cfccff40;border-radius:999px;padding:3px;background:#13213c99;backdrop-filter:blur(8px);flex-shrink:0;font:600 11px/1.2 Mont,system-ui,sans-serif}
+.lang-select a{min-width:34px;min-height:30px;padding:7px 7px;display:grid;place-items:center;border-radius:999px;color:#f9e9ce;white-space:nowrap}
+.lang-select a[aria-current="page"]{background:#f5ce86;color:#18243b}
+.lang-select a:focus-visible{outline:2px solid #f9da89;outline-offset:2px}
+.local-alt-price{font-size:13px;letter-spacing:.06em;color:#ffdc96}
+.locale-wa{display:block;margin:0 auto 18px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+html[lang=hy] body{font-family:LocaleArmenian,Mont,system-ui,sans-serif}
+html[lang=hy] h1,html[lang=hy] h2,html[lang=hy] .intro p{font-family:LocaleArmenianSerif,Georgia,serif}
+html[lang=hy] h1,html[lang=hy] h2{font-weight:600;line-height:1.1}
+html[lang=hy] .intro h1{font-size:clamp(32px,5.7vw,84px);letter-spacing:-.05em}
+html[lang=hy] .intro h1 em{font-size:1.13em}
+html[lang=hy] .eyebrow{letter-spacing:.08em;text-transform:none}
+html[lang=hy] .price-line small{font-family:LocaleArmenian,system-ui,sans-serif}
+html[lang=en] .intro h1{font-size:min(6.6vw,10.4svh)}
+html[lang=en] .intro h1 em{font-size:1.28em}
+.offer-steps h4,.offer-tag,.offer-details,.bonus-copy{overflow-wrap:normal}
+@media(max-width:740px){
+header{flex-wrap:wrap;justify-content:space-between;row-gap:8px;inset-inline:4%}
+header>nav{gap:clamp(5px,2vw,13px);order:3;width:100%;justify-content:flex-start;margin:0;font-size:12px}
+.lang-select{margin-left:auto}
+.lang-select a{min-width:35px;min-height:30px}
+html[lang=hy] .intro h1{font-size:clamp(25px,8.2vw,55px)}
+html[lang=hy] h2{font-size:clamp(30px,9.5vw,55px)}
+html[lang=en] .intro h1{font-size:min(10.2vw,8svh)}
+html[lang=en] .offer-intro h2{font-size:clamp(38px,10vw,62px)}
+}
