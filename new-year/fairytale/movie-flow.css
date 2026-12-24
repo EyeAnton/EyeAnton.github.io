@@ -75,3 +75,8 @@ body .fc .fc-ava{background:#14213a url("/new-year/fairytale/anton.webp") center
 /* Illustrated story steps follow the page's winter-blue / warm-gold palette. */
 #video-offer .offer-steps li{grid-template-columns:48px minmax(0,1fr);align-items:center}
 #video-offer .step-art{width:48px;height:48px;object-fit:contain;align-self:center;filter:drop-shadow(0 3px 4px #060d1d70)}
+/* Tilted illustrations sit in the same top-right corner of each story card. */
+#video-offer .offer-steps li{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:8px;overflow:visible;padding-top:clamp(23px,3vw,32px)}
+#video-offer .offer-steps h4{padding-right:77px;min-height:59px;display:flex;align-items:center}
+#video-offer .step-art{position:absolute;right:13px;top:6px;width:78px;height:78px;transform:rotate(-9deg);transform-origin:center;filter:drop-shadow(0 5px 5px #060d1d80)}
+@media(max-width:740px){#video-offer .offer-steps li{padding-top:19px}#video-offer .offer-steps h4{min-height:53px;padding-right:74px}#video-offer .step-art{width:72px;height:72px;right:12px;top:4px}}
