@@ -15,3 +15,4 @@
 .fairy-order-dialog :focus-visible{outline:2px solid #f7d99d;outline-offset:3px}
 html[lang=hy] .fairy-order-dialog,html[lang=hy] .fairy-order-dialog textarea{font-family:LocaleArmenian,Mont,system-ui,sans-serif}
 @media(max-width:365px){.fairy-order-channels{grid-template-columns:1fr}.fairy-order-dialog textarea{min-height:95px}}
+.fairy-order-dialog .fairy-order-close{display:grid;place-items:center;padding:0;min-width:36px;min-height:36px;max-width:36px;max-height:36px;aspect-ratio:1;box-sizing:border-box;transform:none;line-height:1;text-align:center}
