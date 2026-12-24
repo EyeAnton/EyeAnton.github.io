@@ -71,3 +71,7 @@ html[lang=hy] .movie-full h2 em{font-family:LocaleArmenianSerif,Georgia,serif;fo
 
 /* Author portrait is decorative: adjacent heading identifies Anton. */
 body .fc .fc-ava{background:#14213a url("/new-year/fairytale/anton.webp") center 40% / cover no-repeat;color:transparent;font-size:0}
+
+/* Illustrated story steps follow the page's winter-blue / warm-gold palette. */
+#video-offer .offer-steps li{grid-template-columns:48px minmax(0,1fr);align-items:center}
+#video-offer .step-art{width:48px;height:48px;object-fit:contain;align-self:center;filter:drop-shadow(0 3px 4px #060d1d70)}
