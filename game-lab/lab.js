@@ -27,7 +27,7 @@ all('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
     try{done=document.execCommand('copy')}catch{}
     finally{t.remove();b.focus({preventScroll:true})}
   }
-  if(status)status.textContent=done?' Скопировано.':' Не удалось скопировать. Выделите текст и скопируйте его вручную.';
+  if(status)status.textContent=document.documentElement.lang==='en'?(done?' Copied.':' Could not copy. Select the text and copy it manually.'):(done?' Скопировано.':' Не удалось скопировать. Выделите текст и скопируйте его вручную.');
 }));
 if(document.body.dataset.role==='motion'){
   let chosen=0, size='wide';

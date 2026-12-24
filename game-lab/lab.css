@@ -179,3 +179,16 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 }
 @keyframes referral-sweep{to{--referral-sweep:360deg}}
 @media(prefers-reduced-motion:reduce){.referral-message::before{animation:none}}
+
+/* Same RUS / ENG pill and CV accent as the main portfolio. */
+.game-lab-header{align-items:center;flex-wrap:wrap}
+.game-lab-header-actions{display:flex;align-items:center;gap:clamp(7px,1.6vw,15px);flex-wrap:wrap;justify-content:flex-end}
+.game-lab-header .brand{white-space:nowrap}
+.game-lab-header .portfolio-link{font-size:.9rem}
+.game-lab-header .cv-tab{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 15px;border:1px solid transparent;border-radius:var(--pill,999px);color:var(--white,#fff);font:var(--fw-medium,500) 13px/1 var(--font,Montserrat);background:var(--grad-fill,#ec2f1f);box-shadow:var(--glow-sm);text-decoration:none;white-space:nowrap}
+.game-lab-header .cv-tab:hover{filter:brightness(1.08)}
+.game-lab-header .lang{display:inline-flex;align-items:center;gap:2px;font:var(--fw-medium,500) 12px/1 var(--font,Montserrat);letter-spacing:.08em;color:var(--muted,#a9b4cc);background:linear-gradient(var(--bg,#050a18),var(--bg,#050a18)) padding-box,var(--grad-stroke) border-box;border:var(--stroke,1px) solid transparent;border-radius:var(--pill,999px);padding:3px;box-shadow:var(--glow-blue)}
+.game-lab-header .lang button{font:inherit;letter-spacing:inherit;color:inherit;background:none;cursor:pointer;padding:5px 10px;min-height:30px;border-radius:var(--pill,999px);border:1px solid transparent;transition:color .2s,border-color .2s}
+.game-lab-header .lang button:hover,.game-lab-header .lang button[aria-pressed=true]{color:var(--text,#fff)}
+.game-lab-header .lang button[aria-pressed=true]{border-color:var(--accent,#ec2f1f)}
+@media(max-width:520px){.game-lab-header{display:grid;grid-template-columns:1fr auto;gap:9px;padding-top:16px}.game-lab-header .game-lab-header-actions{display:contents}.game-lab-header .lang{grid-column:2;grid-row:1;justify-self:end}.game-lab-header .portfolio-link{grid-column:1;grid-row:2;justify-self:start}.game-lab-header .cv-tab{grid-column:2;grid-row:2;justify-self:end}.game-lab-header .lang button{padding:5px 8px}}

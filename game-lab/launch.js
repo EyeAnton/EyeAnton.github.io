@@ -1,4 +1,4 @@
-window.Novel.mount(document,{lang:'en'});
+window.Novel.mount(document,{lang:document.documentElement.lang==='ru'?'ru':'en'});
 document.querySelectorAll('[data-novel]').forEach(button=>button.addEventListener('click',()=>{
   if(window.Novel.start(button.dataset.novel)) return;
   const end=Date.now()+2500;

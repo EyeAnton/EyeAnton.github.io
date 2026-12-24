@@ -9,13 +9,14 @@
     const response = await fetch('/site.json');
     if (response.ok) profile = (await response.json()).profile || {};
   } catch { /* Existing widget's mail fallback remains available. */ }
-  const cv = Object.fromEntries(Object.entries(profile.cv || {}).map(([lang, href]) => [lang, new URL(href, location.origin).href]));
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'ru';
+  const cv = Object.fromEntries(['ru','en'].map(l=>[l,new URL('/game-lab/cv/Anton-Egorov-AI-Creative-Technologist-'+l.toUpperCase()+'.pdf',location.origin).href]));
   window.FEEDBACK_CHAT = {
-    lang: 'ru',
+    lang,
     endpoint: profile.chat?.endpoint || '',
-    name: 'Антон Егоров',
+    name: lang === 'en' ? 'Anton Egorov' : 'Антон Егоров',
     initials: 'AE',
-    button: 'Написать мне',
+    button: lang === 'en' ? 'Message me' : 'Написать мне',
     cv,
     channels: [
       ...(profile.channels?.length ? profile.channels : profiles),
@@ -26,6 +27,10 @@
       hello: 'Привет! Я мини-ассистент Антона. Чем помочь?',
       askQuestion: 'Напишите, с какой вакансией, проектом или вопросом хотите обратиться к Антону.',
       sent: 'Готово, сообщение доставлено Антону.',
+    }, en: {
+      hello: 'Hi! I’m Anton’s assistant. How can I help?',
+      askQuestion: 'Tell me what role, project or question you’d like to discuss with Anton.',
+      sent: 'Done, your message has been sent to Anton.',
     } },
   };
   const widget = document.createElement('script');
