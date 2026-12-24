@@ -97,7 +97,7 @@
  };
  window.fairytaleVkGoal=name=>{
   if(!activated||!accepted()||!page||!anchors.has(location.hash))return;
-  const goal=name==="fairytale_video_75"?name:/^fairytale_order_(video|book|general)_intent$/.test(name)?"fairytale_order_intent":/^fairytale_order_(video|book|general)_(telegram|whatsapp|email)$/.test(name)?"fairytale_order_contact":null;
+  const goal=name==="fairytale_video_75"?name:/^fairytale_order_(video|book|general)_intent$/.test(name)?"fairytale_order_intent":/^fairytale_order_(video|book|general)_(telegram|whatsapp|vk|email)$/.test(name)?"fairytale_order_contact":null;
   if(!goals.has(goal)||seen.has(goal))return;seen.add(goal);
   window._tmr?.push({id,type:"reachGoal",goal});
  };
