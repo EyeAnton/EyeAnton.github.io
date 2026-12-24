@@ -71,3 +71,52 @@ html:has(.hero-preview-dialog[open]){overflow-y:hidden}
 @media(min-width:601px){.hero-movie-dialog{width:min(650px,calc(100% - 24px))}.hero-video-layout{max-width:530px;grid-template-columns:minmax(145px,185px) minmax(0,300px);gap:20px;justify-content:center}}
 @media(max-width:600px){.hero-photo-disc{width:88px;max-width:100%;height:88px}.hero-photo-disc svg{font-size:10.7px}html[lang=hy] .hero-photo-disc svg{font-size:9px}}
 @media(max-height:610px) and (max-width:600px){.hero-photo-disc{width:72px;height:72px}}
+/* Circular text ring, centred film and in-modal tariff cards. */
+.hero-preview-dialog{overflow:hidden}
+.hero-preview-scroll{width:100%;max-height:calc(100dvh - 112px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:0 3px 5px;box-sizing:border-box}
+.hero-photo-disc{place-items:center;width:116px;height:116px}
+.hero-photo-disc img{width:78px;height:78px}
+.hero-photo-disc svg{font-size:10px;font-weight:650}
+html[lang=hy] .hero-photo-disc svg{font-size:8.6px}
+.hero-overlay-arrow{transform:none}
+.hero-movie-dialog{width:min(760px,calc(100% - 24px));padding:50px 21px 16px}
+.hero-video-layout{grid-template-columns:minmax(0,1fr) minmax(0,280px) minmax(0,1fr);max-width:700px;gap:8px}
+.hero-video-refs{grid-column:1;grid-row:1;justify-items:end}
+.hero-overlay-media{grid-column:2;grid-row:1}
+.hero-overlay-ref{grid-template-columns:minmax(0,116px) minmax(23px,36px);gap:4px}
+.hero-movie-dialog .movie-screen{width:min(100%,280px,31svh)}
+.hero-overlay-tariff{box-sizing:border-box;width:min(100%,570px);margin:24px auto 8px;padding:17px 19px 15px;background:#192a44;border:1px solid #d6b47b55;border-radius:13px;text-align:left;color:#f4e8d0}
+.hero-overlay-tariff .offer-price{display:block;text-align:left;margin:0 0 12px}
+.hero-overlay-tariff .offer-price .eyebrow{font:600 12px/1.3 Mont,system-ui,sans-serif;letter-spacing:.06em;color:#f7d99e;text-transform:uppercase}
+.hero-overlay-tariff .price-line{font:650 24px/1.25 Mont,system-ui,sans-serif;color:#ffdb8e;margin:4px 0}
+.hero-overlay-tariff .price-line span,.hero-overlay-tariff .price-line small{font-size:.7em}
+.hero-overlay-tariff .offer-price p{margin:3px 0 0;font:500 13px/1.35 Mont,system-ui,sans-serif;color:#e3e8f1}
+.hero-overlay-tariff h3{font:650 14px/1.4 Mont,system-ui,sans-serif;margin:0 0 8px}
+.hero-overlay-tariff ul{display:grid;gap:7px;list-style:none;padding:0;margin:0}
+.hero-overlay-tariff li{display:grid;grid-template-columns:13px minmax(0,1fr);gap:5px;align-items:start;font:400 12px/1.35 Mont,system-ui,sans-serif}
+.hero-overlay-tariff li .detail-mark{color:#ffda90}
+.hero-overlay-tariff li b{display:block;font-weight:650;color:#fff0d2}
+.hero-overlay-tariff li div span{display:block;color:#dfe5ef}
+.hero-overlay-tariff .hero-tariff-terms{color:#cdd5e5;font:400 11px/1.4 Mont,system-ui,sans-serif;margin:10px 0;text-wrap:pretty}
+.hero-overlay-tariff .hero-tariff-order{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:0;padding:8px 12px;background:#2563e0;color:#fff;border-radius:9px;font:650 13px/1.3 Mont,system-ui,sans-serif;cursor:pointer;text-align:center;box-shadow:none}
+html[lang=hy] .hero-overlay-tariff,html[lang=hy] .hero-overlay-tariff .offer-price *,html[lang=hy] .hero-overlay-tariff h3,html[lang=hy] .hero-overlay-tariff li,html[lang=hy] .hero-overlay-tariff .hero-tariff-terms,html[lang=hy] .hero-overlay-tariff .hero-tariff-order{font-family:LocaleArmenian,Mont,system-ui,sans-serif}
+@media(max-width:600px){
+ .hero-preview-scroll{max-height:calc(100dvh - 90px);padding:0 1px 4px}
+ .hero-video-layout{grid-template-columns:minmax(0,1fr);gap:6px;max-width:none}
+ .hero-video-refs{grid-column:1;grid-row:1;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center}
+ .hero-overlay-media{grid-column:1;grid-row:2}
+ .hero-overlay-ref{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 16px;gap:2px;justify-items:center;width:100%}
+ .hero-photo-disc{width:min(100%,100px);height:auto;aspect-ratio:1}
+ .hero-photo-disc img{width:66%;height:66%}
+ .hero-photo-disc svg{font-size:10.6px}
+ .hero-movie-dialog .movie-screen{width:min(100%,250px,24svh)}
+ .hero-overlay-tariff{margin:16px auto 4px;padding:13px 12px}
+ .hero-overlay-tariff .price-line{font-size:21px}
+}
+@media(max-height:610px) and (max-width:600px){.hero-movie-dialog .movie-screen{width:min(100%,210px,23svh)}}
+.hero-preview-scroll{scrollbar-color:#68748d #17243b}
+.hero-preview-scroll::-webkit-scrollbar{width:7px}
+.hero-preview-scroll::-webkit-scrollbar-track{background:#17243b;border-radius:9px}
+.hero-preview-scroll::-webkit-scrollbar-thumb{background:#68748d;border-radius:9px}
+.hero-overlay-tariff .offer-price{padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+html[lang=hy] .hero-photo-disc svg{font-size:9.8px}

@@ -75,6 +75,7 @@
  document.addEventListener("fairytale:book-frame",e=>{if(!overlayReading)frame(e)});
  document.addEventListener("fairytale:overlay-book-frame",e=>{if(overlayReading)frame(e)});
  document.addEventListener("fairytale:overlay-video-visible",()=>{if(!document.hidden)track("fairytale_video_visible")});
+ document.addEventListener("fairytale:overlay-price-view",e=>{const product=e.detail?.product;if(document.hidden||!["video","book"].includes(product))return;track("fairytale_"+product+"_price_view");if(product==="video")track("fairytale_prices_view")});
 
  const movie=document.querySelector("#movie-full video");
  if(movie){

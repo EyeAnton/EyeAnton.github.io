@@ -26,9 +26,14 @@
  const update=()=>{const msg=encodeURIComponent(field.value);const links={whatsapp:'https://wa.me/37494114689?text='+msg,telegram:'https://t.me/EyeFrameFairytaleBot?start=ft_'+lang+'_'+product+sourceSuffix,email:'mailto:eyeantonstudio@gmail.com?subject='+encodeURIComponent(t.subject)+'&body='+msg};dialog.querySelectorAll('[data-order-channel]').forEach(a=>{a.href=links[a.dataset.orderChannel];a.dataset.orderProduct=product})};
  const resize=()=>{field.style.height='auto';field.style.height=field.scrollHeight+2+'px'};
  field.addEventListener('input',()=>{update();resize()});
- triggers.forEach(a=>a.addEventListener('click',e=>{
- e.preventDefault();opener=a;product=['general','video','book'].includes(a.dataset.orderProduct)?a.dataset.orderProduct:'general';field.value=t[product]||t.general;update();dialog.showModal();resize();dialog.querySelector('.fairy-order-close').focus({preventScroll:true});
- }));
+ const openOrder=(kind,focusTarget)=>{
+ if(dialog.open)return;
+ opener=focusTarget;product=['general','video','book'].includes(kind)?kind:'general';field.value=t[product]||t.general;update();dialog.showModal();resize();dialog.querySelector('.fairy-order-close').focus({preventScroll:true});
+ };
+ triggers.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openOrder(a.dataset.orderProduct,a)}));
+ // Existing product previews call this only after closing their top-layer dialog.
+ window.fairytaleOpenOrder=(kind,focusTarget)=>{if(['video','book','general'].includes(kind))openOrder(kind,focusTarget)};
+
  // Reveal the book CTA only after the first fully open 3D frame. Position it
  // from projected page bounds, leaving both proof photos and page-turn gestures free.
  const studio=document.querySelector('.studio'),wrap=studio?.querySelector('.book-order-wrap'),main=studio?.querySelector('main');

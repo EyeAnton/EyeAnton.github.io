@@ -12,9 +12,9 @@
  const fire=(name,detail={})=>document.dispatchEvent(new CustomEvent(name,{detail}));
  function makeDialog(kind,label,link){
   const d=document.createElement('dialog');d.className='hero-preview-dialog hero-'+kind+'-dialog';d.setAttribute('aria-label',label);
-  const close=document.createElement('button');close.type='button';close.className='hero-preview-close';close.setAttribute('aria-label',t.close);close.innerHTML=closeIcon;close.onclick=()=>d.close();d.append(close);
+  const close=document.createElement('button');close.type='button';close.className='hero-preview-close';close.setAttribute('aria-label',t.close);close.innerHTML=closeIcon;close.onclick=()=>d.close();const content=document.createElement("div");content.className="hero-preview-scroll";d.content=content;d.append(close,content);
   let scroll=0;d.addEventListener('close',()=>{window.scrollTo({top:scroll,behavior:'instant'});link.focus({preventScroll:true})});
-  d.openAtCurrent=()=>{scroll=scrollY;d.showModal();close.focus({preventScroll:true})};
+  d.openAtCurrent=()=>{scroll=scrollY;d.showModal();d.content.scrollTop=0;close.focus({preventScroll:true})};
   d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
   document.body.append(d);return d;
  }
@@ -22,7 +22,7 @@
  // Main 3D book remains in its original DOM and keeps independent page-turn behavior.
  const book=makeDialog('book',t.book,bookLink),wrap=document.createElement('div');wrap.className='hero-preview-book';
  wrap.innerHTML='<img class="hero-book-cover" src="'+bookLink.querySelector('img').getAttribute('src')+'" alt="" width="454" height="454"><div class="hero-book-spread" hidden><img class="hero-spread-img" alt="" width="1200" height="600"><div class="hero-page-turn" hidden aria-hidden="true"></div><button type="button" class="hero-page-corner prev" aria-label="'+t.prev+'"></button><button type="button" class="hero-page-corner next" aria-label="'+t.next+'"></button></div><div class="hero-book-status" role="status"></div>';
- book.append(wrap);
+ book.content.append(wrap);
  const cover=wrap.querySelector('.hero-book-cover'),spread=wrap.querySelector('.hero-book-spread'),page=wrap.querySelector('.hero-spread-img'),turn=wrap.querySelector('.hero-page-turn'),prev=wrap.querySelector('.prev'),next=wrap.querySelector('.next'),status=wrap.querySelector('.hero-book-status');
  const dir=new URL('./overlay-book/',location.href),url=n=>new URL(String(n).padStart(2,'0')+'.webp',dir).href;
  let pageIndex=0,busy=false,generation=0,drag=null;
@@ -34,7 +34,9 @@
   }
   return cache.get(n);
  }
- const settle=(n)=>{if(book.open&&!document.hidden)fire('fairytale:overlay-book-frame',{first:n===1,spread:n})};
+ const visibleSpread=()=>{const a=spread.getBoundingClientRect(),b=book.content.getBoundingClientRect();return a.height>0&&(Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top))/a.height>=.5};
+ const settle=(n)=>{if(book.open&&!document.hidden&&visibleSpread())fire('fairytale:overlay-book-frame',{first:n===1,spread:n})};
+ new IntersectionObserver(es=>{if(!book.open||busy||!pageIndex)return;if(es.some(e=>e.intersectionRatio>=.5))settle(pageIndex);else fire('fairytale:overlay-book-frame',{spread:0})},{root:book.content,threshold:.5}).observe(spread);
  const buttons=()=>{prev.hidden=pageIndex<=1;next.hidden=pageIndex>=10};
  async function show(n,initial=false){
   if(busy||n<1||n>10)return;busy=true;const token=generation;
@@ -62,6 +64,33 @@
  spread.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,id:e.pointerId};spread.setPointerCapture(e.pointerId)});
  spread.addEventListener('pointerup',e=>{if(!drag)return;const delta=e.clientX-drag.x;drag=null;if(Math.abs(delta)>45)show(pageIndex+(delta<0?1:-1))});spread.addEventListener('pointercancel',()=>drag=null);
  document.addEventListener('visibilitychange',()=>{if(book.open&&!busy&&!document.hidden&&pageIndex)settle(pageIndex)});
+ // Compact offer cards are derived from the existing language-specific product tariff.
+ function addTariff(dialog,product,focusTarget){
+  const source=document.querySelector('[data-fairytale-product="'+product+'"]');if(!source)return;
+  const card=document.createElement('article');card.className='hero-overlay-tariff';
+  const price=source.querySelector('.offer-price').cloneNode(true);
+  if(lang==='en'){
+   const local=source.querySelector('.local-alt-price');if(local){price.querySelector('.price-line').textContent=local.textContent;price.querySelector('.local-alt-price')?.remove()}
+  }
+  const details=source.querySelector('.offer-details'),heading=details.querySelector('h3').cloneNode(true),list=details.querySelector('ul').cloneNode(true);
+  const originalCTA=details.querySelector('[data-order-product]');
+  const order=document.createElement('button');order.className='order-cta hero-tariff-order';order.type='button';order.dataset.orderProduct=product;order.setAttribute('aria-haspopup','dialog');order.textContent=originalCTA.textContent.replace('↗','').trim();
+  order.addEventListener('click',()=>{
+   dialog.addEventListener('close',()=>window.fairytaleOpenOrder?.(product,focusTarget),{once:true});
+   dialog.close();
+  });
+  const terms=document.createElement('p');terms.className='hero-tariff-terms';
+  const sentences=(document.querySelector('.order-terms')?.textContent||'').split(/(?<=[.։])\s+/).filter(Boolean);
+  // Exact existing two-day digital/prepayment condition and print/delivery note for the book.
+  terms.textContent=[sentences[0],product==='book'?sentences.at(-1):sentences[2]].filter(Boolean).join(' ');
+  card.append(price,heading,list,terms,order);dialog.content.append(card);
+  const observer=new IntersectionObserver(entries=>{
+   if(dialog.open&&!document.hidden&&entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.5))fire('fairytale:overlay-price-view',{product});
+  },{root:dialog.content,threshold:.5});
+  observer.observe(price);
+  document.addEventListener('visibilitychange',()=>{if(dialog.open&&!document.hidden){observer.unobserve(price);observer.observe(price)}});
+ }
+ addTariff(book,'book',bookLink);
  // Physically move the exact existing player and sound button; all media/analytics listeners stay attached.
  const movie=makeDialog('movie',t.movie,movieLink),layout=document.createElement('div');layout.className='hero-video-layout';
  const refs=document.createElement('div');refs.className='hero-video-refs';
@@ -71,12 +100,13 @@
   const disc=document.createElement('div');disc.className='hero-photo-disc';
   const photo=source.cloneNode();photo.dataset.heroRef=photo.getAttribute('src');photo.removeAttribute('src');photo.loading='eager';disc.append(photo);
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 116 116');svg.setAttribute('aria-hidden','true');
-  const id='hero-photo-arc-'+i;
-  svg.innerHTML='<path id="'+id+'" d="M 7 54 Q 58 139 109 54" fill="none"/><text><textPath href="#'+id+'" startOffset="50%" text-anchor="middle"></textPath></text>';
-  svg.querySelector('textPath').textContent=t.photo;disc.append(svg);
+  const id='hero-photo-ring-'+i;
+  // Two complementary semicircles make a full circular label while keeping the bottom text upright.
+  svg.innerHTML='<defs><path id="'+id+'-top" d="M 8 58 A 50 50 0 0 1 108 58"/><path id="'+id+'-bottom" d="M 8 58 A 50 50 0 0 0 108 58"/></defs><text><textPath href="#'+id+'-top" startOffset="50%" text-anchor="middle" textLength="142" lengthAdjust="spacing"></textPath></text><text><textPath href="#'+id+'-bottom" startOffset="50%" text-anchor="middle" textLength="142" lengthAdjust="spacing"></textPath></text><circle cx="8" cy="58" r="1.4"/><circle cx="108" cy="58" r="1.4"/>';
+  svg.querySelectorAll('textPath').forEach(path=>{path.textContent=t.photo;if(lang==='hy')path.setAttribute('textLength','124')});disc.append(svg);
   const arrow=document.createElement('i');arrow.className='hero-overlay-arrow';arrow.setAttribute('aria-hidden','true');ref.append(disc,arrow);refs.append(ref);
  });
- layout.append(refs,media);movie.append(layout);
+ layout.append(refs,media);movie.content.append(layout);addTariff(movie,'video',movieLink);
  const screen=document.querySelector('#movie-full .movie-screen'),sound=document.querySelector('#movie-full .movie-audio'),video=screen?.querySelector('video');
  if(screen&&sound&&video){
   const screenMarker=document.createComment('hero player home'),soundMarker=document.createComment('hero audio home');

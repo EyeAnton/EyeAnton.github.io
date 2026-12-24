@@ -59,3 +59,14 @@ test('overlay book tracks actual unique shown spreads and ignores main frames wh
  x.emit('fairytale:overlay-video-visible');
  assert(x.names().includes('fairytale_video_visible'));assert(!x.names().includes('fairytale_video_started'));
 });
+test('overlay tariff visibility maps only known product price events',()=>{
+ const x=setup();
+ x.emit('fairytale:overlay-price-view',{detail:{product:'private'}});
+ assert(!x.names().includes('fairytale_book_price_view')&&!x.names().includes('fairytale_video_price_view'));
+ x.emit('fairytale:overlay-price-view',{detail:{product:'book'}});
+ x.emit('fairytale:overlay-price-view',{detail:{product:'video'}});
+ x.emit('fairytale:overlay-price-view',{detail:{product:'video'}});
+ assert.equal(x.names().filter(n=>n==='fairytale_video_price_view').length,1);
+ assert(x.names().includes('fairytale_book_price_view')&&x.names().includes('fairytale_prices_view'));
+ assert(!x.names().includes('fairytale_order_video_intent'));
+});
