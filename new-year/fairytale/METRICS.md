@@ -7,7 +7,11 @@ Existing Umami Cloud site, same public website ID as the portfolio. Umami remain
 - `fairytale_order_{video,book,general}_intent`: opening the corresponding order popup, not an order.
 - `fairytale_order_{video,book,general}_{telegram,whatsapp,email}`: primary conversion proxy, measured only if the user selects a channel in the order popup. Contact/outbound clicks and chat-open separately. Prefilled text is never included in analytics.
 - Language-specific page paths and language switch; only allowed UTM values forwarded on language switch.
-- Use exact creative tags, NOT individual recipient or ad-platform click IDs. One event per document; blocked/opt-out browsers excluded. Telegram click is not a sent message or paid order; reconcile real paid orders manually. VK Ads pixel does not use Umami for optimisation; an ad click does not establish a real lead or purchase.
+- Use exact creative tags, NOT individual recipient or ad-platform click IDs. One event per document; blocked/opt-out browsers excluded. Telegram bot click is not a bot start, sent request or paid order; reconcile real paid orders manually. VK Ads pixel does not use Umami for optimisation; an ad click does not establish a real lead or purchase.
+
+## Telegram order bot
+- The order popup's Telegram link opens `@EyeFrameFairytaleBot` with only the allowlisted launch context `ft_<ru|en|hy>_<general|video|book>` and an optional static source category (`_vk`, `_listam`, `_tg`, `_wa`, `_ig`, `_direct`, or `_ref`) mapped from a single exact known campaign source. Unknown/duplicate sources and DNT/GPC omit the source. It does not include editable message text, click IDs, or other personal data. The customer enters the order details in the bot.
+- The existing WhatsApp and email links keep the user's edited message locally until the user chooses to open that channel. Personal author contact links outside this popup remain unchanged. Both analytics services continue to measure the outbound Telegram click only, not bot start or submitted order.
 
 ## Optional VK Ads measurement
 - Pixel ID `3831460` (account code confirmed by owner before publication); official [pixel API](https://www.target.my.com/help/articles/pixel).
