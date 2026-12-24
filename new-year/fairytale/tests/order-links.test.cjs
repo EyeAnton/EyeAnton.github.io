@@ -28,6 +28,12 @@ for(const lang of languages)for(const product of products)test(`${lang} / ${prod
   assert.match(dialogue.innerHTML,/@EyeFrameFairytaleBot/);
   assert.match(dialogue.innerHTML,/\+374 94 114 689/);
   assert.match(dialogue.innerHTML,/eyeantonstudio@gmail\.com/);
+  const price = {ru:/от 2\s500\s₽/,en:/From 10,990\sAMD/,hy:/սկսած 10\s990\s֏/}[lang];
+  const prompt = {ru:/Антон начнёт делать для Вас/,en:/Anton will start creating/,hy:/Անտոնը կսկսի/}[lang];
+  assert.match(dialogue.innerHTML, /id="fairy-order-price"/);
+  assert.match(dialogue.innerHTML,price);
+  assert.match(dialogue.innerHTML,prompt);
+
   const select=channel=>channels.find(c=>c.dataset.orderChannel===channel);
   const checkBot=()=>{
     const a=select('telegram'),u=new URL(a.href);

@@ -37,29 +37,26 @@ html[lang=hy] .fairy-order-dialog,html[lang=hy] .fairy-order-dialog textarea{fon
 html[lang=hy] #film h2.eyebrow{font-family:LocaleArmenian,Mont,system-ui,sans-serif;letter-spacing:.05em;text-transform:none}
 #film>.film-order{text-align:center;margin:10px auto 0}
 @media(max-width:365px){.fairy-order-dialog{--order-inset:15px}.fairy-order-dialog h2{margin-bottom:14px}.fairy-order-contact{gap:4px}.fairy-order-contact>span{font-size:10px}.fairy-order-dialog p{font-size:12px}}
-/* Telegram first, with two restrained alternatives. All are links; none sends a message automatically. */
+/* Same borderless contact cards, with Telegram as the primary order route. */
 .fairy-order-dialog.telegram-first{--order-inset:clamp(18px,4vw,28px);width:min(calc(100vw - 24px),460px);max-height:calc(100dvh - 24px);border-radius:18px}
 .fairy-order-dialog.telegram-first h2{margin:0 48px 8px 0;font-size:clamp(25px,5vw,33px);line-height:1.15}
-.fairy-order-dialog.telegram-first #fairy-order-hint{margin:0 0 17px;font-size:13px;color:#d8e0ef;line-height:1.4}
-.fairy-order-dialog.telegram-first .fairy-order-close{width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px}
+.fairy-order-dialog.telegram-first #fairy-order-price{margin:0 48px 9px 0;font-size:clamp(21px,5vw,26px);font-weight:700;line-height:1.2;color:#f5dca4;font-variant-numeric:tabular-nums}
+.fairy-order-dialog.telegram-first #fairy-order-hint{margin:0 0 17px;font-size:14px;color:#d8e0ef;line-height:1.45}
+.fairy-order-dialog.telegram-first .fairy-order-close{width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;border:0;background:#ffffff10}
+.fairy-order-dialog.telegram-first .fairy-order-close:hover{background:#ffffff20}
 .fairy-order-dialog.telegram-first .fairy-order-channels{display:grid;grid-template-columns:1fr;gap:8px}
-.telegram-first .fairy-order-channels a{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:12px;min-height:58px;box-sizing:border-box;padding:10px 13px;border-radius:10px}
-.telegram-first .fairy-order-contact{align-items:flex-start;justify-content:center;gap:3px;min-width:0;flex:1;line-height:1.3}
-.telegram-first .fairy-order-contact strong{font-size:14px}
-.telegram-first .fairy-order-contact>span{font-size:12px}
-.telegram-first .fairy-channel-telegram[data-order-channel]{min-height:72px;background:#2563e0;border-color:#2563e0;color:#fff}
-.telegram-first .fairy-channel-telegram[data-order-channel]:hover{background:#3a78e9;border-color:#8cb1ff}
+.telegram-first .fairy-order-channels a[data-order-channel]{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:12px;min-height:64px;box-sizing:border-box;padding:11px 13px;border:0;border-radius:10px;background:#22324d;color:#fff;transition:background .15s}
+.telegram-first .fairy-order-channels a[data-order-channel]:hover{background:#2c3d5b}
+.telegram-first .fairy-order-contact{align-items:flex-start;justify-content:center;flex-direction:column;gap:3px;min-width:0;flex:1;line-height:1.3}
+.telegram-first .fairy-order-contact strong{font-size:14px;font-weight:600}
+.telegram-first .fairy-order-contact>span{font-size:12px;color:#d8e0ef}
+.telegram-first .fairy-order-icon{width:40px;height:40px}
+.telegram-first .fairy-order-icon svg{width:24px;height:24px}
+.telegram-first .fairy-order-channels .fairy-channel-telegram[data-order-channel]{background:#2563e0}
+.telegram-first .fairy-order-channels .fairy-channel-telegram[data-order-channel]:hover{background:#3a78e9}
 .telegram-first .fairy-channel-telegram .fairy-order-contact>span{color:#e7efff}
-.telegram-first .fairy-channel-telegram .fairy-order-contact strong{font-size:16px}
-.telegram-first .fairy-channel-telegram .fairy-order-icon{background:#ffffff22;width:44px;height:44px}
-.telegram-first .fairy-channel-whatsapp[data-order-channel]{background:#14283b;border-color:#aacbb23d}
-.telegram-first .fairy-channel-whatsapp .fairy-order-icon{width:36px;height:36px}
-.telegram-first .fairy-channel-email[data-order-channel]{background:transparent;border-color:transparent;min-height:44px;padding:5px 9px;margin-top:2px;color:#d6deeb}
-.telegram-first .fairy-channel-email[data-order-channel]:hover{background:#ffffff0b;border-color:transparent}
-.telegram-first .fairy-channel-email .fairy-order-icon{background:transparent;color:#d7c29d;width:25px;height:25px}
-.telegram-first .fairy-channel-email .fairy-order-icon svg{width:20px;height:20px}
-.telegram-first .fairy-channel-email .fairy-order-contact{flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap}
-.telegram-first .fairy-channel-email .fairy-order-contact strong{font-size:12px;font-weight:500}
-.telegram-first .fairy-channel-email .fairy-order-contact>span{font-size:12px;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:480px){.telegram-first .fairy-order-channels a{gap:10px;padding:9px 10px}.telegram-first .fairy-channel-telegram[data-order-channel]{min-height:68px}.telegram-first .fairy-channel-email[data-order-channel]{padding:5px 6px}.telegram-first .fairy-channel-email .fairy-order-contact>span{font-size:11px}}
-.telegram-first .fairy-channel-telegram .fairy-order-contact,.telegram-first .fairy-channel-whatsapp .fairy-order-contact{flex-direction:column}
+.telegram-first .fairy-channel-telegram .fairy-order-icon{background:#ffffff22}
+.telegram-first .fairy-channel-email .fairy-order-icon{background:#866438}
+@media(max-width:480px){.telegram-first .fairy-order-channels a[data-order-channel]{gap:10px;padding:10px;min-height:60px}.telegram-first .fairy-order-contact>span{font-size:11px}.telegram-first .fairy-order-icon{width:36px;height:36px}.telegram-first .fairy-order-icon svg{width:22px;height:22px}}
+@media(max-width:365px){.fairy-order-dialog.telegram-first #fairy-order-hint{font-size:13px}.telegram-first .fairy-order-contact strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.telegram-first .fairy-order-channels a[data-order-channel]{transition:none}}
