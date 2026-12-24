@@ -280,3 +280,26 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 @supports (mask-composite:exclude){
  .game-lab-home .referral-message::before{background:conic-gradient(from var(--referral-sweep),transparent 0deg,var(--red-600) 20deg,var(--red-400) 44deg,var(--red-500) 62deg,transparent 98deg)}
 }
+
+/* Seamless full-width horizon just like the portfolio home. No separate hero panel. */
+.game-lab-home .hero.hero-profile{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.game-lab-home .hero-profile>.aurora{inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);opacity:1;mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+/* Existing portfolio advertising example: let the portrait video fill the height; do not crop the man's face. */
+.game-lab-home .motion-visual{position:relative;isolation:isolate;background:var(--ink-2)}
+.game-lab-home .motion-visual::before{content:"";position:absolute;inset:-22px;z-index:-1;background:url('/assets/video/santa.webp?v=real') center/cover no-repeat;filter:blur(18px) brightness(.48);opacity:.8}
+.game-lab-home .motion-preview-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.game-lab-home .novels-case .story .story-play{width:clamp(24px,2.15vw,32px);background:rgba(5,10,24,.32);border:1px solid rgba(255,255,255,.48);box-shadow:none;opacity:.66}
+.game-lab-home .novels-case .story .story-play svg{width:56%;height:56%;margin-left:1px}
+@media(hover:hover){.game-lab-home .novels-case .story:hover .story-play{opacity:1;transform:scale(1.4);background:var(--blue-500);box-shadow:var(--glow-blue)}}
+.game-lab-home .novels-case .story:focus-visible .story-play{opacity:1;transform:scale(1.4);background:var(--blue-500)}
+/* Small semi-transparent flag illustrations under ISO language codes. */
+.game-lab-home .workflow-languages li{position:relative;isolation:isolate;overflow:hidden;background:var(--ink-1);color:white}
+.game-lab-home .workflow-languages li::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--flag);background-size:cover;background-position:center;opacity:.47}
+.game-lab-home .workflow-languages li>span{position:relative;text-shadow:0 1px 3px #050a18,0 0 5px #050a18;font-weight:600}
+.game-lab-home .workflow-languages .lang-en{--flag:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMjE0NjhiIi8+PHBhdGggZD0iTTAgMCA2MCA0ME02MCAwIDAgNDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBhdGggZD0iTTAgMCA2MCA0ME02MCAwIDAgNDAiIHN0cm9rZT0iI2M4MTAyZSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTMwIDB2NDBNMCAyMGg2MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEzIi8+PHBhdGggZD0iTTMwIDB2NDBNMCAyMGg2MCIgc3Ryb2tlPSIjYzgxMDJlIiBzdHJva2Utd2lkdGg9IjciLz48L3N2Zz4=")}
+.game-lab-home .workflow-languages .lang-ru{--flag:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjEzLjM0IiBmaWxsPSIjZmZmIi8+PHJlY3QgeT0iMTMuMzMiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMy4zNCIgZmlsbD0iIzAwMzlhNiIvPjxyZWN0IHk9IjI2LjY2IiB3aWR0aD0iNjAiIGhlaWdodD0iMTMuMzQiIGZpbGw9IiNkNTJiMWUiLz48L3N2Zz4=")}
+.game-lab-home .workflow-languages .lang-de{--flag:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjEzLjM0IiBmaWxsPSIjMDAwIi8+PHJlY3QgeT0iMTMuMzMiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMy4zNCIgZmlsbD0iI2RkMDAwMCIvPjxyZWN0IHk9IjI2LjY2IiB3aWR0aD0iNjAiIGhlaWdodD0iMTMuMzQiIGZpbGw9IiNmZmNlMDAiLz48L3N2Zz4=")}
+.game-lab-home .workflow-languages .lang-fr{--flag:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMDA1NWE0Ii8+PHJlY3QgeD0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0MCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjQwIiB3aWR0aD0iMjAiIGhlaWdodD0iNDAiIGZpbGw9IiNlZjQxMzUiLz48L3N2Zz4=")}
+.game-lab-home .workflow-languages .lang-es{--flag:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjYWExNTFiIi8+PHJlY3QgeT0iMTAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2YxYmYwMCIvPjxwYXRoIGQ9Ik0xNCAxNmg2djloLTZ6IiBmaWxsPSIjYWExNTFiIi8+PHBhdGggZD0iTTE1IDE0aDR2MmgtNHoiIGZpbGw9IiNiMDhkNDUiLz48L3N2Zz4=")}
+.game-lab-home .workflow-languages .lang-it{--flag:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMDA5MjQ2Ii8+PHJlY3QgeD0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0MCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjQwIiB3aWR0aD0iMjAiIGhlaWdodD0iNDAiIGZpbGw9IiNjZTJiMzciLz48L3N2Zz4=")}
+.game-lab-home .workflow-languages .lang-pl{--flag:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3QgeT0iMjAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2RjMTQzYyIvPjwvc3ZnPg==")}
