@@ -303,3 +303,32 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .game-lab-home .workflow-languages .lang-es{--flag:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjYWExNTFiIi8+PHJlY3QgeT0iMTAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2YxYmYwMCIvPjxwYXRoIGQ9Ik0xNCAxNmg2djloLTZ6IiBmaWxsPSIjYWExNTFiIi8+PHBhdGggZD0iTTE1IDE0aDR2MmgtNHoiIGZpbGw9IiNiMDhkNDUiLz48L3N2Zz4=")}
 .game-lab-home .workflow-languages .lang-it{--flag:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMDA5MjQ2Ii8+PHJlY3QgeD0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0MCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjQwIiB3aWR0aD0iMjAiIGhlaWdodD0iNDAiIGZpbGw9IiNjZTJiMzciLz48L3N2Zz4=")}
 .game-lab-home .workflow-languages .lang-pl{--flag:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3QgeT0iMjAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2RjMTQzYyIvPjwvc3ZnPg==")}
+
+/* Same cobalt frame on novels as the artist and workflow cards. */
+.game-lab-home .novels-case .stories-grid{background:radial-gradient(ellipse at 50% 80%,var(--blue-800),var(--ink-2) 75%)}
+/* Explicit staged reveal: no future steps flashed before the flow is in view. */
+.game-lab-home .workflow-preview.flow-await :is(.workflow-prompt,.workflow-video,.workflow-branches,.workflow-platforms,.workflow-localization){opacity:0}
+.game-lab-home .workflow-localization{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0}
+.game-lab-home .workflow-language-label{width:100%;line-height:1.35;text-align:center;margin:10px 0 0}
+.game-lab-home .workflow-languages{justify-content:center;margin:5px 0 0}
+.game-lab-home .workflow-preview.flow-animate .workflow-language-label{animation-delay:2.7s}
+.game-lab-home .workflow-preview.flow-animate .workflow-languages li{animation-delay:calc(2.95s + var(--i,0)*.11s)}
+/* Portfolio carousel: swipe through native existing video previews, gentle overshoot. */
+.game-lab-home .motion-carousel{position:relative;display:block;touch-action:pan-y;cursor:grab;overflow:hidden;isolation:isolate}
+.game-lab-home .motion-carousel:active{cursor:grabbing}
+.game-lab-home .motion-carousel::before{content:none}
+.game-lab-home .motion-carousel-track{position:absolute;inset:0;overflow:hidden}
+.game-lab-home .motion-slide{position:absolute;inset:0;display:none;overflow:hidden;isolation:isolate;background:var(--ink-2);will-change:transform}
+.game-lab-home .motion-slide.is-current,.game-lab-home .motion-slide.is-leaving{display:block}
+.game-lab-home .motion-slide::before{content:"";position:absolute;inset:-20px;z-index:-1;background:var(--motion-poster) center/cover no-repeat;filter:blur(18px) brightness(.48);opacity:.8}
+.game-lab-home .motion-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.game-lab-home .motion-slide.is-entering{z-index:2;animation:motion-slide-in .67s cubic-bezier(.22,.9,.3,1) both}
+.game-lab-home .motion-slide.is-leaving{z-index:1;animation:motion-slide-out .67s cubic-bezier(.22,.9,.3,1) both}
+@keyframes motion-slide-in{0%{transform:translateX(calc(var(--slide-direction,1)*100%))}74%{transform:translateX(calc(var(--slide-direction,1)*-3%))}100%{transform:translateX(0)}}
+@keyframes motion-slide-out{0%{transform:translateX(0)}74%,100%{transform:translateX(calc(var(--slide-direction,1)*-100%))}}
+.game-lab-home .motion-dots{position:absolute;z-index:3;bottom:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:3px 6px;border-radius:999px;background:rgba(5,10,24,.46)}
+.game-lab-home .motion-dots button{width:18px;height:16px;min-height:0;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.game-lab-home .motion-dots button::after{content:"";width:5px;height:5px;border-radius:50%;background:#fff7;transition:width .2s,background .2s}
+.game-lab-home .motion-dots button[aria-pressed=true]::after{width:12px;border-radius:8px;background:var(--white)}
+@media(prefers-reduced-motion:reduce){.game-lab-home .motion-slide.is-entering,.game-lab-home .motion-slide.is-leaving{animation:none}.game-lab-home .workflow-preview.flow-await :is(.workflow-prompt,.workflow-video,.workflow-branches,.workflow-platforms,.workflow-localization){opacity:1}}
+.game-lab-home .novels-case .novel-play-hint{grid-column:1/-1;text-align:center;color:var(--blue-200);font-size:var(--fs-xs);font-weight:var(--fw-medium);line-height:1.2;margin:3px 0 0}
