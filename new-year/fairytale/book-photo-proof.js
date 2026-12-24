@@ -7,7 +7,7 @@
   const overlay=document.createElement('div'); overlay.className='book-photo-proof';overlay.setAttribute('aria-hidden','true');
   overlay.innerHTML='<svg aria-hidden="true"><defs><marker id="book-proof-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M1 1L5 3L1 5" fill="none" style="stroke-dasharray:none;stroke-width:1.3"/></marker></defs><path class="child-link" marker-end="url(#book-proof-arrow)"/><path class="toy-link" marker-end="url(#book-proof-arrow)"/></svg><div class="proof-photo proof-child"><img alt=""><span></span></div><div class="proof-photo proof-toy"><img alt=""><span></span></div>';
   const items=[overlay.querySelector('.proof-child'),overlay.querySelector('.proof-toy')];
-  ['proof-child-ugc.jpg','proof-rabbit.jpg'].forEach((file,i)=>{items[i].firstElementChild.src=new URL(file,base);items[i].lastElementChild.textContent=labels[i]});
+  ['proof-child-ugc-face.jpg','proof-rabbit-ugc.jpg'].forEach((file,i)=>{items[i].firstElementChild.src=new URL(file,base);items[i].lastElementChild.textContent=labels[i]});
   studio.append(overlay);
   let timer,armed=true,wasActive=false;
   function hide(){clearTimeout(timer);overlay.classList.remove('is-visible')}
