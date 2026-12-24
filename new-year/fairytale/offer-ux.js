@@ -8,7 +8,7 @@
   const target=new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day)+2));
   const hyMonths=['հունվարի','փետրվարի','մարտի','ապրիլի','մայիսի','հունիսի','հուլիսի','օգոստոսի','սեպտեմբերի','հոկտեմբերի','նոյեմբերի','դեկտեմբերի'];
   const date=lang==='hy'?hyMonths[target.getUTCMonth()]+' '+target.getUTCDate():new Intl.DateTimeFormat(lang==='ru'?'ru-RU':'en-GB',{timeZone:'UTC',day:'numeric',month:'long'}).format(target);
-  dateLabel.textContent=({ru:'Готовность — до ',en:'Ready by ',hy:'Պատրաստ՝ մինչև '}[lang]||'Ready by ')+date;
+  dateLabel.textContent=({ru:'Готово до ',en:'Ready by ',hy:'Պատրաստ՝ մինչև '}[lang]||'Ready by ')+date;
  }catch{}
  const blockedTargets='[data-order-product][aria-haspopup="dialog"],.unwrap,.movie-screen,.movie-sound,.hero-demos,.book-photo-proof.is-visible,.order-terms';
  const isVisible=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).opacity!=='0';
