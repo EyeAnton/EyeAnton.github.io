@@ -1,5 +1,5 @@
 # Fairytale campaign analytics (RU / EN / HY)
-Existing Umami Cloud site, same public website ID as the portfolio. No additional vendor pixel, identification, email/personal data, raw referrer, hash or arbitrary query collection. DNT/GPC skip tracking. Campaign tags are allow-listed shared labels from the campaign plan.
+Existing Umami Cloud site, same public website ID as the portfolio. Umami remains independent; its events contain no identification, email/personal data, raw referrer, hash or arbitrary query collection. DNT/GPC skip tracking. Campaign tags are allow-listed shared labels from the campaign plan.
 - Page view + `fairytale_landing`: arrival.
 - `fairytale_video_nav`, `fairytale_book_nav`, `fairytale_gift_open`: selections.
 - `fairytale_video_started` (autoplay included), `fairytale_video_25/50/75/complete` (actual media ranges watched; complete = 95% coverage), `fairytale_sound_on`.
@@ -7,7 +7,17 @@ Existing Umami Cloud site, same public website ID as the portfolio. No additiona
 - `fairytale_order_{video,book,general}_intent`: opening the corresponding order popup, not an order.
 - `fairytale_order_{video,book,general}_{telegram,whatsapp,email}`: primary conversion proxy, measured only if the user selects a channel in the order popup. Contact/outbound clicks and chat-open separately. Prefilled text is never included in analytics.
 - Language-specific page paths and language switch; only allowed UTM values forwarded on language switch.
-- Use exact creative tags, NOT individual recipient or ad-platform click IDs. One event per document; blocked/opt-out browsers excluded. Telegram click is not a sent message or paid order; reconcile real paid orders manually. VK Ads pixel is not configured by Umami; no claim of automated VK optimization.
+- Use exact creative tags, NOT individual recipient or ad-platform click IDs. One event per document; blocked/opt-out browsers excluded. Telegram click is not a sent message or paid order; reconcile real paid orders manually. VK Ads pixel does not use Umami for optimisation; an ad click does not establish a real lead or purchase.
+
+## Optional VK Ads measurement
+- Pixel ID `3831460` (account code confirmed by owner before publication); official [pixel API](https://www.target.my.com/help/articles/pixel).
+- Loaded only on the three exact fairytale paths after explicit Allow in the localised notice. No noscript tracker, so refusing consent or disabling scripts cannot silently trigger the pixel. Browser DNT/GPC overrides consent. Visitors may turn off advertising analytics from the small settings control at the bottom-left of the screen; a loaded SDK is stopped by reloading without activation.
+- VK pageview receives the validated page path, exact allowlisted UTM tags and, if present, one bounded three-part numeric `rb_clickid` ([VK click markup documentation](https://www.target.my.com/help/general/sites/click_links)); referrer explicitly empty, hashes excluded. Skip VK entirely for unexpected/duplicate parameters or unsafe incoming referrer. Validated click ID is forwarded between language pages only after consent and never to Umami.
+- VK uses browser identifiers/cookies as described in the notice. Do not enable automatic goals that could examine message form fields or outbound links; use only the three explicit JS goal IDs. No child information, order message, destination/contact value or arbitrary URLs in our explicit goals. Vendor script loading is conditional and its network request uses no-referrer.
+- `fairytale_video_75`: at least 75% actual played media ranges on this page, not seeking.
+- `fairytale_order_intent`: visitor clicks an order CTA and opens the order popup, not an actual request.
+- `fairytale_order_contact`: visitor clicks an actual WhatsApp, Telegram or email link inside the order popup, not proof of a sent message or payment.
+- Deduplicate each goal within the document; no backfill of events before consent. Use these exact IDs in the VK cabinet, verify each event on the campaign manually. Do not mark them as purchases or completed leads. SDK and network tests intercept all actual tracking and contact destinations.
 
 ## VK landing links
 Use the current RU price/landing, campaign fairytales-dec24:

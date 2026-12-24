@@ -18,7 +18,7 @@
   for(const [k,values] of tags){const a=url.searchParams.getAll(k);if(a.length===1&&values.includes(a[0]))clean.searchParams.set(k,a[0]);}
   return {url:clean.toString(),title:paths.get(url.pathname)};
  }
- const page=safePage();if(!page||window.umami||window.fairytaleBeforeAnalytics)return;
+ const page=safePage();if(!page)return;window.fairytaleVkInit?.(page.url);if(window.umami||window.fairytaleBeforeAnalytics)return;
  window.fairytaleBeforeAnalytics=(type,payload)=>{
   const current=safePage();
   if(!current||type!=="event"||!payload||(payload.name!=null&&!events.has(payload.name)))return false;
@@ -35,7 +35,7 @@
  });
  const seen=new Set(),pending=new Set();
  function track(name){
-  if(!safePage()||!events.has(name)||seen.has(name))return;
+  if(!safePage()||!events.has(name))return;window.fairytaleVkGoal?.(name);if(seen.has(name))return;
   seen.add(name);if(window.umami?.track)window.umami.track(name);else pending.add(name);
  }
  const script=document.createElement("script");script.src="https://cloud.umami.is/script.js";script.async=true;script.referrerPolicy="no-referrer";
