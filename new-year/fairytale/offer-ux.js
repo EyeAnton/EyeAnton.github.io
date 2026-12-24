@@ -1,5 +1,22 @@
 /* Avoid overlay controls obscuring the story, video and order targets; retain privacy access. */
 (()=>{
+ // A single pair of product preview controls, relocated below the artwork on phones.
+ const mobile=matchMedia('(max-width:740px)'),samples=document.querySelector('#mobile-samples'),priceSlot=document.querySelector('#mobile-privacy-slot');
+ const book=document.querySelector('.hero-book-mock'),phone=document.querySelector('.hero-phone-mock'),cue=document.querySelector('#magic .cue');
+ const portable=[book,phone,document.querySelector('.fairy-vk-footer'),document.querySelector('.fairy-vk-consent')].filter(Boolean).map((node,i)=>{const home=document.createComment('mobile control home');node.before(home);return {node,home,target:node===book?samples?.querySelector('[data-sample=book]'):node===phone?samples?.querySelector('[data-sample=video]'):priceSlot}});
+ function mobileLayout(){
+  if(!samples)return;
+  if(mobile.matches){
+   samples.hidden=false;
+   for(const {node,target} of portable)if(target&&node.parentNode!==target)target.prepend(node);
+   if(cue)cue.href='#mobile-samples';
+  }else{
+   for(const {node,home} of portable)if(node.previousSibling!==home)home.after(node);
+   samples.hidden=true;
+   if(cue)cue.href='#gift';
+  }
+ }
+ mobileLayout();mobile.addEventListener('change',mobileLayout);
  // Small local silent loop: no download/play when reduced motion, save-data, or the tab is hidden.
  const preview=document.querySelector('.hero-phone-loop');
  if(preview){
@@ -20,6 +37,8 @@
  let scheduled=false;
  function refresh(){
   scheduled=false;
+  const hero=document.querySelector('#magic');
+  document.body.classList.toggle('hero-scrolled-past',Boolean(hero&&hero.getBoundingClientRect().bottom<=4));
   const targets=[...document.querySelectorAll(blockedTargets)].filter(isVisible).map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height&&r.bottom>0&&r.top<innerHeight);
   const reading=document.querySelector('.studio')?.classList.contains('is-reading');
   const isMobile=innerWidth<=740;
@@ -30,7 +49,7 @@
   }
   const footer=document.querySelector('.fairy-vk-footer'),notice=document.querySelector('.fairy-vk-consent');
   const rect=footer?.querySelector('button')?.getBoundingClientRect();
-  if(rect){
+  if(rect&&!isMobile){
    const bottomRect={left:12,right:12+rect.width,top:innerHeight-12-rect.height,bottom:innerHeight-12};
    const move=Boolean(reading&&isMobile||targets.some(t=>overlaps(t,bottomRect)));
    footer.classList.toggle('ux-privacy-top',move);

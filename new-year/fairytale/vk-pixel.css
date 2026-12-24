@@ -16,3 +16,19 @@ html[lang=hy] .fairy-vk-consent,html[lang=hy] .fairy-vk-actions button,html[lang
 @media(max-width:520px){.fairy-vk-consent{bottom:calc(72px + env(safe-area-inset-bottom));left:10px;width:min(355px,calc(100vw - 20px));padding:12px;max-height:52dvh}.fairy-vk-actions button{font-size:11px;min-height:40px}}
 
 .fairy-vk-footer button[hidden]{display:none!important}
+
+/* A festive, explicit opt-in: neither consent choice is visually privileged. */
+.fairy-vk-head strong{font-size:15px}
+.fairy-vk-footer button{border:0;background:#14213cf2;text-decoration:none;border-radius:999px;font-weight:600;min-height:44px}
+.fairy-vk-actions button{background:#263957;border:0;color:#fff4d8;min-height:44px}
+.fairy-vk-actions button:hover{background:#385171}
+@media(max-width:740px){
+ #mobile-privacy-slot .fairy-vk-footer,#mobile-privacy-slot .fairy-vk-consent{position:static;inset:auto;width:100%;margin:0;box-shadow:none;z-index:auto}
+ #mobile-privacy-slot .fairy-vk-footer{text-align:center;background:transparent}
+ #mobile-privacy-slot .fairy-vk-footer button{background:transparent;color:#465a72;font-size:12px;text-decoration:underline}
+ #mobile-privacy-slot .fairy-vk-footer button:hover{color:#14213c;background:#f1e4cc}
+ #mobile-privacy-slot .fairy-vk-consent{max-height:none;padding:13px 15px;background:#14213c;border:0;border-radius:15px;text-align:left}
+ #mobile-privacy-slot .fairy-vk-consent p{font-size:13px;line-height:1.45}
+ #mobile-privacy-slot .fairy-vk-actions button{font-size:12px;padding:7px}
+ #mobile-privacy-slot .fairy-vk-actions{margin-top:9px}
+}
