@@ -1,0 +1,17 @@
+.book-order-wrap{background:#12213c;padding:20px 14px 30px;text-align:center}
+.book-order-wrap .film-order{margin:0 auto;max-width:100%;text-align:center}
+.movie-full .film-order{text-align:center}
+.fairy-order-dialog{width:min(94vw,520px);max-height:calc(100dvh - 28px);overflow:auto;box-sizing:border-box;padding:clamp(20px,5vw,34px);border:1px solid #d5ae734c;border-radius:22px;background:#14213c;color:#fff4d8;box-shadow:0 30px 90px #000a;font-family:Mont,system-ui,sans-serif;text-align:left}
+.fairy-order-dialog::backdrop{background:#050b1bbf;backdrop-filter:blur(5px)}
+.fairy-order-dialog h2{font-size:clamp(28px,6vw,39px);line-height:1.12;margin:0 32px 12px 0;color:#f5dca4;text-align:left}
+.fairy-order-dialog p{color:#ced7ea;font-size:13px;line-height:1.55;margin:0 0 20px}
+.fairy-order-dialog label{display:block;margin:0 0 8px;font-size:13px;font-weight:600}
+.fairy-order-dialog textarea{box-sizing:border-box;width:100%;min-height:125px;max-height:35dvh;resize:vertical;border:1px solid #f3d39655;background:#0b1428;color:#fff4d8;font:400 16px/1.5 Mont,system-ui,sans-serif;border-radius:13px;padding:13px}
+.fairy-order-close{position:absolute;right:14px;top:14px;width:36px;height:36px;border:1px solid #fff3;border-radius:50%;background:transparent;color:#fff4d8;font:400 27px/1 sans-serif;cursor:pointer}
+.fairy-order-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:18px}
+.fairy-order-channels a{display:flex;justify-content:space-between;align-items:center;gap:3px;text-decoration:none;color:#fff;background:#2558a4;border-radius:10px;padding:10px;min-height:44px;font-size:clamp(11px,2.8vw,13px);font-weight:600}
+.fairy-order-channels a:first-child{background:#245e4a}
+.fairy-order-channels a:last-child{background:#755c36}
+.fairy-order-dialog :focus-visible{outline:2px solid #f7d99d;outline-offset:3px}
+html[lang=hy] .fairy-order-dialog,html[lang=hy] .fairy-order-dialog textarea{font-family:LocaleArmenian,Mont,system-ui,sans-serif}
+@media(max-width:365px){.fairy-order-channels{grid-template-columns:1fr}.fairy-order-dialog textarea{min-height:95px}}
