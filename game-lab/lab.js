@@ -63,3 +63,20 @@ if(document.body.dataset.role==='ai-art'){
  all('[data-asset]').forEach(b=>b.onclick=()=>{index=+b.dataset.asset;press('[data-asset]',b);update()});
  all('[data-zoom]').forEach(b=>b.onclick=()=>{zoom=b.dataset.zoom;press('[data-zoom]',b);update()});
 }
+
+if(document.body.classList.contains('game-lab-home')){
+  const flow=document.querySelector('.workflow-preview');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  flow?.querySelectorAll('.workflow-languages li').forEach((li,i)=>li.style.setProperty('--i',i));
+  if(flow&&!reduce&&'IntersectionObserver'in window){
+    const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){flow.classList.add('flow-animate');observer.disconnect()}},{threshold:.3});
+    observer.observe(flow);
+  }
+  document.querySelectorAll('.workflow-preview video,.motion-preview-video').forEach(video=>{
+    video.muted=true;
+    if(reduce)video.removeAttribute('autoplay');
+    if('IntersectionObserver'in window){
+      const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&!reduce)video.play().catch(()=>{});else video.pause()}},{threshold:.15});observer.observe(video);
+    }
+  });
+}
