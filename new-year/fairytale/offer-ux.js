@@ -1,15 +1,5 @@
 /* Avoid overlay controls obscuring the story, video and order targets; retain privacy access. */
 (()=>{
- // Calendar date in Armenia; explicitly conditional on confirmation and advance payment today.
- const dateLabel=document.querySelector('.hero-date');
- if(dateLabel)try{
-  const lang=document.documentElement.lang;
-  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Yerevan',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
-  const target=new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day)+2));
-  const hyMonths=['հունվարի','փետրվարի','մարտի','ապրիլի','մայիսի','հունիսի','հուլիսի','օգոստոսի','սեպտեմբերի','հոկտեմբերի','նոյեմբերի','դեկտեմբերի'];
-  const date=lang==='hy'?hyMonths[target.getUTCMonth()]+' '+target.getUTCDate():new Intl.DateTimeFormat(lang==='ru'?'ru-RU':'en-GB',{timeZone:'UTC',day:'numeric',month:'long'}).format(target);
-  dateLabel.textContent=lang==='ru'?'Закажите персональную сказку сегодня и получите уже '+date+'!':lang==='hy'?'Պատվիրեք անհատական հեքիաթ այսօր և ստացեք այն արդեն '+date+'-ին։':'Order your personalised fairy tale today and receive it as soon as '+date+'!';
- }catch{}
  // Small local silent loop: no download/play when reduced motion, save-data, or the tab is hidden.
  const preview=document.querySelector('.hero-phone-loop');
  if(preview){

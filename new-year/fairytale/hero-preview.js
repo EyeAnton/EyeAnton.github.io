@@ -82,7 +82,7 @@
   const terms=document.createElement('p');terms.className='hero-tariff-terms';
   const sentences=(document.querySelector('.order-terms')?.textContent||'').split(/(?<=[.։])\s+/).filter(Boolean);
   // Exact existing two-day digital/prepayment condition and print/delivery note for the book.
-  terms.textContent=[sentences[0],product==='book'?sentences.at(-1):sentences[2]].filter(Boolean).join(' ');
+  terms.textContent=(product==='book'?[sentences[1],sentences.at(-1)]:[sentences[0],sentences[3]]).filter(Boolean).join(' ');
   card.append(price,heading,list,terms,order);dialog.content.append(card);
   const observer=new IntersectionObserver(entries=>{
    if(dialog.open&&!document.hidden&&entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.5))fire('fairytale:overlay-price-view',{product});
