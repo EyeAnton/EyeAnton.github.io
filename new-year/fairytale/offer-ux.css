@@ -92,3 +92,4 @@ html,body{overflow-x:clip}
  #magic .fairy-hero .hero-price{margin:7px auto 0}
 }
 @media(min-width:741px){.hero-cta-stack{align-self:start}}
+@media(max-height:620px) and (max-width:360px){html[lang=hy] #magic .fairy-hero{top:46%}}
