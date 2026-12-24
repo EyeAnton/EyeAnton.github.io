@@ -75,3 +75,6 @@ html,body{overflow-x:clip}
 @media(max-width:520px){.fairy-vk-consent{width:min(355px,calc(100% - 20px))}}
 @media(min-width:741px){html[lang=hy] #magic .offer-hero h1{font-size:clamp(25px,2.6vw,37px)}}
 @media(max-height:620px) and (max-width:740px){html[lang=hy] #magic .offer-hero h1{font-size:18px}html[lang=hy] #magic .offer-hero .hero-time span{font-size:10px}}
+#magic .offer-hero .hero-description{margin:0 auto 10px;max-width:480px;color:#f6eddc;font-size:clamp(15px,1.7vw,22px);line-height:1.35}
+@media(max-width:740px){#magic .offer-hero .hero-description{max-width:350px;margin-bottom:7px;font-size:14px}}
+@media(max-height:620px) and (max-width:740px){#magic .offer-hero .hero-description{font-size:12px;margin-bottom:5px}}
