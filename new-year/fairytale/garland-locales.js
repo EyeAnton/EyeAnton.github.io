@@ -44,7 +44,7 @@ async function authorChat(){
  };
  const script=document.createElement('script')
  script.src='https://eyeanton.github.io/feedback-chat/chat.js';
- script.onload=()=>document.querySelector('.fc-launch')?.setAttribute('title',label)
+ script.onload=()=>{document.querySelector('.fc-launch')?.setAttribute('title',label);document.querySelector('.fc .fc-ava')?.setAttribute('aria-hidden','true')}
  document.body.append(script)
  }catch(e){console.warn('Author chat unavailable:',e)}
 }

@@ -68,3 +68,6 @@ html[lang=hy] .movie-full h2 em{font-family:LocaleArmenianSerif,Georgia,serif;fo
 .movie-full{padding-bottom:clamp(34px,5vw,66px)}
 #film .character-child-heading{margin-top:clamp(44px,8vw,76px)}
 #film .character-loop{pointer-events:none}
+
+/* Author portrait is decorative: adjacent heading identifies Anton. */
+body .fc .fc-ava{background:#14213a url("/new-year/fairytale/anton.webp") center 40% / cover no-repeat;color:transparent;font-size:0}

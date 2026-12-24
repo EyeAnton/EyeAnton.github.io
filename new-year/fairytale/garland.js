@@ -26,7 +26,7 @@ async function authorChat(){
  }
  const script=document.createElement('script')
  script.src='https://eyeanton.github.io/feedback-chat/chat.js'
- script.onload=()=>document.querySelector('.fc-launch')?.setAttribute('title','Написать автору')
+ script.onload=()=>{document.querySelector('.fc-launch')?.setAttribute('title','Написать автору');document.querySelector('.fc .fc-ava')?.setAttribute('aria-hidden','true')}
  document.body.append(script)
 }
 authorChat()
