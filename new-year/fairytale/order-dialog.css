@@ -7,15 +7,7 @@
 .fairy-order-dialog .fairy-order-close{position:absolute;right:var(--order-inset);top:var(--order-inset);display:grid;place-items:center;width:32px;height:32px;min-width:32px;min-height:32px;max-width:32px;max-height:32px;padding:0;border:1px solid #fff4;border-radius:50%;background:#ffffff07;color:#fff4d8;cursor:pointer;box-sizing:border-box;transform:none;line-height:1}
 .fairy-order-close svg{display:block;width:17px;height:17px}
 .fairy-order-dialog .fairy-order-close:hover{background:#ffffff17}
-.fairy-order-products{margin:0 0 18px;padding:0;border:0;min-width:0}
-.fairy-order-products legend,.fairy-order-message-label{display:block;margin:0 0 9px;padding:0;font-size:13px;font-weight:600;color:#e1e5ee}
-.fairy-order-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.fairy-order-options.two-options{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fairy-order-option{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 7px;box-sizing:border-box;border:1px solid #e2c78d46;border-radius:11px;color:#cbd4e3;background:#0d182b;text-align:center;font-size:clamp(12px,2.2vw,14px);font-weight:600;cursor:pointer;line-height:1.3;overflow-wrap:anywhere}
-.fairy-order-option[hidden]{display:none!important}
-.fairy-order-option input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
-.fairy-order-option:has(input:checked){border-color:#f0cf87;background:#f3cf9119;color:#fff2c9;box-shadow:inset 0 0 0 1px #f0cf87a6}
-.fairy-order-option:has(input:focus-visible){outline:2px solid #f7d99d;outline-offset:3px}
+.fairy-order-message-label{display:block;margin:0 0 9px;padding:0;font-size:13px;font-weight:600;color:#e1e5ee}
 .fairy-order-message-label{margin-bottom:8px}
 .fairy-order-dialog textarea{display:block;box-sizing:border-box;width:100%;min-height:108px;max-height:none;resize:vertical;border:1px solid #f3d39655;background:#0b1428;color:#fff4d8;font:400 16px/1.5 Mont,system-ui,sans-serif;border-radius:13px;padding:13px;white-space:pre-wrap}
 .fairy-order-dialog p{color:#ced7ea;font-size:13px;line-height:1.5;margin:13px 0 12px}
@@ -33,7 +25,7 @@
 .fairy-order-dialog :focus-visible{outline:2px solid #f7d99d;outline-offset:3px}
 html[lang=hy] .fairy-order-dialog h2{font-size:clamp(23px,5vw,35px);line-height:1.15}
 html[lang=hy] .fairy-order-dialog,html[lang=hy] .fairy-order-dialog textarea{font-family:LocaleArmenian,Mont,system-ui,sans-serif}
-@media(max-width:480px){.fairy-order-dialog h2{margin-bottom:16px}.fairy-order-products{margin-bottom:15px}.fairy-order-options{gap:5px}.fairy-order-option{padding:9px 5px;min-height:44px}.fairy-order-channels{grid-template-columns:1fr;gap:6px}.fairy-order-channels a{flex-direction:row;justify-content:flex-start;text-align:left;min-height:48px;padding:6px 10px;gap:11px}.fairy-order-contact{flex-direction:row;justify-content:space-between;align-items:center;gap:6px;flex:1}.fairy-order-icon{width:34px;height:34px}.fairy-order-icon svg{width:21px;height:21px}.fairy-order-contact>span{font-size:11px}.fairy-order-dialog textarea{min-height:104px}.fairy-order-dialog p{margin:10px 0 9px}}
+@media(max-width:480px){.fairy-order-dialog h2{margin-bottom:16px}.fairy-order-channels{grid-template-columns:1fr;gap:6px}.fairy-order-channels a{flex-direction:row;justify-content:flex-start;text-align:left;min-height:48px;padding:6px 10px;gap:11px}.fairy-order-contact{flex-direction:row;justify-content:space-between;align-items:center;gap:6px;flex:1}.fairy-order-icon{width:34px;height:34px}.fairy-order-icon svg{width:21px;height:21px}.fairy-order-contact>span{font-size:11px}.fairy-order-dialog textarea{min-height:104px}.fairy-order-dialog p{margin:10px 0 9px}}
 @media(prefers-reduced-motion:reduce){.fairy-order-channels a{transition:none}}
 .studio .book-order-wrap{position:absolute;top:var(--book-cta-top,76%);left:50%;z-index:6;transform:translate(-50%,6px);padding:0;background:none;max-width:calc(100% - 24px);width:max-content;opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease,top .3s ease}
 .studio .book-order-wrap[hidden]{display:none!important}
@@ -44,4 +36,4 @@ html[lang=hy] .fairy-order-dialog,html[lang=hy] .fairy-order-dialog textarea{fon
 #film h2.eyebrow{font-family:Mont,system-ui,sans-serif;font-size:clamp(12px,1.6vw,16px);font-weight:600;line-height:1.4;margin:0 auto 14px;color:#f3cf91;letter-spacing:.16em;text-transform:uppercase}
 html[lang=hy] #film h2.eyebrow{font-family:LocaleArmenian,Mont,system-ui,sans-serif;letter-spacing:.05em;text-transform:none}
 #film>.film-order{text-align:center;margin:10px auto 0}
-@media(max-width:365px){.fairy-order-dialog{--order-inset:15px}.fairy-order-option{font-size:11px;padding:7px 3px;overflow-wrap:normal}.fairy-order-dialog h2{margin-bottom:14px}.fairy-order-products{margin-bottom:12px}.fairy-order-contact{gap:4px}.fairy-order-contact>span{font-size:10px}.fairy-order-dialog p{font-size:12px}}
+@media(max-width:365px){.fairy-order-dialog{--order-inset:15px}.fairy-order-dialog h2{margin-bottom:14px}.fairy-order-contact{gap:4px}.fairy-order-contact>span{font-size:10px}.fairy-order-dialog p{font-size:12px}}
