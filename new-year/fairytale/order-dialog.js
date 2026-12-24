@@ -14,6 +14,28 @@
  document.querySelectorAll('[data-order-product]:not([data-order-channel])').forEach(a=>a.addEventListener('click',e=>{
  e.preventDefault();opener=a;product=a.dataset.orderProduct;field.value=t[product]||t.general;update();dialog.showModal();dialog.querySelector('.fairy-order-close').focus({preventScroll:true});
  }));
+ // Reveal the book CTA only after the first fully open 3D frame. Position it
+ // from projected page bounds, leaving both proof photos and page-turn gestures free.
+ const studio=document.querySelector('.studio'),wrap=studio?.querySelector('.book-order-wrap'),main=studio?.querySelector('main');
+ if(wrap&&main){
+   let active=false,ready=false,timer=0,lastFrame=null;const button=wrap.querySelector('a');
+   const measure=()=>{if(!lastFrame)return;const r=studio.getBoundingClientRect(),m=main.getBoundingClientRect();
+     const lower=m.top-r.top+lastFrame.artBottom[1]*m.height;
+     let y=lower+16;
+     const proof=studio.querySelector('.book-photo-proof.is-visible .proof-toy');
+     if(proof){const t=proof.getBoundingClientRect(),caption=proof.querySelector('span').getBoundingClientRect();
+       const cw=wrap.offsetWidth||Math.min(350,r.width-28),left=r.left+(r.width-cw)/2,right=left+cw;
+       if(Math.max(t.left,caption.left)<right && Math.min(t.right,caption.right)>left)y=Math.max(y,Math.max(t.bottom,caption.bottom)-r.top+8);
+     }
+     const height=wrap.offsetHeight||44;const max=r.height-height-14;
+     wrap.style.setProperty('--book-cta-top',Math.max(lower+8,Math.min(y,max))+'px');
+   };
+   const reset=()=>{clearTimeout(timer);timer=0;ready=false;lastFrame=null;wrap.classList.remove('is-visible');wrap.hidden=true};
+   document.addEventListener('fairytale:reading',e=>{const now=Boolean(e.detail.active);if(active&&!now)reset();active=now});
+   document.addEventListener('fairytale:book-frame',e=>{if(!active||!e.detail.first)return;lastFrame=e.detail;measure();if(!ready&&!timer){timer=setTimeout(()=>{timer=0;if(!active||!lastFrame)return;ready=true;wrap.hidden=false;measure();requestAnimationFrame(()=>wrap.classList.add('is-visible'));},1000)}});
+   const photos=studio.querySelector('.book-photo-proof');if(photos)new MutationObserver(measure).observe(photos,{attributes:true,attributeFilter:['class']});
+   new ResizeObserver(measure).observe(main);
+ }
  dialog.querySelector('.fairy-order-close').onclick=()=>dialog.close();
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
  dialog.addEventListener('close',()=>opener?.focus({preventScroll:true}));

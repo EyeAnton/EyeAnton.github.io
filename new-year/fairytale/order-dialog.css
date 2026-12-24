@@ -16,3 +16,12 @@
 html[lang=hy] .fairy-order-dialog,html[lang=hy] .fairy-order-dialog textarea{font-family:LocaleArmenian,Mont,system-ui,sans-serif}
 @media(max-width:365px){.fairy-order-channels{grid-template-columns:1fr}.fairy-order-dialog textarea{min-height:95px}}
 .fairy-order-dialog .fairy-order-close{display:grid;place-items:center;padding:0;min-width:36px;min-height:36px;max-width:36px;max-height:36px;aspect-ratio:1;box-sizing:border-box;transform:none;line-height:1;text-align:center}
+.studio .book-order-wrap{position:absolute;top:var(--book-cta-top,76%);left:50%;z-index:6;transform:translate(-50%,6px);padding:0;background:none;max-width:calc(100% - 24px);width:max-content;opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease,top .3s ease}
+.studio .book-order-wrap[hidden]{display:none!important}
+.studio .book-order-wrap.is-visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.studio .book-order-wrap .film-order{min-height:44px;max-width:100%;padding:10px 14px;font-size:clamp(12px,2.85vw,15px);line-height:1.35}
+@media(max-width:740px){.studio .book-order-wrap{max-width:calc(100% - 28px)}}
+@media(prefers-reduced-motion:reduce){.studio .book-order-wrap{transition:none}}
+#film h2.eyebrow{font-family:Mont,system-ui,sans-serif;font-size:clamp(12px,1.6vw,16px);font-weight:600;line-height:1.4;margin:0 auto 14px;color:#f3cf91;letter-spacing:.16em;text-transform:uppercase}
+html[lang=hy] #film h2.eyebrow{font-family:LocaleArmenian,Mont,system-ui,sans-serif;letter-spacing:.05em;text-transform:none}
+#film>.film-order{text-align:center;margin:10px auto 0}
