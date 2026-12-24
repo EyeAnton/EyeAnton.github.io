@@ -274,3 +274,9 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .game-lab-home .motion-preview-video{position:absolute;inset:0;object-fit:contain}
 .game-lab-home .novels-case .story{aspect-ratio:1}
 .game-lab-home .workflow-prompt{min-height:3.9em}
+
+/* Referral text uses the same vivid Signal Red as the role titles. */
+.game-lab-home .referral-message{border-color:var(--accent);box-shadow:0 0 16px rgba(var(--accent-rgb),.17)}
+@supports (mask-composite:exclude){
+ .game-lab-home .referral-message::before{background:conic-gradient(from var(--referral-sweep),transparent 0deg,var(--red-600) 20deg,var(--red-400) 44deg,var(--red-500) 62deg,transparent 98deg)}
+}
