@@ -19,12 +19,12 @@ function fixture(lang,query="",navigator={}) {
   return {dialogue,field,triggers,channels};
 }
 
-for(const lang of languages)for(const product of products)test(`${lang} / ${product}: bot launch context only; WhatsApp and email preserve edits`,()=>{
+for(const lang of languages)for(const product of products)test(`${lang} / ${product}: bot launch context only; original WhatsApp and email drafts without form`,()=>{
   const {dialogue,field,triggers,channels}=fixture(lang);
   const trigger=triggers.find(t=>t.dataset.orderProduct===product);
   trigger.click({preventDefault(){}});
   assert.equal(dialogue.open,true);
-  assert.equal(field.value.split('\n').length,3);
+  assert.doesNotMatch(dialogue.innerHTML,/<textarea|<form/);
   assert.match(dialogue.innerHTML,/@EyeFrameFairytaleBot/);
   assert.match(dialogue.innerHTML,/\+374 94 114 689/);
   assert.match(dialogue.innerHTML,/eyeantonstudio@gmail\.com/);
@@ -38,12 +38,11 @@ for(const lang of languages)for(const product of products)test(`${lang} / ${prod
     assert.ok(u.searchParams.get('start').length<=64);
   };
   checkBot();
-  field.value+='\nEdited draft <private> + & 123';
-  field.input();
-  checkBot();
-  assert.equal(new URL(select('whatsapp').href).searchParams.get('text'),field.value);
+  const draft=new URL(select('whatsapp').href).searchParams.get('text');
+  assert.equal(draft.split('\n').length,3);
   assert.equal(new URL(select('email').href).pathname,'eyeantonstudio@gmail.com');
-  assert.equal(new URL(select('email').href).searchParams.get('body'),field.value);
+  assert.equal(new URL(select('email').href).searchParams.get('body'),draft);
+  assert.ok(dialogue.innerHTML.indexOf('data-order-channel="telegram"')<dialogue.innerHTML.indexOf('data-order-channel="whatsapp"'));
   for(const c of channels)assert.equal(c.dataset.orderProduct,product);
 });
 
