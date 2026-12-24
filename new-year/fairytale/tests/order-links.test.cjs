@@ -27,7 +27,7 @@ for(const lang of languages)for(const product of products)test(`${lang} / ${prod
   assert.equal(field.value.split('\n').length,3);
   assert.match(dialogue.innerHTML,/@EyeFrameFairytaleBot/);
   assert.match(dialogue.innerHTML,/\+374 94 114 689/);
-  assert.match(dialogue.innerHTML,/leritosha@gmail\.com/);
+  assert.match(dialogue.innerHTML,/eyeantonstudio@gmail\.com/);
   const select=channel=>channels.find(c=>c.dataset.orderChannel===channel);
   const checkBot=()=>{
     const a=select('telegram'),u=new URL(a.href);
@@ -42,6 +42,7 @@ for(const lang of languages)for(const product of products)test(`${lang} / ${prod
   field.input();
   checkBot();
   assert.equal(new URL(select('whatsapp').href).searchParams.get('text'),field.value);
+  assert.equal(new URL(select('email').href).pathname,'eyeantonstudio@gmail.com');
   assert.equal(new URL(select('email').href).searchParams.get('body'),field.value);
   for(const c of channels)assert.equal(c.dataset.orderProduct,product);
 });
