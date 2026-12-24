@@ -51,7 +51,7 @@
  observe('[data-fairytale-product="video"] .offer-price',"fairytale_video_price_view");
  observe('[data-fairytale-product="book"] .offer-price',"fairytale_book_price_view");
  // Count only distinct rendered, settled, visible spreads, not taps or a jumped page index.
- const displayedSpreads=new Set();let spreadTimer=0,currentSpread=0,reading=false;
+ const displayedSpreads=new Set();let spreadTimer=0,currentSpread=0,reading=false,overlayReading=false,mainReading=false;
  function setSpread(spread){
   if(spread===currentSpread)return;
   clearTimeout(spreadTimer);currentSpread=spread;
@@ -63,13 +63,18 @@
    if(displayedSpreads.size>=10)track("fairytale_book_complete");
   },400);
  }
- document.addEventListener("fairytale:reading",e=>{reading=Boolean(e.detail?.active);if(reading)track("fairytale_book_open");else setSpread(0)});
- document.addEventListener("visibilitychange",()=>{if(document.hidden)setSpread(0)});
- document.addEventListener("fairytale:book-frame",e=>{
-  if(e.detail?.first)track("fairytale_book_first_spread");
+ const readingState=active=>{reading=Boolean(active);if(reading)track("fairytale_book_open");else setSpread(0)};
+ const frame=e=>{
+  if(e.detail?.first&&reading&&!document.hidden)track("fairytale_book_first_spread");
   const n=e.detail?.spread;
   setSpread(reading&&!document.hidden&&Number.isInteger(n)&&n>=1&&n<=10?n:0);
- });
+ };
+ document.addEventListener("fairytale:reading",e=>{mainReading=Boolean(e.detail?.active);if(!overlayReading)readingState(mainReading)});
+ document.addEventListener("fairytale:overlay-book-reading",e=>{setSpread(0);overlayReading=Boolean(e.detail?.active);readingState(overlayReading||mainReading)});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)setSpread(0)});
+ document.addEventListener("fairytale:book-frame",e=>{if(!overlayReading)frame(e)});
+ document.addEventListener("fairytale:overlay-book-frame",e=>{if(overlayReading)frame(e)});
+ document.addEventListener("fairytale:overlay-video-visible",()=>{if(!document.hidden)track("fairytale_video_visible")});
 
  const movie=document.querySelector("#movie-full video");
  if(movie){

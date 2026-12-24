@@ -44,3 +44,18 @@ test('book metrics count unique visible completed renders, not skipped or moving
  assert.equal(x.names().filter(n=>n==='fairytale_book_halfway').length,1);assert.equal(x.names().filter(n=>n==='fairytale_book_complete').length,1);
 });
 for(const mode of ['dnt','gpc'])test(mode+' disables tracking',()=>{const x=setup({[mode]:true});x.order('video','telegram');x.settle(1);assert.equal(x.events.length,0);assert.equal(x.vk.length,0)});
+test('overlay book tracks actual unique shown spreads and ignores main frames while modal open',()=>{
+ const x=setup();
+ x.emit('fairytale:overlay-book-reading',{detail:{active:true}});
+ x.settle(10);assert(!x.names().includes('fairytale_book_first_spread'));
+ x.emit('fairytale:overlay-book-frame',{detail:{first:true,spread:1}});
+ x.settle(0);assert(x.names().includes('fairytale_book_first_spread'));
+ x.emit('fairytale:overlay-book-frame',{detail:{spread:2}});
+ x.settle(0);
+ assert(!x.names().includes('fairytale_book_halfway'));
+ x.emit('fairytale:overlay-book-reading',{detail:{active:false}});
+ x.emit('fairytale:overlay-book-frame',{detail:{spread:8}});x.settle(0);
+ assert(!x.names().includes('fairytale_book_halfway'));
+ x.emit('fairytale:overlay-video-visible');
+ assert(x.names().includes('fairytale_video_visible'));assert(!x.names().includes('fairytale_video_started'));
+});
