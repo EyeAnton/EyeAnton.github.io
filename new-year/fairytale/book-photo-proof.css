@@ -1,0 +1,12 @@
+/* Photo-to-character demonstration, visible only on the open first spread. */
+.studio .book-photo-proof{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .38s ease,visibility 0s linear .38s}
+.studio .book-photo-proof.is-visible{opacity:1;visibility:visible;transition:opacity .6s ease}
+.book-photo-proof svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.book-photo-proof svg path{fill:none;stroke:#ffe4a4;stroke-width:2;stroke-dasharray:4 6;stroke-linecap:round;filter:drop-shadow(0 1px 1px #172138)}
+.book-photo-proof .proof-photo{position:absolute;left:0;top:0;width:var(--proof-size);height:var(--proof-size);transform:translate(-50%,-50%);border:2px solid #f3d79d;border-radius:50%;padding:3px;box-sizing:border-box;background:#20314c;box-shadow:0 5px 20px #0008}
+.book-photo-proof .proof-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.book-photo-proof .proof-photo span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;font:bold 10px/1.3 system-ui;color:#f8e5bc;text-shadow:0 2px 4px #121827}
+.book-photo-proof .proof-child span{bottom:calc(100% + 6px)}
+.book-photo-proof .proof-toy span{top:calc(100% + 5px)}
+@media(max-width:740px){.book-photo-proof .proof-photo span{font-size:9px}.book-photo-proof svg path{stroke-width:1.7;stroke-dasharray:3 5}}
+@media(prefers-reduced-motion:reduce){.studio .book-photo-proof,.studio .book-photo-proof.is-visible{transition:none}}
