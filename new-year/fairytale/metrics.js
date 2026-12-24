@@ -10,7 +10,7 @@
   ["utm_campaign",["fairytales-dec22","fairytales-dec24","fairytales-qa"]],
   ["utm_content",["book-am-square","book-am-square-hy","book-ru-square","book-ru-4x3","book-ru-story","book-ru-a6","og","book-vk-9x16","book-vk-4x5","movie-vk-9x16","movie-vk-4x5","proof-ru","proof-hy","test"]]
  ]);
- const events=new Set(["fairytale_landing","fairytale_gift_open","fairytale_book_nav","fairytale_book_open","fairytale_book_first_spread","fairytale_video_nav","fairytale_video_visible","fairytale_video_started","fairytale_video_25","fairytale_video_50","fairytale_video_75","fairytale_video_complete","fairytale_sound_on","fairytale_examples_view","fairytale_prices_view","fairytale_order_video_intent","fairytale_order_video_telegram","fairytale_order_book_telegram","fairytale_order_video_whatsapp","fairytale_order_book_whatsapp","fairytale_contact_telegram","fairytale_contact_whatsapp","fairytale_contact_email","fairytale_letter_open","fairytale_author_chat_open","fairytale_language_en","fairytale_language_hy","fairytale_language_ru"]);
+ const events=new Set(["fairytale_landing","fairytale_gift_open","fairytale_book_nav","fairytale_book_open","fairytale_book_first_spread","fairytale_video_nav","fairytale_video_visible","fairytale_video_started","fairytale_video_25","fairytale_video_50","fairytale_video_75","fairytale_video_complete","fairytale_sound_on","fairytale_examples_view","fairytale_prices_view","fairytale_order_video_intent","fairytale_order_book_intent","fairytale_order_general_intent","fairytale_order_video_email","fairytale_order_book_email","fairytale_order_general_email","fairytale_order_general_telegram","fairytale_order_general_whatsapp","fairytale_order_video_telegram","fairytale_order_book_telegram","fairytale_order_video_whatsapp","fairytale_order_book_whatsapp","fairytale_contact_telegram","fairytale_contact_whatsapp","fairytale_contact_email","fairytale_letter_open","fairytale_author_chat_open","fairytale_language_en","fairytale_language_hy","fairytale_language_ru"]);
  const privacy=()=>navigator.globalPrivacyControl===true||[navigator.doNotTrack,window.doNotTrack,navigator.msDoNotTrack].some(x=>x==="1"||x===1||x==="yes");
  function safePage(){
   const url=new URL(location.href);if(url.origin!=="https://"+domain||!paths.has(url.pathname)||url.searchParams.has("edit")||privacy())return null;
@@ -67,6 +67,13 @@
   if(node.closest(".movie-sound")&&movie?.muted)track("fairytale_sound_on");
   if(node.closest(".letter-zoom"))track("fairytale_letter_open");
   if(node.closest(".fc-launch"))track("fairytale_author_chat_open");
+  const order=node.closest("[data-order-product]");
+  const kind=order?.dataset.orderProduct;
+  const orderChannel=order?.dataset.orderChannel;
+  if(["video","book","general"].includes(kind)){
+   if(["telegram","whatsapp","email"].includes(orderChannel)){track("fairytale_order_"+kind+"_"+orderChannel);return;}
+   track("fairytale_order_"+kind+"_intent");return;
+  }
   const a=node.closest("a[href]");if(!a)return;
   if(a.matches(".film-order"))track("fairytale_order_video_intent");
   const href=new URL(a.href,location.origin);

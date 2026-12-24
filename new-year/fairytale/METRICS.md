@@ -4,8 +4,8 @@ Existing Umami Cloud site, same public website ID as the portfolio. No additiona
 - `fairytale_video_nav`, `fairytale_book_nav`, `fairytale_gift_open`: selections.
 - `fairytale_video_started` (autoplay included), `fairytale_video_25/50/75/complete` (actual media ranges watched; complete = 95% coverage), `fairytale_sound_on`.
 - `fairytale_book_open`, `fairytale_book_first_spread`, `fairytale_examples_view`, `fairytale_letter_open`, `fairytale_prices_view`.
-- `fairytale_order_video_intent`: CTA from movie to offer, not an order.
-- `fairytale_order_video_telegram`, `fairytale_order_book_telegram`: primary conversion proxy. WhatsApp equivalents if order CTA uses it. Contact/outbound clicks and chat-open separately.
+- `fairytale_order_{video,book,general}_intent`: opening the corresponding order popup, not an order.
+- `fairytale_order_{video,book,general}_{telegram,whatsapp,email}`: primary conversion proxy, measured only if the user selects a channel in the order popup. Contact/outbound clicks and chat-open separately. Prefilled text is never included in analytics.
 - Language-specific page paths and language switch; only allowed UTM values forwarded on language switch.
 - Use exact creative tags, NOT individual recipient or ad-platform click IDs. One event per document; blocked/opt-out browsers excluded. Telegram click is not a sent message or paid order; reconcile real paid orders manually. VK Ads pixel is not configured by Umami; no claim of automated VK optimization.
 
