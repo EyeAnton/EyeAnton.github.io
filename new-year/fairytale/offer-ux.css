@@ -93,3 +93,39 @@ html,body{overflow-x:clip}
 }
 @media(min-width:741px){.hero-cta-stack{align-self:start}}
 @media(max-height:620px) and (max-width:360px){html[lang=hy] #magic .fairy-hero{top:46%}}
+/* Label and local price above a real, unlabelled paper envelope. */
+#magic .fairy-hero h1,#magic .fairy-hero .hero-date,.hero-order-label,#magic .fairy-hero .hero-price{text-shadow:none}
+.envelope-order{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;appearance:none;border:0;background:transparent;filter:none;padding:0;min-width:0;color:#fff2d8;cursor:pointer;box-shadow:none}
+.envelope-order:before,.envelope-order:after{display:none}
+.envelope-order span{padding:0;background:none;border-radius:0;transform:none}
+.envelope-order .hero-order-label{font:650 17px/1.3 Mont,system-ui,sans-serif;color:#fff2d8;white-space:normal;text-align:center;text-shadow:none}
+#magic .fairy-hero .hero-price{margin:0;color:#ffda90;display:block;font-size:18px}
+.envelope-order .hero-envelope{display:block;position:relative;isolation:isolate;width:clamp(140px,14vw,200px);height:clamp(58px,5.4vw,76px);border:1px solid #d4aa70;border-radius:5px;background:#f2d8a2;box-shadow:inset 0 0 15px #c88d4e44;margin-top:3px}
+.hero-envelope:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,transparent 49%,#bd8a4d4d 50%,transparent 51%) left bottom/51% 52% no-repeat,linear-gradient(215deg,transparent 49%,#bd8a4d4d 50%,transparent 51%) right bottom/51% 52% no-repeat,linear-gradient(34deg,transparent 49%,#e2bb7e 50%,#f8e7c3 51%) left top/51% 56% no-repeat,linear-gradient(-34deg,transparent 49%,#e2bb7e 50%,#f8e7c3 51%) right top/51% 56% no-repeat}
+.envelope-order:hover{transform:none;color:#fff2d8}
+.envelope-order:hover .hero-envelope{background-color:#f9e6bf}
+html[lang=hy] .envelope-order .hero-order-label{font-family:LocaleArmenian,Mont,system-ui,sans-serif}
+.hero-phone-loop{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}
+.hero-phone-play{top:auto;left:auto;right:6px;bottom:6px;transform:none;width:23px;height:23px;font-size:10px;opacity:.63;background:#111a2b80}
+.hero-book-mock,.hero-phone-mock{transition:transform .25s ease;transform-origin:center center}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .hero-book-mock:hover{transform:perspective(600px) rotateY(-6deg) rotateZ(-6deg) scale(1.055)}
+ .hero-phone-mock:hover{transform:rotate(6deg) scale(1.055)}
+ .hero-phone-mock:hover .hero-phone-play{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.hero-book-mock,.hero-phone-mock{transition:none}}
+@media(min-width:741px){.hero-cta-stack{align-self:center;transform:translateY(-26px)}}
+@media(max-width:740px){
+ #magic .fairy-hero .hero-date{margin-bottom:18px}
+ .envelope-order{gap:3px}
+ .envelope-order .hero-order-label{font-size:15px}
+ #magic .fairy-hero .hero-price{font-size:15px}
+ .envelope-order .hero-envelope{width:160px;height:47px;margin-top:3px}
+ .hero-phone-loop{border-radius:7px}
+ .hero-phone-play{width:17px;height:17px;right:4px;bottom:4px;font-size:8px}
+}
+@media(max-height:620px) and (max-width:740px){
+ #magic .fairy-hero .hero-date{margin-bottom:15px}
+ .envelope-order .hero-order-label,#magic .fairy-hero .hero-price{font-size:13px}
+ .envelope-order .hero-envelope{width:136px;height:40px}
+}
