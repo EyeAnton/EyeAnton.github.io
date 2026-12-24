@@ -216,7 +216,7 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .game-lab-home :is(.referral-grid .role-card,.project-card.sticker-case,.project-card.novels-case){padding:var(--lab-space);gap:var(--lab-gap);grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:start;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin:0;overflow:visible}
 .game-lab-home :is(.role-card .role-visual,.project-card .project-visual){align-self:start;border:0;border-radius:var(--radius-sm);margin:0;min-width:0;width:100%;height:auto;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,var(--blue-800),var(--ink-2) 75%)}
 .game-lab-home :is(.role-card .role-text,.sticker-case>div:not(.project-visual),.novels-case .project-copy){align-self:start;padding:0;min-width:0;justify-content:flex-start}
-.game-lab-home :is(.role-card .role-text h3,.projects-in-list .project-card h2){color:var(--accent);font:var(--fw-medium) clamp(22px,2.55vw,30px)/1.18 var(--font);letter-spacing:var(--track-tight);margin:0 0 12px}
+.game-lab-home :is(.role-card .role-text h3,.projects-in-list .project-card h2){color:var(--text);font:var(--fw-medium) clamp(22px,2.55vw,30px)/1.18 var(--font);letter-spacing:var(--track-tight);margin:0 0 12px}
 .game-lab-home :is(.role-card .role-text p,.projects-in-list .project-card p){font:var(--fw-regular) var(--fs-body)/1.55 var(--font);color:var(--muted);margin:0 0 17px;text-wrap:pretty}
 .game-lab-home :is(.role-card .role-text a,.novels-case .project-copy>a){color:var(--blue-300);margin:0;font-size:var(--fs-sm)}
 .game-lab-home .sticker-case .btn.primary{border-radius:var(--pill);background:var(--blue-500);border:0;box-shadow:var(--glow-blue);font-size:var(--fs-sm);padding:13px 20px}
