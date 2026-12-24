@@ -21,7 +21,7 @@ async function authorChat(){
  window.FEEDBACK_CHAT={
   endpoint:profile.chat.endpoint,channels:profile.channels,cv:profile.cv,
   initials:'AE',name:{ru:'Антон Егоров',en:'Anton Egorov'},
-  button:{ru:'Написать автору',en:'Message Anton'},
+  button:{ru:'Написать автору',en:'Write to the author'},
   texts:{ru:{hello:'Привет! Я мини-ассистент Антона. Чем помочь?',askQuestion:'Что хотите узнать о сказке?',askFeedback:'Что понравилось, что нет? Пишите как есть — Антон прочитает в Telegram.',sent:'Готово, Антон уже получил сообщение.'}}
  }
  const script=document.createElement('script')

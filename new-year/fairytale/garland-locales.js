@@ -21,7 +21,7 @@ async function authorChat(){
  try{
  const {profile}=await (await fetch('/site.json')).json();
  const armenian=document.documentElement.lang==='hy';
- const label=armenian?'Գրել հեղինակին':'Message Anton';
+ const label=armenian?'Գրել հեղինակին':'Write to the author';
  const hy={
  open:label,close:'Փակել',sub:'Սովորաբար պատասխանում եմ մեկ օրվա ընթացքում',
  hello:'Բարև։ Ես Անտոնի փոքրիկ օգնականն եմ։ Ինչո՞վ օգնեմ։',
