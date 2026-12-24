@@ -19,7 +19,7 @@ new ResizeObserver(lights).observe(strand)
 async function authorChat(){
  const {profile}=await (await fetch('../../site.json')).json()
  window.FEEDBACK_CHAT={
-  endpoint:profile.chat.endpoint,channels:profile.channels,items:['feedback','question','contact'],
+  endpoint:profile.chat.endpoint,channels:profile.channels,items:['feedback','question'],
   initials:'AE',name:{ru:'Антон Егоров',en:'Anton Egorov'},
   button:{ru:'Написать автору',en:'Write to the author'},
   texts:{ru:{hello:'Привет! Я мини-ассистент Антона. Чем помочь?',askQuestion:'Что хотите узнать о сказке?',askFeedback:'Что понравилось, что нет? Пишите как есть — Антон прочитает в Telegram.',sent:'Готово, Антон уже получил сообщение.'}}

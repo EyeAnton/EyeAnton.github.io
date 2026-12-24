@@ -39,7 +39,7 @@ async function authorChat(){
  window.FEEDBACK_CHAT={
  endpoint:profile.chat.endpoint,channels:profile.channels,
  initials:'AE',name:{en:armenian?'Անտոն Եգորով':'Anton Egorov'},
- items:['feedback','question','contact'],lang:'en',button:{en:label},
+ items:['feedback','question'],lang:'en',button:{en:label},
  texts:{en:armenian?hy:{hello:"Hi! I'm Anton's mini-assistant. How can I help?",askQuestion:'What would you like to know about the fairy tale?',askFeedback:"What did you like, or what could be better? Your message goes to Anton's Telegram.",sent:'Done — Anton has received your message.'}}
  };
  const script=document.createElement('script')
