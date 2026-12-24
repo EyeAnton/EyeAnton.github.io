@@ -3,9 +3,10 @@ Existing Umami Cloud site, same public website ID as the portfolio. Umami remain
 - Page view + `fairytale_landing`: arrival.
 - `fairytale_video_nav`, `fairytale_book_nav`, `fairytale_gift_open`: selections.
 - `fairytale_video_started` (autoplay included), `fairytale_video_25/50/75/complete` (actual media ranges watched; complete = 95% coverage), `fairytale_sound_on`.
-- `fairytale_book_open`, `fairytale_book_first_spread`, `fairytale_examples_view`, `fairytale_letter_open`, `fairytale_prices_view`.
+- `fairytale_book_open`, `fairytale_book_first_spread`, `fairytale_book_halfway` (5 distinct settled visible spreads), `fairytale_book_complete` (all 10 distinct settled visible spreads; ≥95%). `fairytale_examples_view`, `fairytale_letter_open`, `fairytale_prices_view` (legacy video-price visibility); `fairytale_video_price_view` and `fairytale_book_price_view` (each product price ≥50% visible).
 - `fairytale_order_{video,book,general}_intent`: opening the corresponding order popup, not an order.
 - `fairytale_order_{video,book,general}_{telegram,whatsapp,email}`: primary conversion proxy, measured only if the user selects a channel in the order popup. Contact/outbound clicks and chat-open separately. Prefilled text is never included in analytics.
+- `fairytale_order_{video,book,general}_contact`: combined outbound order-channel click for each product (deduplicated across channels per document). No personal info; existing channel events and VK goal are unchanged.
 - Language-specific page paths and language switch; only allowed UTM values forwarded on language switch.
 - Use exact creative tags, NOT individual recipient or ad-platform click IDs. One event per document; blocked/opt-out browsers excluded. Telegram bot click is not a bot start, sent request or paid order; reconcile real paid orders manually. VK Ads pixel does not use Umami for optimisation; an ad click does not establish a real lead or purchase.
 
