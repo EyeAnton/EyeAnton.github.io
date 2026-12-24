@@ -10,6 +10,15 @@
  btn.addEventListener('click',()=>{init();v.muted=!v.muted;armed=true;resume=true;if(!v.muted)v.play().catch(()=>{});sync()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){v.pause();v.muted=true;armed=false;sync()}else if(visible&&!reduce.matches&&resume)v.play().catch(()=>{})});
  }
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ document.querySelectorAll('.character-loop').forEach(clip=>{
+   clip.muted=true;clip.loop=true;
+   if(clip.dataset.poster)clip.poster=clip.dataset.poster;
+   let visible=false;
+   const update=()=>{if(!visible||document.hidden||reduced.matches){clip.pause();return}if(!clip.getAttribute('src'))clip.src=clip.dataset.src;clip.play().catch(()=>{})};
+   new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);update()},{threshold:.3}).observe(clip);
+   document.addEventListener('visibilitychange',update);reduced.addEventListener('change',update);
+ });
  const label={ru:'Наверх',en:'Back to top',hy:'Վերև'}[document.documentElement.lang]||'Back to top';
  const top=document.createElement('button');top.className='fairy-to-top';top.type='button';top.hidden=true;top.title=label;top.setAttribute('aria-label',label);top.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';document.body.append(top);
  top.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const show=()=>top.hidden=scrollY<innerHeight*.8;addEventListener('scroll',show,{passive:true});show();
