@@ -363,3 +363,5 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .game-lab-home .stats-actions{margin-top:16px}
 .stats-actions .stats-open{border-radius:var(--pill,999px);padding:13px 22px;border:0;background:var(--blue-500,#2563e0);color:#fff;box-shadow:var(--glow-blue,0 0 18px rgba(37,99,224,.5));font-weight:600}
 @media(max-width:650px){.lab-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.lab-proof li{padding:10px 12px}.stats-actions .stats-open{width:100%}}
+.stats-wheel text{font-size:16px}
+@media(max-width:650px){.stats-wheel text{font-size:18px}.lab-proof li:last-child:nth-child(odd){grid-column:1/-1}.stats-dialog .referral-dialog-inner{padding:18px 14px}}
