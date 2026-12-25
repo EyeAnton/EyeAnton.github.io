@@ -2,7 +2,7 @@
 (async () => {
   const profiles = [
     {name: 'Telegram', handle: '@EyeAnton', href: 'https://t.me/EyeAnton'},
-    {name: 'Email', handle: 'leritosha@gmail.com', href: 'mailto:leritosha@gmail.com'},
+    {name: 'Email', handle: 'eyeantonstudio@gmail.com', href: 'mailto:eyeantonstudio@gmail.com'},
   ];
   let profile = {};
   try {
