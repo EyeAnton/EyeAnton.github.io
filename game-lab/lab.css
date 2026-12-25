@@ -357,3 +357,4 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .stats-roles i b{display:flex;align-items:center;justify-content:flex-end;height:100%;width:var(--w);padding-right:9px;border-radius:999px;background:linear-gradient(90deg,var(--blue-500,#2563e0),var(--blue-300,#7aa5ff));font:600 12px var(--font,Montserrat,sans-serif);color:#fff}
 .stats-note{font-size:.78rem!important;color:var(--muted,#a9b4cc)!important}
 @media(max-width:520px){.stats-roles li{grid-template-columns:1fr;gap:4px}.stats-wheel text{font-size:15px}}
+.stats-cap{margin:-6px 0 14px!important;font-size:.82rem!important;color:var(--gray-100,#e6ebf5)!important}
