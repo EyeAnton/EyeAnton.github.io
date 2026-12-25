@@ -112,3 +112,8 @@ if(document.body.classList.contains('game-lab-home')){
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();slides.forEach(s=>s.querySelector('video').pause())}else{sync();schedule()}});
  }
 }
+
+{const d=document.getElementById('stats-dialog'),t=document.querySelector('[data-open-stats]');
+if(d&&t&&typeof d.showModal==='function'){t.addEventListener('click',()=>{if(!d.open)d.showModal()});
+d.querySelector('[data-close-stats]').onclick=()=>d.close();
+d.addEventListener('click',e=>{if(e.target===d)d.close()});}}
