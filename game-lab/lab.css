@@ -365,3 +365,18 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 @media(max-width:650px){.lab-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.lab-proof li{padding:10px 12px}.stats-actions .stats-open{width:100%}}
 .stats-wheel text{font-size:16px}
 @media(max-width:650px){.stats-wheel text{font-size:18px}.lab-proof li:last-child:nth-child(odd){grid-column:1/-1}.stats-dialog .referral-dialog-inner{padding:18px 14px}}
+
+/* Hero v2: description first, compact button row, roles under the buttons. */
+.game-lab-home .profile-copy .profile-lead{margin:0 0 10px}
+.game-lab-home .profile-copy .profile-goal{margin:0}
+.game-lab-home .profile-copy>.lab-proof{margin:16px 0 0}
+.game-lab-home .profile-copy>.hero-actions.hero-row{display:flex;flex-wrap:nowrap;gap:8px;margin-top:14px}
+.game-lab-home .hero-row .btn.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;min-height:40px;font-size:var(--fs-sm,.88rem);font-weight:500;width:auto;flex:0 0 auto;cursor:pointer}
+.game-lab-home .profile-copy>.profile-roles{margin-top:16px}
+.mail-arm{position:relative;display:inline-block;width:18px;height:18px;flex:none}
+.mail-arm svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease,ease),opacity .25s}
+.mail-arm .arm{opacity:0;transform:scale(.4) rotate(-30deg);stroke:var(--red-400,#ff5745)}
+.btn:is(:hover,:focus-visible) .mail-arm .mail{opacity:0;transform:scale(.4) rotate(20deg)}
+.btn:is(:hover,:focus-visible) .mail-arm .arm{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.mail-arm svg{transition:none}}
+@media(max-width:650px){.game-lab-home .profile-copy>.hero-actions.hero-row .btn{width:auto;flex:1 1 0;min-width:0;padding:9px 10px}}
