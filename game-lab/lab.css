@@ -339,3 +339,21 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .lab-proof b{font:var(--fw-semibold,600) clamp(18px,2vw,22px)/1.15 var(--font,Montserrat,sans-serif);color:var(--text,#fff);letter-spacing:var(--track-snug,-.01em);white-space:nowrap}
 .lab-proof span{font:var(--fw-regular,400) var(--fs-xs,.78rem)/1.35 var(--font,Montserrat,sans-serif);color:var(--muted,#a9b4cc);text-wrap:pretty}
 .profile-copy .lab-proof{margin:18px 0 0}
+
+/* My stats dialog: strengths wheel + role fit (Lighthouse). */
+.hero-actions .stats-open{cursor:pointer;font:inherit}
+.stats-dialog{width:min(620px,calc(100% - 28px))}
+.stats-wheel{display:block;width:100%;height:auto;margin:4px 0 14px}
+.stats-wheel .ring{fill:none;stroke:var(--line,#26375d);stroke-width:1}
+.stats-wheel .spoke{stroke:var(--line,#26375d);stroke-width:1}
+.stats-wheel .area{fill:rgba(37,99,224,.32);stroke:var(--blue-300,#7aa5ff);stroke-width:2;filter:drop-shadow(0 0 10px rgba(122,165,255,.45))}
+.stats-wheel .dot{fill:var(--red-400,#ff5745)}
+.stats-wheel text{fill:var(--gray-100,#e6ebf5);font:500 13px var(--font,Montserrat,sans-serif)}
+.stats-wheel .v{fill:var(--blue-300,#7aa5ff);font-weight:600}
+.stats-dialog h3{margin:6px 0 10px;font:var(--fw-medium,500) 1.05rem/1.2 var(--font,Montserrat,sans-serif)}
+.stats-roles{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:9px}
+.stats-roles li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;font-size:.88rem;color:var(--gray-100,#e6ebf5)}
+.stats-roles i{display:block;height:22px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.stats-roles i b{display:flex;align-items:center;justify-content:flex-end;height:100%;width:var(--w);padding-right:9px;border-radius:999px;background:linear-gradient(90deg,var(--blue-500,#2563e0),var(--blue-300,#7aa5ff));font:600 12px var(--font,Montserrat,sans-serif);color:#fff}
+.stats-note{font-size:.78rem!important;color:var(--muted,#a9b4cc)!important}
+@media(max-width:520px){.stats-roles li{grid-template-columns:1fr;gap:4px}.stats-wheel text{font-size:15px}}
