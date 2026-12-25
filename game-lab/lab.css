@@ -332,3 +332,10 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .game-lab-home .motion-dots button[aria-pressed=true]::after{width:12px;border-radius:8px;background:var(--white)}
 @media(prefers-reduced-motion:reduce){.game-lab-home .motion-slide.is-entering,.game-lab-home .motion-slide.is-leaving{animation:none}.game-lab-home .workflow-preview.flow-await :is(.workflow-prompt,.workflow-video,.workflow-branches,.workflow-platforms,.workflow-localization){opacity:1}}
 .game-lab-home .novels-case .novel-play-hint{grid-column:1/-1;text-align:center;color:var(--blue-200);font-size:var(--fs-xs);font-weight:var(--fw-medium);line-height:1.2;margin:3px 0 0}
+
+/* Proof metrics under each case (Lighthouse: glass chip, cobalt line, light figure). */
+.lab-proof{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.lab-proof li{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:100%;padding:10px 14px;border-radius:var(--radius-sm,12px);border:1px solid var(--line,#26375d);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--inset-shade,none)}
+.lab-proof b{font:var(--fw-semibold,600) clamp(18px,2vw,22px)/1.15 var(--font,Montserrat,sans-serif);color:var(--text,#fff);letter-spacing:var(--track-snug,-.01em);white-space:nowrap}
+.lab-proof span{font:var(--fw-regular,400) var(--fs-xs,.78rem)/1.35 var(--font,Montserrat,sans-serif);color:var(--muted,#a9b4cc);text-wrap:pretty}
+.profile-copy .lab-proof{margin:18px 0 0}
