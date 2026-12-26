@@ -24,15 +24,18 @@
  wrap.innerHTML='<img class="hero-book-cover" src="'+bookLink.querySelector('img').getAttribute('src')+'" srcset="'+(bookLink.querySelector('img').getAttribute('srcset')||'')+'" alt="" width="454" height="454"><div class="hero-book-spread" hidden><img class="hero-spread-img" alt="" width="1200" height="600"><div class="hero-page-turn" hidden aria-hidden="true"></div><button type="button" class="hero-page-corner prev" aria-label="'+t.prev+'"></button><button type="button" class="hero-page-corner next" aria-label="'+t.next+'"></button></div><div class="hero-book-status" role="status"></div>';
  book.content.append(wrap);
  const cover=wrap.querySelector('.hero-book-cover'),spread=wrap.querySelector('.hero-book-spread'),page=wrap.querySelector('.hero-spread-img'),turn=wrap.querySelector('.hero-page-turn'),prev=wrap.querySelector('.prev'),next=wrap.querySelector('.next'),status=wrap.querySelector('.hero-book-status');
- const dir=new URL('./overlay-book/',location.href),url=n=>new URL(String(n).padStart(2,'0')+'.webp',dir).href;
+ const regularDir=new URL('./overlay-book/',location.href),retinaDir=new URL('./overlay-book-2x/',location.href);
+ const useRetina=()=>Math.min(850,Math.max(0,innerWidth-46),Math.max(0,(innerHeight-116)*2))*Math.max(1,devicePixelRatio)>1200;
+ const url=n=>new URL(String(n).padStart(2,'0')+'.webp?v=all2k1',useRetina()?retinaDir:regularDir).href;
  let pageIndex=0,busy=false,generation=0,drag=null;
  const cache=new Map();
  function load(n){
-  if(!cache.has(n)){
-   const image=new Image();image.src=url(n);
-   const promise=image.decode().then(()=>image).catch(e=>{cache.delete(n);throw e});cache.set(n,promise);
+  const key=url(n);
+  if(!cache.has(key)){
+   const image=new Image();image.src=key;
+   const promise=image.decode().then(()=>image).catch(e=>{cache.delete(key);throw e});cache.set(key,promise);
   }
-  return cache.get(n);
+  return cache.get(key);
  }
  const visibleSpread=()=>{const a=spread.getBoundingClientRect(),b=book.content.getBoundingClientRect();return a.height>0&&(Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top))/a.height>=.5};
  const settle=(n)=>{if(book.open&&!document.hidden&&visibleSpread())fire('fairytale:overlay-book-frame',{first:n===1,spread:n})};

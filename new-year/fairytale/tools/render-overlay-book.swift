@@ -5,7 +5,7 @@ import CoreGraphics
 let args=CommandLine.arguments
 let d=PDFDocument(url:URL(fileURLWithPath:args[1]))!
 let out=args[2]
-let width=1200
+let width=args.count>3 ? (Int(args[3]) ?? 1200) : 1200
 for i in 1..<d.pageCount {
  let p=d.page(at:i)!,b=p.bounds(for:.mediaBox),h=Int(Double(width)*b.height/b.width)
  let c=CGContext(data:nil,width:width,height:h,bitsPerComponent:8,bytesPerRow:width*4,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
