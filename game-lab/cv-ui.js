@@ -35,5 +35,20 @@ if (cvRole && (!document.body.hasAttribute('data-cv-context') || cvParams.get('f
       });
     });
   }
-  startGuest();
+  if(document.body.classList.contains('game-lab-role')) {
+    const preview = document.querySelector('.role-cv-preview');
+    if(preview) {
+      preview.href = PROFILE.cv[lang];
+      preview.querySelector('img').src = PROFILE.cv[lang].replace(/\.pdf$/, '-full.jpg');
+      const download = document.querySelector('.role-cv-download');
+      download.href = PROFILE.cv[lang];
+      download.download = cvName(lang);
+    }
+    // The portfolio cursor stays within the reserved CV rail, never covers the case text.
+    const rail = document.querySelector('.role-cv-sticky');
+    if(rail && matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)').matches &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTimeout(() => rail.classList.add('cv-arrive'), 700);
+    }
+  } else startGuest();
 }

@@ -10,13 +10,14 @@
     if (response.ok) profile = (await response.json()).profile || {};
   } catch { /* Existing widget's mail fallback remains available. */ }
   const lang = document.documentElement.lang === 'en' ? 'en' : 'ru';
-  const cv = Object.fromEntries(['ru','en'].map(l=>[l,new URL('/game-lab/cv/Anton-Egorov-AI-Creative-Technologist-'+l.toUpperCase()+'.pdf',location.origin).href]));
+  const role = document.body.dataset.cvRole || 'AI-Creative-Technologist';
+  const cv = Object.fromEntries(['ru','en'].map(l=>[l,new URL('/game-lab/cv/Anton-Egorov-'+role+'-'+l.toUpperCase()+'.pdf',location.origin).href]));
   window.FEEDBACK_CHAT = {
     lang,
     endpoint: profile.chat?.endpoint || '',
     name: lang === 'en' ? 'Anton Egorov' : 'Антон Егоров',
     initials: 'AE',
-    button: lang === 'en' ? 'Message me' : 'Написать мне',
+    button: document.body.classList.contains('game-lab-role') ? (lang === 'en' ? 'Message the author' : 'Написать автору') : (lang === 'en' ? 'Message me' : 'Написать мне'),
     cv,
     channels: [
       ...(profile.channels?.length ? profile.channels : profiles),
