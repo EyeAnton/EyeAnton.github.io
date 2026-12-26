@@ -380,3 +380,13 @@ body .fc{--fc-lift:0px;--fc-gap:20px}
 .btn:is(:hover,:focus-visible) .mail-arm .arm{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.mail-arm svg{transition:none}}
 @media(max-width:650px){.game-lab-home .profile-copy>.hero-actions.hero-row .btn{width:auto;flex:1 1 0;min-width:0;padding:9px 10px}}
+
+/* Native primary links retain keyboard focus; the rest of each case card is also
+   a pointer target, except the playable media, carousel and secondary controls. */
+.game-lab-home [data-case-card]{cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.game-lab-home [data-case-card]:has(.card-primary-link:focus-visible){outline:2px solid var(--blue-300);outline-offset:4px}
+.game-lab-home [data-case-card] .card-primary-link:not(.btn){display:inline-flex;align-items:center;min-height:38px;font-size:max(14px,var(--fs-sm));font-weight:var(--fw-medium);text-underline-offset:4px}
+.game-lab-home [data-case-card] .card-secondary-link{display:block;width:fit-content;color:var(--muted);font-size:var(--fs-sm);margin-top:3px;min-height:30px}
+.game-lab-home [data-case-card] :is(video,audio){cursor:default}
+@media (hover:hover){.game-lab-home [data-case-card]:hover{border-color:var(--blue-400);box-shadow:0 0 0 1px rgba(var(--glow-rgb),.2)}}
+@media (prefers-reduced-motion:reduce){.game-lab-home [data-case-card]{transition:none}}
