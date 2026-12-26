@@ -189,7 +189,7 @@ function openCvPreview(from) {
     ];
   };
   const anim = (dir) => thumb && !reduce
-    ? page.animate(genie(), { duration: 600, easing: "cubic-bezier(.4,0,.2,1)", direction: dir, fill: "both" }).finished
+    ? page.animate(genie(), { duration: 600, easing: "cubic-bezier(.4,0,.2,1)", direction: dir, fill: "both" }).finished.then(animation => { if (dir === "normal") animation.cancel(); })
     : Promise.resolve();
 
   if (from) from.style.visibility = "hidden"; // the file "becomes" the page
