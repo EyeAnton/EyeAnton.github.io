@@ -14,6 +14,21 @@
     ["/project.html", "Portfolio project"],
     ["/contact.html", "Portfolio contact"],
   ]);
+  // These case routes are counted in the portfolio property, not the fairytale property.
+  // Explicit paths only: aliases resolve to the same canonical pageview, no new named events.
+  const PAGEVIEW_ONLY = new Map([
+    ["/game-lab/", "Game Lab"],
+    ["/game-lab/workflow/", "Game Lab · AI Creative Technologist"],
+    ["/game-lab/ai-art/", "Game Lab · AI Artist"],
+    ["/game-lab/motion/", "Game Lab · Motion Designer"],
+    ["/ad-lab/", "Ad Lab · Zooplus"],
+  ]);
+  for (const [route, title] of PAGEVIEW_ONLY) {
+    TITLES.set(route, title);
+    TITLES.set(route + "index.html", title);
+  }
+  const canonicalPath = path => path.endsWith("/index.html") ? path.slice(0, -"index.html".length) : path;
+  const pageviewOnly = () => PAGEVIEW_ONLY.has(canonicalPath(window.location.pathname));
   const CAMPAIGN = new Map([
     ["utm_source", ["agency_outreach"]],
     ["utm_medium", ["email", "intake"]],
@@ -60,7 +75,7 @@
     if (url.origin !== `https://${DOMAIN}` || !TITLES.has(url.pathname) ||
         url.searchParams.has("edit") || privacyPreference()) return null;
 
-    const clean = new URL(url.pathname === "/index.html" ? "/" : url.pathname, url.origin);
+    const clean = new URL(canonicalPath(url.pathname), url.origin);
     for (const [key, allowed] of CAMPAIGN) {
       const values = url.searchParams.getAll(key);
       if (values.length === 1 && allowed.includes(values[0])) clean.searchParams.set(key, values[0]);
@@ -75,7 +90,7 @@
   window.portfolioBeforeAnalytics = (type, payload) => {
     const page = currentPage();
     if (!page || type !== "event" || !payload ||
-        (payload.name != null && !CONTACT.has(payload.name) && !(homePage() && HOME_EVENTS.has(payload.name)))) return false;
+        (payload.name != null && (pageviewOnly() || (!CONTACT.has(payload.name) && !(homePage() && HOME_EVENTS.has(payload.name)))))) return false;
 
     const safe = {
       website: WEBSITE_ID,
@@ -164,6 +179,8 @@
   }
 
   // Observe, but do not delay navigation or read click destinations into events.
-  document.addEventListener("click", trackContact, { capture: true, passive: true });
-  document.addEventListener("auxclick", trackContact, { capture: true, passive: true });
+  if (!pageviewOnly()) {
+    document.addEventListener("click", trackContact, { capture: true, passive: true });
+    document.addEventListener("auxclick", trackContact, { capture: true, passive: true });
+  }
 })();

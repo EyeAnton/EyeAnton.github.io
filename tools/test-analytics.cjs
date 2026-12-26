@@ -9,6 +9,13 @@ const source = fs.readFileSync(path.join(__dirname, "..", "analytics.js"), "utf8
 const tracker = process.argv[2] && fs.readFileSync(process.argv[2], "utf8");
 const testId = "d27fb332-057d-4a22-9099-251b3816c835"; // fixture only; never sent.
 const campaign = "utm_source=agency_outreach&utm_medium=email&utm_campaign=creative_2026_12&utm_content=a";
+const cases = new Map([
+  ["game-lab/", "Game Lab"],
+  ["game-lab/workflow/", "Game Lab · AI Creative Technologist"],
+  ["game-lab/ai-art/", "Game Lab · AI Artist"],
+  ["game-lab/motion/", "Game Lab · Motion Designer"],
+  ["ad-lab/", "Ad Lab · Zooplus"],
+]);
 
 function browser(url, { active = true, gpc = false, dnt = null, useTracker = false, defer = false } = {}) {
   const listeners = new Map();
@@ -66,7 +73,8 @@ function browser(url, { active = true, gpc = false, dnt = null, useTracker = fal
   });
   const configuredId = /^  const WEBSITE_ID = "[^"]*";/m;
   assert.match(source, configuredId);
-  vm.runInContext(source.replace(configuredId, `  const WEBSITE_ID = "${active ? testId : ""}";`), context);
+  const execute = () => vm.runInContext(source.replace(configuredId, `  const WEBSITE_ID = "${active ? testId : ""}";`), context);
+  execute();
   function start() {
     if (!scripts.length) return;
     if (useTracker) {
@@ -80,7 +88,7 @@ function browser(url, { active = true, gpc = false, dnt = null, useTracker = fal
   }
   if (!defer) start();
   return {
-    events, requests, scripts, window, start,
+    events, requests, scripts, window, start, execute,
     policy: what => {
       document.visibilityState = what;
       listeners.get("visibilitychange")?.();
@@ -106,11 +114,60 @@ function browser(url, { active = true, gpc = false, dnt = null, useTracker = fal
     [root, { dnt: "1" }],
     [root + "?edit", {}],
     [root + "admin.html", {}],
+    [root + "game-lab/other/", {}],
+    [root + "game-lab/workflow/sensitive.html", {}],
+    [root + "new-year/fairytale/", {}],
+    [root + "ad-lab/private/", {}],
+    [root + "game-lab/?edit", {}],
+    [root + "game-lab/workflow/", { dnt: "1" }],
+    [root + "ad-lab/", { gpc: true }],
     ["https://eyeanton.github.io.example.test/", {}],
     ["http://localhost:8000/", {}],
   ]) {
     const a = browser(url, opts);
     assert.equal(a.scripts.length, 0, `tracking must be off for ${url}/${JSON.stringify(opts)}`);
+  }
+
+  // Every published case uses one copy of the existing shared tracker. No contact
+  // or arbitrary-event metrics are added on the new pages; only pageviews.
+  for (const [route, title] of cases) {
+    const html = fs.readFileSync(path.join(__dirname, "..", route, "index.html"), "utf8");
+    assert.equal((html.match(/src="\/analytics\.js\?[^"]+"/g) || []).length, 1);
+    assert.equal((html.match(/umami\.is\/script\.js/g) || []).length, 0);
+    for (const suffix of ["", "index.html"]) {
+      const supplied = root + route + suffix + "?lang=ru&from=private&email=x%40example.test&" + campaign + "#private";
+      const a = browser(supplied);
+      assert.equal(a.scripts.length, 1);
+      a.execute(); // same bundle injected again
+      assert.equal(a.scripts.length, 1);
+      assert.deepEqual(a.events, [undefined]);
+      const safe = a.window.portfolioBeforeAnalytics("event", { title: "x@example.test", url: supplied, referrer: "https://private.example/path", data: {text: "secret"} });
+      assert.equal(safe.url, root + route + "?" + campaign);
+      assert.equal(safe.title, title);
+      assert.deepEqual(Object.keys(safe).sort(), ["hostname", "referrer", "title", "url", "website"]);
+      assert.equal(safe.website, testId);
+      assert.equal(safe.referrer, "");
+      for (const name of ["contact_email", "contact_telegram", "section_view_video", "custom"]) assert.equal(a.window.portfolioBeforeAnalytics("event", { name }), false);
+      a.click("mailto:private@example.test"); a.click("https://t.me/Private_person#secret");
+      assert.deepEqual(a.events, [undefined]);
+      for (const opt of [{ dnt: "1" }, { dnt: "yes" }, { gpc: true }]) assert.equal(browser(supplied, opt).scripts.length, 0);
+      if (tracker) {
+        const v = browser(supplied, { useTracker: true });
+        v.execute();
+        v.click("mailto:private@example.test"); v.click("https://t.me/Private_person#secret");
+        await new Promise(resolve => setImmediate(resolve));
+        assert.equal(v.requests.length, 1);
+        const request = v.requests[0];
+        assert.equal(request.url, "https://gateway.umami.is/api/send");
+        assert.equal(request.credentials, "omit");
+        assert.equal(request.body.payload.url, root + route + "?" + campaign);
+        assert.equal(request.body.payload.title, title);
+        assert.equal(request.body.payload.referrer, "");
+        assert.equal(request.body.payload.website, testId);
+        assert.equal(request.body.payload.name, undefined);
+        assert.equal(request.body.payload.data, undefined);
+      }
+    }
   }
 
   const p = `${root}project.html?id=Sensitive_project&email=x%40example.test&${campaign}#private`;
