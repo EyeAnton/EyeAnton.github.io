@@ -23,7 +23,7 @@ const hooks={curiosity:'A · Curiosity',benefit:'B · Benefit',direct:'C · Dire
 const voices={warm:'Warm',energetic:'Energetic'};
 const grades={warm:{name:'Amber',filter:'sepia(.21) saturate(1.14) contrast(1.07)'},neutral:{name:'Clean',filter:'saturate(.97) contrast(1.06)'},cool:{name:'Cool',filter:'saturate(.69) contrast(1.14) hue-rotate(13deg)'}};
 const state={placement:'reels',market:'en',hook:'curiosity',voice:'warm',grade:'warm',safe:true};
-const seekStart=8.6, seekEnd=16.1, clipDuration=7.5;
+const clipDuration=7.5;
 
 const clip='media/master-crop.mp4';
 const mainKeys=['reels','linkedin','feed'];
@@ -82,8 +82,7 @@ function tabs(id,obj,label,key){Object.entries(obj).forEach(([k,v])=>{const b=el
 function voiceFile(){if(!markets[state.market].audio)return null;return 'audio/'+[state.market,state.hook,state.voice].join('-')+'.mp3';}
 function currentTime(){return motion.playing?motion.t+(performance.now()-motion.anchor)/1000:motion.t;}
 function change(key,val){if(state[key]===val)return;if(key==='placement')inspectionPreview=null;state[key]=val;if(['market','hook','voice'].includes(key)&&motion.playing)startAudio(currentTime());if(key==='market'&&!motion.playing)updateTransport(markets[state.market].audio?'Ready to preview':'Localised copy · no voice track yet');render();}
-function styleFrame(frame,p){frame.style.setProperty('--ratio',p.shape);frame.style.setProperty('--ar',p.px[0]/p.px[1]);frame.style.setProperty('--focal',p.focal.map(n=>n+'%').join(' '));frame.style.setProperty('--grade',grades[state.grade].filter);['top','right','bottom','left'].forEach((name,i)=>frame.style.setProperty('--safe-'+name,p.margin[i]+'%'));frame.classList.toggle('wide',p.ratio==='16:9');frame.classList.toggle('tall',p.ratio==='9:16');}
-function getNote(p){if(state.placement==='reels')return 'Meta Reels: 14% top, 35% bottom, 6% sides.';if(state.placement==='tv')return 'EBU R95 graphics safe: 5% on each edge.';return 'Demo guide: '+p.margin[0]+'% top, '+p.margin[2]+'% bottom, '+p.margin[3]+'% sides. Verify on platform.';}
+function styleFrame(frame,p){frame.style.setProperty('--ratio',p.shape);frame.style.setProperty('--ar',p.px[0]/p.px[1]);frame.style.setProperty('--focal',p.focal.map(n=>n+'%').join(' '));frame.style.setProperty('--grade',grades[state.grade].filter);['top','right','bottom','left'].forEach((name,i)=>frame.style.setProperty('--safe-'+name,p.margin[i]+'%'));frame.querySelector('.chrome').title=p.verified?'Published safe-zone reference':'Illustrative safe zone; verify on platform';frame.classList.toggle('wide',p.ratio==='16:9');frame.classList.toggle('tall',p.ratio==='9:16');}
 function createFrame(key,recordKey=key){
  const frame=el('div','frame');const img=el('img');img.src='media/hero.jpg';img.alt='A visitor in the anti-café sits in front of shelves of board games';img.decoding='async';img.addEventListener('error',()=>{if(!img.dataset.fallback){img.dataset.fallback='true';img.src='../assets/video/anticafe.webp';}else{img.hidden=true;frame.classList.add('no-still');}});
  const video=el('video');video.preload='none';video.muted=true;video.playsInline=true;video.hidden=true;video.setAttribute('aria-hidden','true');
@@ -108,7 +107,7 @@ function renderShowcase(){
  $('showcase-label').textContent=p.label;$('showcase-ratio').textContent=p.ratio;
 }
 function render(){
- const p=placements[state.placement],m=markets[state.market];
+ const m=markets[state.market];
  [...$('placement-strip').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===state.placement)));
  $('hook').value=state.hook;renderShowcase();
  [['locales','market'],['voices','voice'],['grades','grade']].forEach(([id,key])=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===state[key]))));
@@ -117,11 +116,7 @@ function render(){
   styleFrame(data.frame,placements[data.key]);data.headline.textContent=m.copy[state.hook];data.cta.textContent=m.cta;data.brand.textContent=m.brand;data.headline.lang=state.market;data.cta.lang=state.market;data.guide.hidden=!state.safe;
   if(data.card){const active=data.key===state.placement;data.card.classList.toggle('active',active);data.platform.setAttribute('aria-pressed',String(active));data.name.textContent=state.market==='de'?'Das Anti-Café':'The Anti-Café';data.sub.textContent=state.market==='de'?'Gesponsert':'Sponsored';data.caption.textContent=m.copy[state.hook];data.descBrand.textContent=m.cta;data.postCta.textContent=state.market==='de'?'Mehr dazu':'Learn more';data.actions.replaceChildren(...data.actionLabels[state.market==='de'?1:0].map(x=>el('span','',x)));}
  }
- $('safe-note').textContent=state.safe?getNote(p):'Viewer overlays hidden; the placement layout is unchanged.';
- $('version').textContent=[state.placement,state.market,state.hook].join(' / ').toUpperCase();
- const facts=[['Output',p.px.join(' × ')],['Market',m.locale],['Hook',hooks[state.hook].split(' · ')[1]],['Voice',voices[state.voice]],['Look',grades[state.grade].name]];
- $('facts').replaceChildren(...facts.map(([k,v])=>{const row=el('div');row.append(el('dt','',k),el('dd','',v));return row;}));
- $('objective').textContent=p.objective;$('goal').textContent=p.goal;$('voice-script').textContent=m.lines[state.hook];$('voice-script').lang=state.market;
+
 }
 function syncVideo(data,time){
  const v=data.video;if(v.readyState<1)return;
@@ -180,20 +175,6 @@ function calculate(){
  $('rollout-delta').textContent=delta>0?display(delta)+' projected net savings, all from asset prep.':delta<0?display(-delta)+' additional total time at this scale.':'Same total time under these assumptions.';
  $('rollout-qa').textContent=minutes(qa)+' human QA on each side. Prep savings are not counted twice.';
 }
-function download(blob,name){const a=el('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);}
-function filename(p){return ['anticafe',p,state.market,state.hook,state.voice,state.grade].join('-');}
-$('recipe').addEventListener('click',()=>{const m=markets[state.market];const info={schema:'ad-adaptation-lab/v1',demo:true,master:{file:'https://eyeanton.github.io/assets/video/anticafe.mp4',startSec:seekStart,endSec:seekEnd},localization:{locale:m.locale,headline:m.copy[state.hook],cta:m.cta,voiceStyle:state.voice,voiceScript:m.lines[state.hook],voiceAsset:voiceFile()},test:{hook:state.hook,grade:state.grade,note:'Change one variable at a time. No performance results measured.'},activePlacement:state.placement,outputs:Object.entries(placements).map(([id,p])=>({id,label:p.label,width:p.px[0],height:p.px[1],ratio:p.ratio,focalPercent:p.focal,guideMarginsPercent:{top:p.margin[0],right:p.margin[1],bottom:p.margin[2],left:p.margin[3]},guide:p.verified?'published reference':'illustrative',render:'preview only'}))};download(new Blob([JSON.stringify(info,null,2)],{type:'application/json'}),filename('rollout')+'.json');$('download-status').textContent='Recipe includes all eight placements.';});
-$('export').addEventListener('click',async()=>{
- const p=placements[state.placement],m=markets[state.market],name=filename(state.placement);const img=allFrames.get('reels').img; const status=$('download-status');status.textContent='';
- try{await Promise.all([img.decode(),document.fonts.ready]);const c=el('canvas');[c.width,c.height]=p.px;const d=c.getContext('2d'),w=c.width,h=c.height;const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;d.filter=grades[state.grade].filter;d.drawImage(img,(w-iw)*p.focal[0]/100,(h-ih)*p.focal[1]/100,iw,ih);d.filter='none';
- const wide=p.ratio==='16:9';const g=wide?d.createLinearGradient(0,0,w,0):d.createLinearGradient(0,0,0,h);g.addColorStop(0,wide?'#170d14d1':'#170d1400');g.addColorStop(.55,'#170d1460');g.addColorStop(1,wide?'#170d1400':'#110b16db');d.fillStyle=g;d.fillRect(0,0,w,h);
- const inset=(wide?.013:.04)*w,x=w*p.margin[3]/100+inset,y=h*p.margin[0]/100+inset,bottom=h*(1-p.margin[2]/100)-inset;
- const size=(wide?.06:.088)*w,sm=(wide?.026:.039)*w,space=w*(1-(p.margin[1]+p.margin[3])/100)-inset*2,maxWidth=wide?Math.min(space,w*.69):space;
- d.textBaseline='top';d.fillStyle='#fff';d.font='600 '+sm+'px Montserrat, sans-serif';d.fillText(m.brand,x,y,maxWidth);
- const btnH=sm*1.55,btnY=bottom-btnH;d.fillStyle='#fff';const textWidth=d.measureText(m.cta).width;d.fillRect(x,btnY,textWidth+sm*.9,btnH);d.fillStyle='#261a1a';d.fillText(m.cta,x+sm*.45,btnY+sm*.29,maxWidth);
- d.font='600 '+size+'px Montserrat, sans-serif';d.fillStyle='#fff';const lines=[];let line='';m.copy[state.hook].split(' ').forEach(word=>{const s=line?line+' '+word:word;if(line&&d.measureText(s).width>maxWidth){lines.push(line);line=word;}else{line=s;}});if(line)lines.push(line);let headlineY=btnY-lines.length*size*.96-sm*.37;for(const s of lines){d.fillText(s,x,headlineY,maxWidth);headlineY+=size*.96;} c.toBlob(b=>{if(!b){status.textContent='PNG export did not finish.';return;}download(b,name+'.png');status.textContent='Clean frame exported without guides.';},'image/png');
- }catch{status.textContent='Could not export a frame.';}
-});
 options('hook',hooks,v=>v,'hook');
 tabs('locales',markets,v=>v.name,'market');tabs('voices',voices,v=>v,'voice');tabs('grades',grades,v=>v.name,'grade');
 $('safe').addEventListener('change',e=>change('safe',e.target.checked));
