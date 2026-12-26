@@ -16,7 +16,7 @@
 .fairy-order-channels a:hover{background:#22314b;border-color:#e2c78d8c}
 .fairy-order-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;color:#fff}
 .fairy-order-icon svg{display:block;width:26px;height:26px}
-.fairy-order-icon--whatsapp{background:#237c49}
+.fairy-order-icon--whatsapp{background:#237c49}.fairy-order-icon--vk{background:#0077ff}
 .fairy-order-icon--telegram{background:#2585b2}
 .fairy-order-icon--email{background:#866438}
 .fairy-order-contact{min-width:0;max-width:100%;display:flex;flex-direction:column;gap:4px;align-items:center;line-height:1.25}

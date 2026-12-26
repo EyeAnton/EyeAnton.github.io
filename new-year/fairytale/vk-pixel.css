@@ -1,7 +1,7 @@
 .fairy-vk-footer{position:fixed;z-index:39;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0;text-align:left;pointer-events:none;background:transparent}
 .fairy-vk-footer button{border:1px solid #e7c58b42;border-radius:8px;background:#14213cf2;color:#ced7ea;font:500 11px/1.35 Mont,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:6px 9px;cursor:pointer;pointer-events:auto}
 .fairy-vk-consent[hidden]{display:none!important}
-.fairy-vk-consent{position:fixed;z-index:40;left:14px;bottom:50px;box-sizing:border-box;width:min(380px,calc(100vw - 28px));max-height:min(60dvh,450px);overflow:auto;padding:14px 16px;border:1px solid #e7c58b75;border-radius:14px;color:#fff4d8;background:#14213cf5;box-shadow:0 8px 35px #0006;font:400 13px/1.45 Mont,system-ui,sans-serif;text-align:left}
+.fairy-vk-consent{position:fixed;z-index:40;left:14px;bottom:12px;box-sizing:border-box;width:min(380px,calc(100vw - 28px));max-height:min(34dvh,260px);overflow:auto;padding:10px 12px;border:1px solid #e7c58b75;border-radius:14px;color:#fff4d8;background:#14213cf5;box-shadow:0 8px 35px #0006;font:400 13px/1.45 Mont,system-ui,sans-serif;text-align:left}
 .fairy-vk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .fairy-vk-head strong{font-size:14px;color:#f5dca4}
 .fairy-vk-head span{font-size:11px;color:#d3dbe7}

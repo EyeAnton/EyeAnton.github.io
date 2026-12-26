@@ -164,7 +164,13 @@ body:not(.hero-scrolled-past) .fc .fc-launch{visibility:hidden;pointer-events:no
  #magic .fairy-hero h1{font-size:clamp(30px,10.9vw,46px);line-height:.99;margin:0 auto .38em}
  html[lang=hy] #magic .fairy-hero h1{font-size:clamp(26px,8.6vw,38px);line-height:1.04}
  #magic .fairy-hero .hero-date{font-size:clamp(14px,4.1vw,17px);line-height:1.45;max-width:380px;margin:0 auto;text-wrap:balance}
- #magic .hero-product-row,#magic .hero-cta-stack{display:none}
+ #magic .hero-product-row{display:block;margin-top:14px}
+ #magic .hero-book-mock,#magic .hero-phone-mock{display:none}
+ #magic .hero-cta-stack{display:flex;justify-content:center}
+ #magic .hero-order{display:inline-flex;flex-direction:row;align-items:center;gap:10px;min-height:54px;padding:10px 26px;border:0;border-radius:999px;background:#f3c96b;color:#14213c;box-shadow:0 6px 24px #0007;font:700 17px/1.1 Mont,system-ui,sans-serif;opacity:1;transform:none}
+ #magic .hero-order .hero-order-label,#magic .hero-order .hero-price{white-space:nowrap;color:#14213c;opacity:1;font-size:inherit;margin:0;position:static;transform:none}
+ #magic .hero-order .hero-price{font-weight:600;opacity:.8}
+ #magic .hero-envelope{display:none}
  #magic .art .frost{width:min(57vw,38svh);bottom:59px}
  #magic .art .tree{width:min(55vw,36svh);bottom:71px;right:-1%}
  #magic .snowbank{height:85px;bottom:0}

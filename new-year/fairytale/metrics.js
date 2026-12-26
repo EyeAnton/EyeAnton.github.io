@@ -10,7 +10,7 @@
   ["utm_campaign",["fairytales-dec22","fairytales-dec24","fairytales-qa"]],
   ["utm_content",["book-am-square","book-am-square-hy","book-ru-square","book-ru-4x3","book-ru-story","book-ru-a6","og","book-vk-9x16","book-vk-4x5","movie-vk-9x16","movie-vk-4x5","proof-ru","proof-hy","test"]]
  ]);
- const events=new Set(["fairytale_landing","fairytale_gift_open","fairytale_book_nav","fairytale_book_open","fairytale_book_first_spread","fairytale_book_halfway","fairytale_book_complete","fairytale_video_nav","fairytale_video_visible","fairytale_video_started","fairytale_video_25","fairytale_video_50","fairytale_video_75","fairytale_video_complete","fairytale_sound_on","fairytale_examples_view","fairytale_prices_view","fairytale_book_price_view","fairytale_video_price_view","fairytale_order_video_intent","fairytale_order_book_intent","fairytale_order_general_intent","fairytale_order_video_contact","fairytale_order_book_contact","fairytale_order_general_contact","fairytale_order_video_email","fairytale_order_book_email","fairytale_order_general_email","fairytale_order_general_telegram","fairytale_order_general_whatsapp","fairytale_order_video_telegram","fairytale_order_book_telegram","fairytale_order_video_whatsapp","fairytale_order_book_whatsapp","fairytale_contact_telegram","fairytale_contact_whatsapp","fairytale_contact_email","fairytale_letter_open","fairytale_author_chat_open","fairytale_language_en","fairytale_language_hy","fairytale_language_ru"]);
+ const events=new Set(["fairytale_landing","fairytale_gift_open","fairytale_book_nav","fairytale_book_open","fairytale_book_first_spread","fairytale_book_halfway","fairytale_book_complete","fairytale_video_nav","fairytale_video_visible","fairytale_video_started","fairytale_video_25","fairytale_video_50","fairytale_video_75","fairytale_video_complete","fairytale_sound_on","fairytale_examples_view","fairytale_prices_view","fairytale_book_price_view","fairytale_video_price_view","fairytale_order_video_intent","fairytale_order_book_intent","fairytale_order_general_intent","fairytale_order_video_contact","fairytale_order_book_contact","fairytale_order_general_contact","fairytale_order_video_email","fairytale_order_book_email","fairytale_order_general_email","fairytale_order_general_telegram","fairytale_order_general_whatsapp","fairytale_order_video_telegram","fairytale_order_book_telegram","fairytale_order_video_whatsapp","fairytale_order_book_whatsapp","fairytale_contact_telegram","fairytale_contact_whatsapp","fairytale_contact_email","fairytale_contact_vk","fairytale_order_general_vk","fairytale_order_video_vk","fairytale_order_book_vk","fairytale_letter_open","fairytale_author_chat_open","fairytale_language_en","fairytale_language_hy","fairytale_language_ru"]);
  const privacy=()=>navigator.globalPrivacyControl===true||[navigator.doNotTrack,window.doNotTrack,navigator.msDoNotTrack].some(x=>x==="1"||x===1||x==="yes");
  function safePage(){
   const url=new URL(location.href);if(url.origin!=="https://"+domain||!paths.has(url.pathname)||url.searchParams.has("edit")||privacy())return null;
@@ -98,7 +98,7 @@
   const kind=order?.dataset.orderProduct;
   const orderChannel=order?.dataset.orderChannel;
   if(["video","book","general"].includes(kind)){
-   if(["telegram","whatsapp","email"].includes(orderChannel)){if(order.matches("a[href]")&&order.closest(".fairy-order-dialog[open]")){
+   if(["telegram","whatsapp","vk","email"].includes(orderChannel)){if(order.matches("a[href]")&&order.closest(".fairy-order-dialog[open]")){
      track("fairytale_order_"+kind+"_"+orderChannel); // existing VK goal mapping
      track("fairytale_order_"+kind+"_contact");
     }
@@ -115,6 +115,7 @@
   if(href.protocol==="mailto:")channel="email";
   if(href.protocol==="tg:"||(href.protocol==="https:"&&["t.me","telegram.me","www.telegram.me"].includes(href.hostname)))channel="telegram";
   if(href.protocol==="whatsapp:"||(href.protocol==="https:"&&["wa.me","api.whatsapp.com","web.whatsapp.com"].includes(href.hostname)))channel="whatsapp";
+  if(href.protocol==="https:"&&["vk.me","vk.com","vk.ru","m.vk.com"].includes(href.hostname))channel="vk";
   if(channel){
    const product=a.closest("[data-fairytale-product]")?.dataset.fairytaleProduct;
    if(a.matches(".order-cta")&&["video","book"].includes(product)&&["telegram","whatsapp"].includes(channel))track("fairytale_order_"+product+"_"+channel);
