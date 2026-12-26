@@ -29,6 +29,13 @@ const UI = {
 function applySite(site) {
   SITE = site;
   PROFILE = site.profile;
+  const caseParams = new URLSearchParams(location.search);
+  if (document.body.dataset.page === "project" && caseParams.get("id") === "emotions-club" && caseParams.get("from") === "game-lab") {
+    const role = "AI-Creative-Technologist";
+    PROFILE = { ...PROFILE, guestSessionKey: "gameLabGuest:emotions-club:" + role, cv: Object.fromEntries(
+      ["ru", "en"].map(l => [l, "/game-lab/cv/Anton-Egorov-" + role + "-" + l.toUpperCase() + ".pdf"])
+    ) };
+  }
   for (const l of ["ru", "en"]) Object.assign(UI[l], site.text[l]);
 }
 // site.links["блок:ключ"] — where a button leads ("top:ключ" — header and footer): "#якорь" of the home page, a page or a URL.
@@ -885,7 +892,7 @@ function render() {
   const cvTop = $("#cvTop"); // header "CV ↓": the résumé in the current language
   if (cvTop && PROFILE.cv?.[lang]) {
     cvTop.href = PROFILE.cv[lang];
-    cvTop.download = `Anton-Egorov-CV-${lang.toUpperCase()}.pdf`;
+    cvTop.download = PROFILE.guestSessionKey ? PROFILE.cv[lang].split("/").pop() : `Anton-Egorov-CV-${lang.toUpperCase()}.pdf`;
   }
   if (PAGE === "home") renderHome();
   if (PAGE === "projects") renderProjects();

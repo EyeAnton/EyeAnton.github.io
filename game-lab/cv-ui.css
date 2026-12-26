@@ -1,0 +1,108 @@
+/* ---- guest cursor: Figma-style collaborator drops a CV file (guest.js) ---- */
+.guest-cursor, .guest-file { position: fixed; left: 0; top: 0; z-index: 90; will-change: transform; }
+/* the hero gift plays (app.js setupUnbox): the CV becomes the background — under the overlay (z 50), blurred, dimmed */
+body.gift-bg :is(.guest-cursor, .guest-file) { z-index: 40; filter: blur(4px) brightness(.45); pointer-events: none; }
+.guest-cursor { transition: filter .4s ease; }
+.guest-cursor { pointer-events: none; display: flex; align-items: flex-start; }
+.guest-cursor svg { width: 20px; height: 22px; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4)); }
+.guest-cursor path { fill: var(--blue-500); stroke: var(--white); stroke-width: 1.5; stroke-linejoin: round; }
+.guest-cursor b {
+  margin: 16px 0 0 -4px; padding: 3px 8px; border-radius: 4px 10px 10px 10px;
+  background: var(--blue-500); color: var(--white); font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.guest-file {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; padding: 6px 4px;
+  border-radius: 8px; color: var(--white); text-decoration: none; transition: opacity .3s, scale .3s, filter .4s ease;
+  opacity: var(--o, 1); /* --o: dimmed while scrolled away (guest.js) */
+}
+.guest-file:hover, .guest-file:focus-visible { opacity: 1; }
+.guest-thumb {
+  position: relative; display: block; width: 46px; transition: transform .3s;
+  filter: drop-shadow(0 0 .5px rgb(0 0 0 / .5)) drop-shadow(0 4px 8px rgb(0 0 0 / .5));
+}
+/* page: rounded corners, top-right corner folded over (clip-path cut + fold triangle) */
+.guest-page {
+  position: relative; display: block; overflow: hidden; border-radius: 6px; background: var(--white);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.guest-page::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 12px; height: 12px; border-bottom-left-radius: 3px;
+  background: linear-gradient(to bottom left, transparent 50%, #c9d1e3 50%);
+  box-shadow: -1px 1px 2px rgb(0 0 0 / .25);
+}
+.guest-thumb img { display: block; width: 100%; aspect-ratio: 210 / 297; object-fit: cover; object-position: top; }
+.guest-thumb svg {
+  position: absolute; right: -6px; bottom: -6px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--red-500); opacity: 0; scale: .6; transition: opacity .2s, scale .2s;
+}
+.guest-thumb path { fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.guest-file:hover .guest-thumb svg, .guest-file:focus-visible .guest-thumb svg { opacity: 1; scale: 1; }
+.guest-file span { white-space: nowrap; padding: 1px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.guest-file.held .guest-thumb, .guest-file.dragging .guest-thumb { transform: rotate(-6deg) scale(1.06); }
+.guest-file { cursor: grab; touch-action: none; user-select: none; }
+.guest-file.dragging { cursor: grabbing; }
+.guest-file.dragging .guest-x { display: none; }
+.guest-file.held { opacity: .92; }
+.guest-file:hover span, .guest-file:focus-visible span { background: var(--blue-500); }
+.guest-file:hover:not(.dragging) .guest-thumb { transform: translateY(-2px); }
+.guest-file.gone, .guest-file.gone:hover { opacity: 0; scale: .8; }
+.guest-x {
+  position: absolute; top: -4px; right: 0; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--ink-4); color: var(--gray-300); font: inherit; font-size: 13px; line-height: 18px; cursor: pointer;
+  opacity: 0; transition: opacity .2s;
+}
+.guest-file:hover .guest-x { opacity: 1; }
+.guest-file.held .guest-x { display: none; }
+
+/* ---- CV preview popup (guest.js → openCvPreview) ---- */
+/* no frame: the page itself, as tall as the window allows (button + gaps = 104px), never wider than the screen */
+.cv-modal {
+  position: fixed; inset: 0; z-index: 100; padding: 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+}
+.cv-modal::before { /* backdrop on its own layer, so fading it never fades the page mid-genie */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgb(5 10 24 / .72); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s;
+}
+.cv-modal.on::before { opacity: 1; }
+.cv-page {
+  position: relative; flex: none; aspect-ratio: 210 / 297;
+  height: min(calc(100dvh - 104px), calc((100vw - 32px) * 297 / 210));
+  will-change: transform, clip-path;
+}
+.cv-page img {
+  display: block; width: 100%; height: 100%; border-radius: 8px; background: var(--white);
+  box-shadow: 0 24px 64px rgb(0 0 0 / .6);
+}
+.cv-modal .btn, .cv-modal-x { opacity: 0; transition: opacity .2s; }
+.cv-modal.ready .btn, .cv-modal.ready .cv-modal-x { opacity: 1; }
+.cv-modal-x {
+  position: absolute; top: -14px; right: -14px; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line);
+  border-radius: 50%; background: var(--ink-3); color: var(--gray-100); font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
+}
+.cv-modal-x:hover { background: var(--ink-4); }
+
+/* touch screens: no hover, so the guest file's × is always shown */
+@media (hover: none) { .guest-x { opacity: 1; } }
+/* phones: the page fills the width, × sits inside its corner, a wide download button */
+@media (max-width: 640px) {
+  .cv-modal { padding: 12px; gap: 12px; }
+  .cv-page { height: min(calc(100dvh - 92px), calc((100vw - 24px) * 297 / 210)); }
+  .cv-modal-x { top: 8px; right: 8px; width: 36px; height: 36px; background: rgb(12 18 36 / .8); }
+  .cv-modal .btn { width: min(100%, 320px); justify-content: center; }
+}
+
+
+/* Game Lab's global button styles have a 44px minimum; the guest close buttons are smaller. */
+.guest-x,.cv-modal-x{min-height:0}
+.guest-file .guest-x:focus-visible{opacity:1}
+.cv-modal .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:0;border-radius:var(--pill,999px);background:var(--grad-fill);box-shadow:var(--glow-sm);color:var(--white);font-weight:500;text-decoration:none}
+.cv-action{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 15px;border:1px solid transparent;border-radius:var(--pill,999px);color:var(--white);font:var(--fw-medium,500) 13px/1 var(--font);background:var(--grad-fill);box-shadow:var(--glow-sm);text-decoration:none;white-space:nowrap}
+.cv-action[hidden]{display:none}
+.cv-action:hover{filter:brightness(1.08)}
+.cv-role-header{align-items:center;flex-wrap:wrap}
+.cv-role-header .cv-role-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cv-role-header .portfolio-link{font-size:.9rem}
+.cv-role-header #cv-language button{min-height:30px;padding:5px 8px;font-size:12px;border-radius:999px}
+.cv-role-header #cv-language{display:flex;gap:4px;align-items:center}
+@media(max-width:520px){.cv-role-header .cv-role-actions{width:100%;justify-content:space-between}.guest-file{width:64px}}

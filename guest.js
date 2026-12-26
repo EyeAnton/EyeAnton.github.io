@@ -9,7 +9,7 @@ function startGuest() {
   startGuest.on = true;
   const delay = Number(PROFILE.guestDelay ?? 20);
   if (!delay || !PROFILE.cv?.[lang]) return;
-  try { if (sessionStorage.getItem("guestShown")) return; } catch {}
+  try { if (sessionStorage.getItem(PROFILE.guestSessionKey || "guestShown")) return; } catch {}
 
   // touch screens have no pointer to follow: the file lands in the bottom-right corner, off the text
   const touch = !matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -40,7 +40,7 @@ function startGuest() {
   } else setTimeout(go, delay * 1000);
 
   function run() {
-    try { sessionStorage.setItem("guestShown", "1"); } catch {}
+    try { sessionStorage.setItem(PROFILE.guestSessionKey || "guestShown", "1"); } catch {}
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const file = document.createElement("a");
@@ -167,7 +167,7 @@ function openCvPreview(from) {
       <img src="${PROFILE.cv[lang].replace(/\.pdf$/, "-full.jpg")}" alt="CV">
       <button class="cv-modal-x" type="button" aria-label="${ru ? "Закрыть" : "Close"}">×</button>
     </div>
-    <a class="btn" href="${PROFILE.cv[lang]}" download="Anton-Egorov-CV-${lang.toUpperCase()}.pdf">${ru ? "Скачать" : "Download"}</a>`;
+    <a class="btn" href="${PROFILE.cv[lang]}" download="${PROFILE.guestSessionKey ? PROFILE.cv[lang].split("/").pop() : `Anton-Egorov-CV-${lang.toUpperCase()}.pdf`}">${ru ? "Скачать" : "Download"}</a>`;
   document.body.append(m);
   const page = m.querySelector(".cv-page");
   const thumb = from?.querySelector(".guest-thumb");
@@ -203,7 +203,7 @@ function openCvPreview(from) {
     closing = true;
     removeEventListener("keydown", onKey);
     m.classList.remove("ready", "on");
-    anim("reverse").then(() => { m.remove(); if (from) from.style.visibility = ""; });
+    anim("reverse").then(() => { m.remove(); if (from) { from.style.visibility = ""; from.focus({preventScroll: true}); } });
   };
   const onKey = (e) => { if (e.key === "Escape") close(); };
   m.addEventListener("click", (e) => { if (e.target === m || e.target.closest(".cv-modal-x")) close(); });
