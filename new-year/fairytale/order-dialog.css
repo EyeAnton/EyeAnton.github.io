@@ -60,3 +60,11 @@ html[lang=hy] #film h2.eyebrow{font-family:LocaleArmenian,Mont,system-ui,sans-se
 @media(max-width:480px){.telegram-first .fairy-order-channels a[data-order-channel]{gap:10px;padding:10px;min-height:60px}.telegram-first .fairy-order-contact>span{font-size:11px}.telegram-first .fairy-order-icon{width:36px;height:36px}.telegram-first .fairy-order-icon svg{width:22px;height:22px}}
 @media(max-width:365px){.fairy-order-dialog.telegram-first #fairy-order-hint{font-size:13px}.telegram-first .fairy-order-contact strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.telegram-first .fairy-order-channels a[data-order-channel]{transition:none}}
+
+/* Stage-only promotional preview: enabled only after verified server redemption. */
+.fairy-discount-nudge{display:grid;grid-template-columns:43px 1fr;gap:6px 12px;margin-top:15px;padding:13px 14px;border-radius:13px;background:linear-gradient(135deg,#394058,#253147);color:#fff4d8}
+.fairy-discount-gift{display:grid;place-items:center;background:#ffffff0e;border-radius:10px;width:43px;height:43px;font-size:25px;grid-row:span 2}
+.fairy-discount-nudge strong{font-size:15px;color:#ffe1a8;line-height:1.2}
+.fairy-discount-nudge p{margin:4px 0 0;font-size:12px;line-height:1.45;color:#d8e0ef}
+.fairy-discount-action{justify-self:start;grid-column:2;color:#ffe1a8;font-weight:650;font-size:12px;text-underline-offset:3px;line-height:1.4}
+.fairy-discount-action:not([href]){opacity:.72}.fairy-discount-coupon{color:#ffe1a8!important}
