@@ -26,7 +26,7 @@
  const cover=wrap.querySelector('.hero-book-cover'),spread=wrap.querySelector('.hero-book-spread'),page=wrap.querySelector('.hero-spread-img'),turn=wrap.querySelector('.hero-page-turn'),prev=wrap.querySelector('.prev'),next=wrap.querySelector('.next'),status=wrap.querySelector('.hero-book-status');
  const regularDir=new URL('./overlay-book/',location.href),retinaDir=new URL('./overlay-book-2x/',location.href);
  const useRetina=()=>Math.min(850,Math.max(0,innerWidth-46),Math.max(0,(innerHeight-116)*2))*Math.max(1,devicePixelRatio)>1200;
- const url=n=>new URL(String(n).padStart(2,'0')+'.webp?v=latest20261228',useRetina()?retinaDir:regularDir).href;
+ const url=n=>new URL(String(n).padStart(2,'0')+'.webp?v=corrected20261229',useRetina()?retinaDir:regularDir).href;
  let pageIndex=0,busy=false,generation=0,drag=null;
  const cache=new Map();
  function load(n){
