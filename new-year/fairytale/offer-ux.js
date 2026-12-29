@@ -2,7 +2,7 @@
 (()=>{
  // A single pair of product preview controls, relocated below the artwork on phones.
  const mobile=matchMedia('(max-width:740px)'),samples=document.querySelector('#mobile-samples'),priceSlot=document.querySelector('#mobile-privacy-slot');
- const book=document.querySelector('.hero-book-mock'),phone=document.querySelector('.hero-phone-mock'),cue=document.querySelector('#magic .cue');
+ const book=document.querySelector('.hero-book-mock'),phone=document.querySelector('.hero-phone-mock'),cue=document.querySelector('.examples-cue');
  const portable=[book,phone,document.querySelector('.fairy-vk-footer'),document.querySelector('.fairy-vk-consent')].filter(Boolean).map((node,i)=>{const home=document.createComment('mobile control home');node.before(home);return {node,home,target:node===book?samples?.querySelector('[data-sample=book]'):node===phone?samples?.querySelector('[data-sample=video]'):priceSlot}});
  function mobileLayout(){
   if(!samples)return;

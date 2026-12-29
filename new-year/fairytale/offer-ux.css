@@ -222,3 +222,14 @@ html[lang=hy] .hero-direct-contact strong,html[lang=hy] .hero-direct-contact>spa
 @media(max-width:740px) and (max-height:620px){#magic .art .frost{width:min(48vw,27svh)}#magic .art .tree{width:min(46vw,26svh)}}
 
 @media(max-width:740px) and (max-height:620px){#magic .art .tree{width:min(44vw,24svh)}}
+
+/* Video is the first showcase. The remaining sample navigation follows it. */
+.more-examples{position:relative;text-align:center;background:#fff8ed;color:#243554;padding:8px 16px 4px}
+.more-examples .examples-cue{position:relative;left:auto;bottom:auto;transform:none;background:none;padding:0;border-radius:0;z-index:auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:44px;color:inherit;text-decoration:none;font:600 14px/1.2 Mont,system-ui,sans-serif}
+.more-examples .examples-cue:after{display:none}
+.examples-cue span{display:block;font-size:20px;line-height:1.1;animation:fairy-cue-pulse 2s ease-in-out infinite}
+.examples-cue:focus-visible{outline:2px solid #243554;outline-offset:4px}
+html[lang=hy] .examples-cue{font-family:LocaleArmenian,Mont,system-ui,sans-serif}
+#mobile-privacy-slot{display:none}
+@media(max-width:740px){#mobile-privacy-slot:not(:empty){display:block;max-width:none;margin:0;padding:8px 18px;background:#fff8ed;box-sizing:border-box}#mobile-privacy-slot .fairy-vk-consent{max-width:430px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.examples-cue span{animation:none}}
