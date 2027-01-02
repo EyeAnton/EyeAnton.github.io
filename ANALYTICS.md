@@ -1,6 +1,6 @@
 # Portfolio analytics: Umami Cloud Hobby
 
-This change is inactive while `WEBSITE_ID` in `analytics.js` is empty. Do not use
+The tracker is active when the verified public `WEBSITE_ID` in `analytics.js` is populated, and inactive when empty. Do not use
 the fixture ID from the tests. To activate, obtain the public Website ID from
 your [Umami Cloud dashboard](https://cloud.umami.is/) after adding
 `eyeanton.github.io` under Settings → Websites. Confirm that the tracking code
@@ -20,7 +20,7 @@ doesn't prove the visitor is a particular person, or even necessarily human.
 
 ## Campaign URLs
 
-Use shared group tags, never a recipient identifier. `a` is the product
+Use shared group tags for the original campaigns; never put a name, email, handle, or other identity in URLs. `a` is the product
 packshot offer; `b` is the creative-iteration offer. Choose email vs. a public
 intake from the delivery channel.
 
@@ -32,7 +32,7 @@ intake from the delivery channel.
 For wave 2, use the same four combinations, replacing only the campaign value
 with `creative_2026_12_w2`. Example:
 https://eyeanton.github.io/?utm_source=agency_outreach&utm_medium=email&utm_campaign=creative_2026_12_w2&utm_content=a
-No other campaign or variant values are recorded.
+Other values are discarded except for the explicit warm-outreach workflow below.
 
 Review UTM → `creative_2026_12` or `creative_2026_12_w2` and Attribution → Triggered event →
 `contact_email` or `contact_telegram`. Use the same date window as sent messages,
@@ -79,11 +79,28 @@ Compare plays, case clicks and brief clicks against `section_view_video`
 for the same period and campaign/variant in Umami; compare qualified replies
 and paid pilots against sent letters in the outreach tracker. Counts are
 approximate (privacy signals, blockers, repeated visits, and a click can
-precede an observed impression). Reuse the supported UTM tags; don't create
-recipient-specific links.
+precede an observed impression). Reuse the supported UTM tags; only the bounded warm-outreach landing page workflow below supports per-message tokens.
 
 The poster gallery uses fixed `video_tile_{anticafe,santa,sheep,fairy,maiden}_click` events for deliberate tile selections. Muted, in-card loops do not log a play or touch the modal player.
 A tile selection is intent; `video_sample_play` now marks actual playback of
 any gallery clip in the built-in player (first only). The external/direct video
 fallback may not produce a playback event. `section_view_soft_skills` measures
 the second skill column by its headline, using the same policy above.
+
+## Warm outreach landing attribution
+
+Explicitly requested 2027-01-02: one random per-message token (16 lowercase
+hex digits, generated independently of name/contact) in `utm_content` with
+`_portfolio` suffix; `utm_source=agency_outreach`, `utm_medium=email` or
+`telegram`, `utm_campaign=warm_newyear_20270102`. The home page only records
+this complete tuple on its pageview; named interaction events do not carry it.
+No mapping is published here. Do not add emails, contacts, hashes of contact
+information, arbitrary strings, external trackers, email pixels, persistent
+IDs, or attach the identity through any other field. The private Job Radar
+sheet records mapping and sent state. The requested pricing URL is unverified;
+do not enable `_pricing` until an actual approved public route is verified.
+The reserved synthetic QA campaign `qa_warm_20270102` accepts only
+`0000000000000000_portfolio`; exclude it from outreach reports. Browser privacy
+preferences still disable analytics. A tagged pageview is a tagged link's
+observed loading, not provable access by a known individual; forwarded links,
+previews, repeated loads and blocked analytics affect interpretation.

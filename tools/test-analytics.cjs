@@ -208,6 +208,23 @@ function browser(url, { active = true, gpc = false, dnt = null, useTracker = fal
       assert.equal(d.window.portfolioBeforeAnalytics("event", {}).url, root + "?" + wave2);
     }
   }
+  // QA fixture only: use randomly shaped opaque codes, never real mappings.
+  const warm = "utm_source=agency_outreach&utm_medium=email&utm_campaign=warm_newyear_20270102&utm_content=ab1234567890cdef_portfolio";
+  const w = browser(root + "?" + warm + "&email=private%40example.test#private");
+  assert.equal(w.window.portfolioBeforeAnalytics("event", {}).url, root + "?" + warm);
+  assert.equal(w.window.portfolioBeforeAnalytics("event", {name:"section_view_video"}).url, root);
+  const qa = "utm_source=agency_outreach&utm_medium=telegram&utm_campaign=qa_warm_20270102&utm_content=0000000000000000_portfolio";
+  assert.equal(browser(root + "?" + qa).window.portfolioBeforeAnalytics("event", {}).url, root + "?" + qa);
+  for (const test of [warm.replace("ab1234567890cdef", "private@example.test"), warm + "&utm_content=ab1234567890cdef_portfolio", warm.replace("_portfolio", "_pricing"), qa.replace("qa_warm", "warm_newyear")]) {
+    assert.ok(!new URL(browser(root + "?" + test).window.portfolioBeforeAnalytics("event", {}).url).searchParams.has("utm_content"));
+  }
+  for (const option of [{gpc:true}, {dnt:"1"}]) assert.equal(browser(root + "?" + warm, option).scripts.length, 0);
+  if (tracker) {
+    const t = browser(root + "?" + qa, {useTracker:true});
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(t.requests.length, 1);
+    assert.equal(t.requests[0].body.payload.url, root + "?" + qa);
+  }
   const invalid = browser(root + "?utm_source=personal&utm_medium=unknown&utm_campaign=creative_2026_12_w3&utm_content=private");
   assert.equal(invalid.window.portfolioBeforeAnalytics("event", {}).url, root);
 

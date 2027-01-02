@@ -35,6 +35,28 @@
     ["utm_campaign", ["creative_2026_12", "creative_2026_12_w2"]],
     ["utm_content", ["a", "b"]],
   ]);
+  // A warm outreach link carries a random, per-message code, not a visitor ID.
+  // The private contact mapping lives outside this public repository. Accept only
+  // the complete intended tuple; apply it only to contact-link landing pageviews.
+  const OUTREACH_CAMPAIGN = /^(?:warm_newyear_20270102|qa_warm_20270102)$/;
+  const OUTREACH_CONTENT = /^[a-f0-9]{16}_(?:portfolio|pricing)$/;
+  function outreachParams(url) {
+    const single = key => {
+      const values = url.searchParams.getAll(key);
+      return values.length === 1 ? values[0] : "";
+    };
+    const source = single("utm_source"), medium = single("utm_medium");
+    const campaign = single("utm_campaign"), content = single("utm_content");
+    const portfolio = ["/", "/index.html"].includes(url.pathname);
+    // No pricing route currently approved/published; add its exact route here
+    // once verified. Do not claim that any URL with a pricing suffix is priced.
+    const target = portfolio && content.endsWith("_portfolio");
+    if (!target || source !== "agency_outreach" || !["email", "telegram"].includes(medium) ||
+        !OUTREACH_CAMPAIGN.test(campaign) || !OUTREACH_CONTENT.test(content) ||
+        (campaign === "qa_warm_20270102" && content !== "0000000000000000_portfolio") ||
+        (campaign === "warm_newyear_20270102" && content.startsWith("0000000000000000_"))) return null;
+    return {utm_source:source, utm_medium:medium, utm_campaign:campaign, utm_content:content};
+  }
   const BLOCKS = new Map([
     ["skills", "section_view_skills"],
     ["soft_skills", "section_view_soft_skills"],
@@ -70,13 +92,16 @@
         .some(value => value === "1" || value === 1 || value === "yes");
   }
 
-  function currentPage() {
+  function currentPage(pageview = true) {
     const url = new URL(window.location.href);
     if (url.origin !== `https://${DOMAIN}` || !TITLES.has(url.pathname) ||
         url.searchParams.has("edit") || privacyPreference()) return null;
 
     const clean = new URL(canonicalPath(url.pathname), url.origin);
-    for (const [key, allowed] of CAMPAIGN) {
+    const outreach = outreachParams(url);
+    if (outreach && pageview) {
+      for (const [key, value] of Object.entries(outreach)) clean.searchParams.set(key, value);
+    } else if (!outreach) for (const [key, allowed] of CAMPAIGN) {
       const values = url.searchParams.getAll(key);
       if (values.length === 1 && allowed.includes(values[0])) clean.searchParams.set(key, values[0]);
     }
@@ -88,7 +113,7 @@
   if (!UUID.test(WEBSITE_ID) || !currentPage() || window.umami || window.portfolioBeforeAnalytics) return;
 
   window.portfolioBeforeAnalytics = (type, payload) => {
-    const page = currentPage();
+    const page = currentPage(payload?.name == null);
     if (!page || type !== "event" || !payload ||
         (payload.name != null && (pageviewOnly() || (!CONTACT.has(payload.name) && !(homePage() && HOME_EVENTS.has(payload.name)))))) return false;
 
